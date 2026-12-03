@@ -27,7 +27,8 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     },
     maya: {
       name: 'Maya Santoso', role: 'Product Owner, Performance',
-      photo: 'assets/leader-insights/maya-santoso.webp'
+      photo: 'assets/leader-insights/maya-santoso.webp',
+      bio: copy('Maya berfokus pada cara manajer mendampingi tim menerapkan keterampilan baru dan mengamati perubahan dalam pekerjaan sehari-hari.', 'Maya focuses on how managers help teams apply new skills and observe changes in day-to-day work.')
     }
   };
   const posts = [
@@ -79,6 +80,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       slug: 'prioritas-pengembangan-tim', author: leaders.nadia, published: '2026-12-03', date: copy('3 Desember 2026', '3 December 2026'),
       cat: 'Leader Insights',
       title: copy('Memilih Prioritas Pengembangan Tim Setelah Asesmen', 'Choosing Team Development Priorities After Assessment'),
+      coverTitle: copy('Prioritas Setelah Asesmen', 'Priorities After Assessment'),
       summary: copy('Mulai dari kemampuan yang berpengaruh pada pekerjaan tim, lalu tentukan satu perilaku yang bisa dilatih dan diamati.', 'Start with a capability that affects the team’s work, then choose one behavior to practice and observe.'),
       sections: [
         ['sasaran', copy('Mulai dari sasaran tim', 'Start with the team’s objective'), copy('Tentukan pekerjaan yang perlu membaik, misalnya mempercepat keputusan antarunit. Gunakan hasil asesmen untuk melihat kemampuan mana yang paling berpengaruh terhadap sasaran itu.', 'Identify the work that needs to improve, such as speeding up cross-team decisions. Use assessment results to identify which capabilities matter most to that objective.')],
@@ -90,20 +92,73 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       slug: 'umpan-balik-manajer', author: leaders.arif, published: '2026-12-03', date: copy('3 Desember 2026', '3 December 2026'),
       cat: 'Leader Insights',
       title: copy('Cara Manajer Memberi Umpan Balik yang Bisa Dijalankan', 'How Managers Can Make Feedback Easier to Act On'),
+      coverTitle: copy('Umpan Balik yang Bisa Dijalankan', 'Feedback People Can Act On'),
       summary: copy('Percakapan yang spesifik membantu anggota tim memahami apa yang terjadi dan apa yang bisa mereka coba berikutnya.', 'A specific conversation helps team members understand what happened and what they can try next.'),
       sections: [
         ['pengamatan', copy('Sebutkan apa yang Anda amati', 'Describe what you observed'), copy('Gunakan contoh yang bisa dibahas bersama. Jika status proyek terlambat diperbarui, jelaskan kapan itu terjadi dan pekerjaan mana yang terdampak.', 'Use an example both people can discuss. If a project update was late, explain when it happened and which work it affected.')],
         ['konteks', copy('Tanyakan konteksnya', 'Ask for context'), copy('Beri kesempatan anggota tim menjelaskan kendalanya. Anda mungkin menemukan bahwa tanggung jawabnya belum jelas atau informasi yang dibutuhkan belum tersedia.', 'Give the team member a chance to explain what got in the way. Ownership may have been unclear, or the information they needed may have been missing.')],
         ['tindak-lanjut', copy('Sepakati tindakan dan waktunya', 'Agree on an action and timing'), copy('Tentukan perubahan yang akan dicoba, siapa yang membantu, dan kapan Anda akan membahas hasilnya. Gunakan percakapan berikutnya untuk melihat apa yang membantu.', 'Decide what to try, who will help, and when you will review the result. Use the next conversation to see what helped.')]
       ]
+    },
+    {
+      slug: 'hasil-belajar-ke-pekerjaan', author: leaders.maya, published: '2026-12-04', date: copy('4 Desember 2026', '4 December 2026'),
+      cat: 'Leader Insights',
+      title: copy('Membawa Hasil Belajar ke Pekerjaan Sehari-hari', 'Bringing Learning Into Everyday Work'),
+      coverTitle: copy('Menerapkan Hasil Belajar', 'Bringing Learning Into Work'),
+      summary: copy('Gunakan tugas nyata, umpan balik, dan percakapan singkat untuk membantu tim menerapkan keterampilan baru.', 'Use real assignments, feedback, and brief check-ins to help teams apply new skills.'),
+      sections: [
+        ['praktik', copy('Pilih tugas nyata', 'Choose a real assignment'), copy('Tentukan tugas yang memberi ruang untuk mencoba keterampilan baru dalam minggu pertama setelah pelatihan.', 'Choose a task that gives people room to use the new skill in the first week after training.')],
+        ['dukungan', copy('Siapkan dukungan atasan', 'Plan manager support'), copy('Sepakati kapan manajer dapat mengamati dan memberi masukan singkat tentang penerapannya.', 'Agree when managers can observe the skill in use and offer brief feedback.')],
+        ['tinjau', copy('Bahas perubahan yang terlihat', 'Discuss what changed'), copy('Tinjau satu contoh pekerjaan dan putuskan bagian mana yang perlu dilatih lagi.', 'Review one example from the job and decide which part needs more practice.')]
+      ]
     }
   ];
 
+  const newsPosts = [
+    {
+      slug: 'rebana-ceo-club', type: 'news', image: 'rebana.jpeg', published: '2026-06-23', date: copy('23 Juni 2026', '23 June 2026'), cat: copy('Liputan acara', 'Event recap'),
+      title: copy('Dayalima Bahas Workforce Planning di Rebana CEO Club', 'Dayalima Discusses Workforce Planning at Rebana CEO Club'),
+      summary: copy('Contoh liputan tentang hubungan antara kebutuhan industri, pendidikan, dan kesiapan tenaga kerja.', 'A sample recap about how industry demand, education, and workforce readiness connect.'),
+      source: 'https://www.dayalima.com/id/articles/rebana-ceo-club-workforce-supply-industry-needs/',
+      sections: [
+        ['topik', copy('Topik pembahasan', 'Discussion topics'), copy('Contoh liputan ini menyoroti perencanaan kebutuhan tenaga kerja dan keterampilan yang perlu disiapkan bersama mitra pendidikan.', 'This sample recap highlights workforce planning and the skills that employers and education partners can help develop together.')],
+        ['lanjutan', copy('Bahan diskusi lanjutan', 'Points for follow-up'), copy('Salah satu pertanyaan untuk diskusi selanjutnya adalah bagaimana perusahaan menyampaikan kebutuhan keterampilan kepada penyelenggara pelatihan.', 'One question for further discussion is how employers can communicate their skills needs to training providers.')]
+      ]
+    },
+    {
+      slug: 'simulasi-workshop-manajer', type: 'news', image: 'home-leadership-workshop.webp', published: '2026-12-04', date: copy('4 Desember 2026', '4 December 2026'), cat: copy('Contoh liputan workshop', 'Sample workshop recap'),
+      title: copy('Simulasi Workshop: Percakapan Kinerja untuk Manajer', 'Sample Workshop: Performance Conversations for Managers'),
+      summary: copy('Contoh liputan sesi latihan memberi umpan balik dan menyepakati tindak lanjut dengan anggota tim.', 'A sample recap of a session on giving feedback and agreeing on follow-up actions with team members.'),
+      sections: [
+        ['sesi', copy('Agenda sesi', 'Session agenda'), copy('Skenario workshop dimulai dengan latihan membedakan pengamatan dari penilaian, lalu dilanjutkan dengan simulasi percakapan berpasangan.', 'The workshop scenario starts with an exercise in separating observation from judgment, followed by a paired conversation role-play.')],
+        ['praktik', copy('Latihan setelah sesi', 'Practice after the session'), copy('Setiap peserta dalam skenario ini memilih satu percakapan kerja untuk mencoba teknik yang sudah dipelajari.', 'In this scenario, each participant chooses one workplace conversation in which to try the technique.')]
+      ]
+    },
+    {
+      slug: 'simulasi-forum-people-strategy', type: 'news', image: 'about.jpg', published: '2026-12-03', date: copy('3 Desember 2026', '3 December 2026'), cat: copy('Contoh kabar Dayalima', 'Sample Dayalima news'),
+      title: copy('Simulasi Forum People Strategy: Menyiapkan Talenta Internal', 'Sample People Strategy Forum: Preparing Internal Talent'),
+      summary: copy('Contoh berita tentang forum untuk membahas kesiapan talenta internal dan kebutuhan peran kritis.', 'A sample news story about a forum on internal talent readiness and critical roles.'),
+      sections: [
+        ['agenda', copy('Fokus forum', 'Forum focus'), copy('Dalam contoh agenda ini, peserta memetakan peran yang paling penting bagi kelangsungan bisnis dan meninjau cara menyiapkan kandidat dari dalam organisasi.', 'In this sample agenda, participants map roles critical to the business and consider how to prepare internal candidates.')],
+        ['ringkasan', copy('Pokok pembahasan', 'Main discussion points'), copy('Pembahasan meliputi pengalaman kerja yang perlu diberikan kepada calon penerus dan dukungan yang dapat diberikan oleh atasan.', 'Discussion covers the work experience potential successors need and the support their managers can provide.')]
+      ]
+    }
+  ];
+  const allPosts = [...posts, ...newsPosts];
   const languageFile = (name) => name + (lang === 'en' ? '-en' : '') + '.html';
   const jobUrl = (slug) => languageFile('job') + '?role=' + encodeURIComponent(slug);
   const articleUrl = slug => route.article + '?post=' + encodeURIComponent(slug);
   const articleImage = post => post.author?.photo || 'assets/revamp-content/' + post.image;
-  const selectedPost = () => posts.find(post => post.slug === new URLSearchParams(location.search).get('post')) || posts[0];
+  const articleCover = (post, eager = false) => {
+    const image = `<img src="${articleImage(post)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    return post.author ? `<div class="leader-post-cover">${image}<div class="leader-post-cover-copy" aria-hidden="true">
+      <span>Leader Insights</span><strong>${esc(post.coverTitle || post.title)}</strong><span>${esc(post.author.name)}</span>
+    </div></div>` : image;
+  };
+  const selectedPost = () => {
+    const slug = new URLSearchParams(location.search).get('post');
+    return allPosts.find(post => post.slug === slug) || posts[0];
+  };
   const mapsQuery = encodeURIComponent('Kantor Taman E3.3 Unit B 3-3A Kawasan Mega Kuningan Jakarta 12950, Indonesia');
   const mapsLink = 'https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '&query_place_id=ChIJO0i-xuXzaS4RInbH9LwEgXE';
   const officeMap = () => `<div class="office-map"><iframe title="${copy('Peta kantor Mega Kuningan', 'Map of the Mega Kuningan office')}" src="https://maps.google.com/maps?iwloc=near&amp;output=embed&amp;q=${mapsQuery}&amp;t=m&amp;z=16" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="cta cta-primary" href="${esc(mapsLink)}" target="_blank" rel="noopener">${copy('Buka di Google Maps', 'Open in Google Maps')}</a></div>`;
@@ -202,7 +257,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       <h2 class="perspectives-heading" id="${id}-title">${title}</h2>
       ${intro ? `<p class="perspectives-section-intro">${esc(intro)}</p>` : ''}
       <div class="preview-card-grid article-card-grid">${cards.slice((page - 1) * pageSize, page * pageSize).map(article => `<article class="preview-card">
-        <div class="preview-cover"><img src="${article.image}" alt="" loading="lazy" onerror="this.hidden=true"></div>
+        <div class="preview-cover">${articleCover(article)}</div>
         <div class="preview-card-content"><p class="preview-meta">${article.author ? esc(article.author.name) : esc(article.cat)} · ${article.date}</p><h3>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
         <a class="cta cta-primary" href="${article.url}">${readLabel}<span class="preview-sr"> — ${esc(article.title)}</span></a></div>
       </article>`).join('')}</div>
@@ -210,13 +265,13 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     </div></section>`;
   };
 
-  const articleCards = (news) => {
-    const cards = posts.map(post => ({ ...post, image: articleImage(post), url: articleUrl(post.slug) }));
-    const articleSection = storySection(cards.filter(post => !post.author), {
+  const articleCards = () => {
+    const cards = allPosts.map(post => ({ ...post, url: articleUrl(post.slug) }));
+    const articleSection = storySection(cards.filter(post => !post.author && post.type !== 'news'), {
       id: 'article-list', title: copy('Artikel', 'Articles'), surface: 'section-warm',
       pageParam: 'page', readLabel: copy('Baca artikel', 'Read article')
     });
-    const newsSection = storySection(news.map(item => ({ ...item, image: articleImage(item) })), {
+    const newsSection = storySection(cards.filter(post => post.type === 'news'), {
       id: 'news-list', title: copy('Berita', 'News'),
       pageParam: 'news-page', readLabel: copy('Baca berita', 'Read news')
     });
@@ -230,12 +285,11 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
 
   const articleBreadcrumb = post => `<nav class="article-breadcrumb" aria-label="${copy('Jejak navigasi','Breadcrumb')}"><ol>
     <li><a href="${route.home}">${copy('Beranda','Home')}</a></li>
-    <li><a href="${route.stories}#${post.author ? 'leader-insights' : 'article-list'}">${post.author ? 'Leader Insights' : copy('Artikel','Articles')}</a></li>
+    <li><a href="${route.stories}#${post.author ? 'leader-insights' : post.type === 'news' ? 'news-list' : 'article-list'}">${post.author ? 'Leader Insights' : post.type === 'news' ? copy('Berita','News') : copy('Artikel','Articles')}</a></li>
     <li><span aria-current="page">${esc(post.title)}</span></li>
   </ol></nav>`;
 
-  const videoLibrary = () => {
-    const videos = [
+  const videos = [
       {
         file: 'capability',
         title: copy('Memetakan kemampuan tim', 'Mapping team capabilities'),
@@ -254,11 +308,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         summary: copy('Cara mendampingi tim saat mencoba keterampilan baru dan melihat perubahan dalam pekerjaan sehari-hari.', 'How to support teams as they practice new skills and observe changes in their daily work.'),
         speaker: leaders.maya
       }
-    ];
+  ];
+  const videoLibrary = () => {
     return `<section class="section-pad video-library" id="video-library" aria-labelledby="video-library-title"><div class="shell">
       <div class="split-heading"><h2 id="video-library-title">${copy('Video bersama para pemimpin','Videos with leaders')}</h2>
         <p>${copy('Pratinjau seri monolog dengan thumbnail ilustrasi, profil pembicara fiktif, dan klip contoh tanpa suara.','A preview of the monologue series with illustrative thumbnails, fictional speaker profiles, and silent sample clips.')}</p></div>
-      <div class="video-library-list">${videos.map(({file, title, summary, speaker}) => `<article class="video-story">
+      <div class="video-library-list">${videos.map(({file, title, summary, speaker}) => `<article class="video-story" id="episode-${file}">
         <div class="video-story-media">
           <video controls playsinline preload="none" tabindex="-1" poster="${speaker.photo}" aria-labelledby="video-${file}-title">
             <source src="assets/grow-preview/${file}.mp4" type="video/mp4">
@@ -332,12 +387,14 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const articlePage = () => {
     const post = selectedPost();
     const author = post.author;
-    const related = posts.filter(item => item !== post).slice(0, 3);
+    const isNews = post.type === 'news';
+    const featuredVideo = videos.find(video => video.speaker === author) || videos[0];
+    const related = (isNews ? [...newsPosts, ...posts] : posts).filter(item => item !== post).slice(0, 3);
     return `<main class="single-post">
       <section class="inner-hero preview-detail-hero single-post-hero">
         <div class="shell hero-inner">
           ${articleBreadcrumb(post)}
-          <p class="eyebrow single-post-label">${copy('Artikel contoh','Sample article')}</p>
+          <p class="eyebrow single-post-label">${isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
           <h1>${esc(post.title)}</h1>
           <ul class="single-post-meta" aria-label="${copy('Informasi artikel','Article information')}">
             <li>${author ? esc(author.name) : copy('Tim Dayalima','Dayalima Team')}</li>
@@ -348,11 +405,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       </section>
       <section class="section-pad">
         <div class="shell">
-          <figure class="single-post-cover"><img src="${articleImage(post)}" alt="" fetchpriority="high"></figure>
+          <figure class="single-post-cover">${articleCover(post, true)}</figure>
           <div class="preview-detail-layout">
             <article class="preview-prose" aria-label="${esc(post.title)}">
               <p class="single-post-intro">${esc(post.summary)}</p>
               ${post.sections.map(([id, title, body]) => `<h2 id="${id}">${esc(title)}</h2><p>${esc(body)}</p>`).join('')}
+              ${post.source ? `<p><a href="${post.source}">${copy('Lihat berita aslinya', 'Read the original news story')}</a></p>` : ''}
               ${author ? `<section class="leader-author-card" aria-labelledby="leader-author-title">
                 <img src="${author.photo}" alt="" width="96" height="96" loading="lazy">
                 <div><h2 id="leader-author-title">${copy('Tentang penulis', 'About the author')}</h2>
@@ -365,9 +423,14 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
             <aside class="article-sidebar">
               <nav class="article-sidebar-card" aria-labelledby="article-contents">
                 <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
+                <div class="article-sidebar-cover">${articleCover(post)}</div>
                 <ul class="preview-link-list">${post.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
               </nav>
               <section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
+                <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
+                  <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.speaker.photo}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
+                  <strong>${esc(featuredVideo.title)}</strong>
+                </a>
                 <a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
               </section>
             </aside>
@@ -378,7 +441,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       <section class="section-pad section-warm" aria-labelledby="related-posts"><div class="shell">
         <h2 class="perspectives-heading" id="related-posts">${copy('Artikel terkait','Related articles')}</h2>
         <div class="preview-card-grid related-post-grid">
-          ${related.map(item => `<article class="preview-card"><div class="preview-cover"><img src="${articleImage(item)}" alt="" loading="lazy"></div>
+          ${related.map(item => `<article class="preview-card"><div class="preview-cover">${articleCover(item)}</div>
             <div class="preview-card-content"><p class="preview-meta">${esc(item.cat)}</p><h3>${esc(item.title)}</h3>
               <p>${esc(item.summary)}</p><a class="cta cta-primary" href="${articleUrl(item.slug)}">${copy('Baca artikel','Read article')}<span class="preview-sr"> — ${esc(item.title)}</span></a>
             </div></article>`).join('')}

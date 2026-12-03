@@ -219,11 +219,29 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .article-sidebar-card .preview-link-list a { display: block; padding-block: 9px; text-decoration: none; }
 .article-sidebar-card .preview-link-list a:is(:hover, :focus-visible), .article-sidebar-video { color: var(--red); text-decoration: underline; text-underline-offset: .2em; }
 .article-sidebar-video { display: inline-block; }
+.article-sidebar-cover { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; margin-bottom: 16px; }
+.article-sidebar-cover img, .article-sidebar-video-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.article-sidebar-video-preview { display: grid; gap: 10px; margin-bottom: 14px; }
+.article-sidebar-video-preview:hover { color: var(--red); }
+.article-sidebar-video-thumbnail { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; }
+.article-sidebar-video-thumbnail img { position: absolute; inset: 0; }
+.article-sidebar-video-thumbnail span { position: relative; display: grid; place-items: center; width: 42px; aspect-ratio: 1; border: 1px solid #fff; border-radius: 50%; background: #28212be0; color: #fff; font-size: 15px; }
 .single-post-hero h1 { max-width: 22ch; font-size: clamp(35px, 6vw, 76px); line-height: 1.02; overflow-wrap: anywhere; }
 .single-post-hero .single-post-label { margin-top: clamp(20px, 3vw, 34px); }
 .single-post-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: #fffdf0e8; }
 .single-post-cover { margin: 0 0 clamp(30px, 5vw, 64px); }
 .single-post-cover img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--card-radius); }
+.leader-post-cover { position: relative; width: 100%; height: 100%; overflow: hidden; background: #351e28; color: #fff; }
+.leader-post-cover img, .single-post-cover .leader-post-cover img { position: absolute; inset: 0 0 0 auto; width: 55%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 50% 32%; }
+.leader-post-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #351e28 38%, #351e28e8 46%, transparent 64%); pointer-events: none; }
+.leader-post-cover-copy { position: relative; z-index: 1; width: 57%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(5px, 1vw, 12px); padding: clamp(10px, 1.6vw, 20px); }
+.leader-post-cover-copy span { font-size: .72rem; line-height: 1.2; }
+.leader-post-cover-copy span:first-child { color: #f0ce73; }
+.leader-post-cover-copy strong { font: 700 clamp(14px, 1.6vw, 25px)/1.05 var(--font-brand); }
+.single-post-cover .leader-post-cover { height: auto; aspect-ratio: 2 / 1; border-radius: var(--card-radius); }
+.single-post-cover .leader-post-cover-copy { position: absolute; inset-block: 0; height: auto; padding: clamp(16px, 5vw, 64px); }
+.single-post-cover .leader-post-cover-copy strong { font-size: clamp(20px, 4.6vw, 64px); }
+.single-post-cover .leader-post-cover-copy span { font-size: clamp(11px, 1.4vw, 17px); }
 .single-post .preview-prose { max-width: 70ch; }
 .single-post .single-post-intro { font-size: clamp(19px, 2vw, 25px); line-height: 1.5; }
 .leader-author-card {
@@ -257,7 +275,7 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
   .single-post .related-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .single-post-cover img { aspect-ratio: 16 / 9; }
+  .single-post-cover img, .single-post-cover .leader-post-cover { aspect-ratio: 16 / 9; }
   .single-post .related-post-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .related-jobs.preview-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 20px; }
@@ -275,6 +293,7 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .article-card-grid .preview-card-content .cta { margin-top: auto; }
 .video-library .split-heading { margin-block-end: var(--grid-space, 24px); }
 .video-library-list { display: grid; gap: var(--grid-space, 24px); }
+.video-story[id] { scroll-margin-top: 104px; }
 .video-story {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
