@@ -32,7 +32,7 @@
   const [heroUrl, heroLabel] = heroActions[key] || heroActions.about;
   const secondaryHeroAction = {
     business: link('alliance', copy('Kenali Strategic Aliance', 'Explore Strategic Aliance'), 'cta cta-secondary'),
-    stories: `<a class="cta cta-secondary" href="${route.stories}?view=leaders#video-library">${copy('Lihat kumpulan video', 'Explore the video library')}</a>`
+    stories: `<a class="cta cta-secondary" href="#video-library">${copy('Lihat kumpulan video', 'Explore the video library')}</a>`
   };
   const hero=`<section class="inner-hero inner-hero-${key}"><div class="shell hero-inner"><div class="eyebrow">${esc(c[lang].k)} <span>·</span> ${labels.tag}</div><h1>${esc(c[lang].h)}</h1><p>${esc(c[lang].d)}</p><div class="hero-actions"><a class="cta cta-primary" href="${heroUrl}"${key === 'solutions' ? ' data-inquiry-cta' : ''}>${heroLabel}</a>${secondaryHeroAction[key] || ''}</div></div></section>`;
   const renderCallout = (title, action) => `<section class="conversion-callout section-dark"><div class="shell conversion-callout-inner"><h2>${title}</h2><div class="conversion-callout-action">${action}</div></div></section>`;

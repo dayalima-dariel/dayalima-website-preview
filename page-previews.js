@@ -97,52 +97,52 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     </main>`;
   };
 
-  const articleCards = (articles) => {
-    const views = {
-      articles: copy('Artikel', 'Articles'),
-      news: copy('Berita', 'News'),
-      leaders: copy('Insight Pemimpin', 'Leader Insights')
-    };
+  const storySection = (cards, { id, title, surface, pageParam, readLabel }) => {
     const params = new URLSearchParams(location.search);
-    const requestedView = params.get('view');
-    const view = Object.hasOwn(views, requestedView) ? requestedView
-      : location.hash === '#video-library' ? 'leaders' : 'articles';
-    const storiesUrl = (category, page = 1, anchor = 'article-list') => {
-      const query = new URLSearchParams({ view: category });
-      if (page > 1) query.set('page', page);
-      return `${route.stories}?${query}#${anchor}`;
-    };
-    const tabs = `<nav class="perspectives-tabs" aria-label="${copy('Kategori Perspectives', 'Perspectives categories')}">
-      ${Object.entries(views).map(([id, label]) => `<a href="${storiesUrl(id)}"${id === view ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
-    </nav>`;
-    const cards = [{ ...feedback, url: articleUrl, type: 'articles' }, ...articles.map(article => ({
-      ...article, summary: article.desc[lang], image: 'assets/revamp-content/' + article.image
-    }))].filter(article => article.type === view);
     const pageSize = 9;
     const pageCount = Math.ceil(cards.length / pageSize);
-    const requested = Number(params.get('page'));
+    const requested = Number(params.get(pageParam));
     const page = Number.isInteger(requested) ? Math.max(1, Math.min(pageCount, requested)) : 1;
-    const pageLink = (number, text, label = text) =>
-      `<a href="${storiesUrl(view, number)}" aria-label="${label}">${text}</a>`;
-    const pagination = pageCount > 1 ? `<nav class="article-pagination" aria-label="${copy('Halaman hasil','Results pages')}">
+    const pageLink = (number, text, label = text) => {
+      const query = new URLSearchParams();
+      const otherParam = pageParam === 'page' ? 'news-page' : 'page';
+      const otherPage = Number(params.get(otherParam));
+      if (Number.isSafeInteger(otherPage) && otherPage > 1) query.set(otherParam, otherPage);
+      if (number > 1) query.set(pageParam, number);
+      const search = query.size ? '?' + query : '';
+      return `<a href="${route.stories}${search}#${id}" aria-label="${label}">${text}</a>`;
+    };
+    const pagination = pageCount > 1 ? `<nav class="article-pagination" aria-label="${copy('Halaman','Pages')} · ${title}">
       ${page > 1 ? pageLink(page - 1, copy('Sebelumnya','Previous')) : ''}
       ${Array.from({ length: pageCount }, (_, i) => i + 1).map(number => number === page
         ? `<span aria-current="page" aria-label="${copy('Halaman','Page')} ${number}">${number}</span>`
         : pageLink(number, String(number), copy('Halaman','Page') + ' ' + number)).join('')}
       ${page < pageCount ? pageLink(page + 1, copy('Berikutnya','Next')) : ''}
     </nav>` : '';
-    const readLabel = view === 'news' ? copy('Baca berita','Read news') : copy('Baca artikel','Read article');
-    return `<main>${hero}<section class="section-pad section-warm" id="article-list"><div class="shell">
-      <h2>Perspectives</h2>
-      ${tabs}
-      ${view === 'leaders' ? videoLibrary() : `
+    return `<section class="section-pad perspectives-section ${surface}" id="${id}" aria-labelledby="${id}-title"><div class="shell">
+      <h2 class="perspectives-heading" id="${id}-title">${title}</h2>
       <div class="preview-card-grid article-card-grid">${cards.slice((page - 1) * pageSize, page * pageSize).map(article => `<article class="preview-card">
         <div class="preview-cover"><img src="${article.image}" alt="" loading="lazy" onerror="this.hidden=true"></div>
         <div class="preview-card-content"><p class="preview-meta">${article.cat} · ${article.date}</p><h3>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
         <a class="cta cta-primary" href="${article.url}">${readLabel}<span class="preview-sr"> — ${esc(article.title)}</span></a></div>
       </article>`).join('')}</div>
-      ${pagination}`}
-    </div></section></main>`;
+      ${pagination}
+    </div></section>`;
+  };
+
+  const articleCards = (articles) => {
+    const cards = articles.map(article => ({
+      ...article, summary: article.desc[lang], image: 'assets/revamp-content/' + article.image
+    }));
+    const articleSection = storySection([{ ...feedback, url: articleUrl }, ...cards.filter(card => card.type === 'articles')], {
+      id: 'article-list', title: copy('Artikel', 'Articles'), surface: 'section-warm',
+      pageParam: 'page', readLabel: copy('Baca artikel', 'Read article')
+    });
+    const newsSection = storySection(cards.filter(card => card.type === 'news'), {
+      id: 'news-list', title: copy('Berita', 'News'), surface: '',
+      pageParam: 'news-page', readLabel: copy('Baca berita', 'Read news')
+    });
+    return `<main>${hero}${articleSection}${newsSection}${videoLibrary()}</main>`;
   };
 
   const articleBreadcrumb = `<nav class="article-breadcrumb" aria-label="${copy('Jejak navigasi','Breadcrumb')}"><ol>
@@ -175,7 +175,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         role: 'Product Owner, Performance'
       }
     ];
-    return `<section class="video-library" id="video-library" aria-labelledby="video-library-title">
+    return `<section class="section-pad section-warm video-library" id="video-library" aria-labelledby="video-library-title"><div class="shell">
       <div class="split-heading"><h2 id="video-library-title">${copy('Video bersama para pemimpin','Videos with leaders')}</h2>
         <p>${copy('Pratinjau dengan klip ilustrasi tanpa suara dan profil pembicara fiktif.','Preview with silent sample clips and fictional speaker profiles.')}</p></div>
       <div class="video-library-list">${videos.map(({file, title, summary, speaker, role}) => `<article class="video-story">
@@ -196,7 +196,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
           <p class="video-story-status" role="status" hidden></p>
         </div>
       </article>`).join('')}</div>
-    </section>`;
+    </div></section>`;
   };
 
   const bindVideoLibrary = () => {
@@ -247,7 +247,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       </ul></section><section class="article-sidebar-card"><h2>${copy('Bacaan terkait','Related reading')}</h2><ul class="preview-link-list">
         <li><a href="https://www.dayalima.com/en/articles/employee-experience/">Employee Experience</a></li>
         <li><a href="https://www.dayalima.com/en/articles/employee-engagement/">Employee Engagement</a></li>
-      </ul><a class="article-sidebar-video" href="${route.stories}?view=leaders#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
+      </ul><a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
       </section></aside></div></section>
       ${renderCallout(copy('Ingin menerapkan 360 degree feedback di organisasi Anda?', 'Planning to introduce 360 degree feedback?'),
         `<a class="cta cta-primary" data-inquiry-topic="leadership" href="${route.inquiry}?topic=leadership#inquiry-form">${copy('Diskusikan kebutuhan Anda','Discuss your needs')}</a>`)}
