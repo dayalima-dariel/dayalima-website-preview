@@ -14,7 +14,7 @@
     ? new URL(filename || home, 'https://dayalima-dariel.github.io/dayalima-website-preview/')
     : new URL(location.pathname, location.origin);
   const currentParams = new URLSearchParams(location.search);
-  for (const key of ['lang', 'role', 'view', 'page', 'topic']) {
+  for (const key of ['lang', 'role', 'post', 'view', 'page', 'topic']) {
     const value = currentParams.get(key);
     if (value && /^[a-z0-9-]+$/i.test(value)) shareUrl.searchParams.set(key, value);
   }
@@ -90,8 +90,8 @@
       ${dropdown(label.about, [
         [file('about'), copy('Cerita kami', 'Our story')],
         [file('career'), label.career],
-        [file('articles'), copy('Perspectives &amp; artikel', 'Perspectives &amp; articles')],
       ], 'site-nav-about')}
+      <a href="${file('articles')}"${page === 'stories' ? ' aria-current="page"' : page === 'article' ? ' aria-current="location"' : ''}>Perspectives</a>
       <a class="nav-feature" href="${richard}"${page === 'richard' ? ' aria-current="page"' : ''}>Global Collaboration</a>
       <a class="cta cta-primary" href="${contact}">${label.contact}</a>
       ${languageSwitch}

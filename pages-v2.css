@@ -217,6 +217,17 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .article-sidebar-card .preview-link-list { padding-left: 18px; margin: 0; }
 .article-sidebar-card li + li { margin-top: 8px; }
 .article-sidebar-video { display: inline-block; margin-top: 14px; color: var(--red); text-decoration: underline; text-underline-offset: .2em; }
+.single-post-hero h1 { max-width: 22ch; font-size: clamp(35px, 6vw, 76px); line-height: 1.02; overflow-wrap: anywhere; }
+.single-post-hero .single-post-label { margin-top: clamp(20px, 3vw, 34px); }
+.single-post-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: #fffdf0e8; }
+.single-post-cover { margin: 0 0 clamp(30px, 5vw, 64px); }
+.single-post-cover img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--card-radius); }
+.single-post .preview-prose { max-width: 70ch; }
+.single-post .single-post-intro { font-size: clamp(19px, 2vw, 25px); line-height: 1.5; }
+.single-post .preview-card-content .cta { margin-top: auto; }
+@media (max-width: 560px) {
+  .single-post-cover img { aspect-ratio: 16 / 9; }
+}
 .related-jobs.preview-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 20px; }
 .perspectives-section, .video-library { scroll-margin-top: 104px; }
 .perspectives-heading {

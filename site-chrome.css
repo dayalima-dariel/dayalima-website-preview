@@ -55,7 +55,7 @@
 .dropdown-menu a:hover,.dropdown-menu a:focus-visible{background:var(--surface-muted, #f4f4f5);color:#8f1c24}
 .topbar .mobile-menu{display:none}
 @media(max-width:1050px){.topbar nav{gap:20px;font-size:12px}.dropdown-menu{left:-12px}}
-@media(max-width:800px){
+@media(max-width:960px){
   .topbar{height:74px!important;padding-inline:18px}
   .topbar .mobile-menu{display:block;border:1px solid rgba(255,255,255,.65);border-radius:40px;background:transparent;color:white;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer}
   .topbar nav#home-nav{display:none;position:absolute;top:68px;left:0;right:0;align-items:stretch;flex-direction:column;gap:8px;padding:18px;background:#2b2026;color:#fff;box-shadow:0 16px 35px rgba(18,12,16,.24)}
@@ -97,7 +97,7 @@
   gap: 12px 22px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .topbar nav#home-nav {
     top: 100%;
     max-height: calc(100dvh - 74px);
@@ -141,7 +141,7 @@
   background: var(--surface-muted);
 }
 
-@media (min-width: 801px) and (max-width: 1000px) {
+@media (min-width: 961px) and (max-width: 1140px) {
   .topbar.site-header {
     gap: 12px;
     padding-inline: 22px;
