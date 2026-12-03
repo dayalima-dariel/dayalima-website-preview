@@ -47,6 +47,17 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         ['tindakan', copy('Pilih tindakan bersama tim', 'Choose an action with the team'), copy('Sepakati cara sederhana untuk mencatat perubahan prioritas serta pekerjaan yang perlu ditunda. Tentukan siapa yang mengomunikasikan keputusan dan kapan tim akan meninjaunya.', 'Agree on a simple way to record changes in priorities and identify work that needs to wait. Decide who communicates the decision and when the team will review the arrangement.')],
         ['laporkan', copy('Sampaikan perkembangan kepada tim', 'Report back to the team'), copy('Setelah uji coba, bagikan apa yang berubah dan apa yang masih menghambat. Gunakan masukan tim dan contoh pekerjaan yang tertunda untuk memilih langkah berikutnya.', 'After the trial, share what changed and what still stands in the way. Use team feedback and examples of delayed work to decide what to do next.')]
       ]
+    },
+    {
+      slug: 'coaching-tim', image: 'home-leadership-workshop.webp', published: '2026-08-06', date: copy('6 Agustus 2026', '6 August 2026'),
+      cat: copy('Pengembangan Kepemimpinan', 'Leadership Development'),
+      title: copy('Coaching Tim: Dari Percakapan ke Tindakan', 'Team Coaching: From Conversation to Action'),
+      summary: copy('Cara menutup sesi coaching dengan satu tindakan yang bisa dicoba dan ditinjau bersama.', 'How to end a coaching session with one action the team can try and review together.'),
+      sections: [
+        ['tujuan', copy('Tentukan tujuan percakapan', 'Define the purpose'), copy('Mulai dengan satu situasi kerja yang ingin diperbaiki. Minta anggota tim menjelaskan kapan masalah muncul dan bagaimana dampaknya pada pekerjaan.', 'Choose one work situation to improve. Ask team members when the problem occurs and how it affects their work.')],
+        ['praktik', copy('Sepakati langkah kecil', 'Agree on a small next step'), copy('Pilih satu tindakan yang bisa dicoba sebelum pertemuan berikutnya. Misalnya, konfirmasi keputusan dan pemilik tugas melalui catatan singkat setelah rapat.', 'Choose one action to try before the next meeting. For example, confirm decisions and task owners in a brief note after each meeting.')],
+        ['evaluasi', copy('Tinjau apa yang berubah', 'Review what changed'), copy('Pada pertemuan berikutnya, bahas satu contoh ketika langkah itu membantu dan satu hal yang masih perlu disesuaikan.', 'At the next meeting, discuss one example of where the action helped and one thing that still needs adjustment.')]
+      ]
     }
   ];
 
@@ -252,9 +263,33 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     });
   };
 
+  const shareArticle = post => {
+    const base = location.protocol === 'file:'
+      ? 'https://dayalima-dariel.github.io/dayalima-website-preview/'
+      : location.href;
+    const url = encodeURIComponent(new URL(articleUrl(post.slug), base).href);
+    const title = encodeURIComponent(post.title);
+    const links = [
+      ['WhatsApp', 'https://wa.me/?text=' + title + '%20' + url, 'M12 2a10 10 0 0 0-8.6 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.7 14.5l-.4-.2-2 .5.6-2-.3-.4A8 8 0 0 1 12 4ZM9.2 7.5c-.3 0-.7.2-.9.5-.5.5-.7 1.1-.5 1.9.5 2.8 3.9 6 6.6 6.2.8.1 1.8-.5 2-1.1l.2-.8c0-.2-.2-.4-.4-.5l-1.9-.9c-.3-.1-.5-.1-.7.2l-.6.8c-.2.2-.4.1-.6 0-1.1-.5-2.2-1.5-2.8-2.6-.1-.2-.1-.4.1-.5l.5-.6c.2-.2.2-.4.1-.6l-.7-1.7c-.1-.2-.2-.3-.4-.3Z'],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + url, 'M22 12a10 10 0 1 0-11.6 9.9v-7H8v-3h2.4V9.6c0-2.4 1.4-3.8 3.7-3.8 1.1 0 2.1.2 2.1.2v2.4H15c-1.2 0-1.6.8-1.6 1.6v1.9h2.7l-.4 3h-2.3v7A10 10 0 0 0 22 12Z'],
+      ['X', 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title, 'M3 3h5.2l5 6.7L19 3h2.1l-7 8.1L22 21h-5.2l-5.6-7.5L4.7 21H2.5l7.7-8.9L3 3Zm3.3 1.7L17.7 19.3h1.7L8 4.7H6.3Z'],
+      ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + url, 'M3.5 2h17A1.5 1.5 0 0 1 22 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 20.5v-17A1.5 1.5 0 0 1 3.5 2ZM6 9v9h3V9H6Zm1.5-4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM11 9v9h3v-4.2c0-2.4 3-2.6 3-.1V18h3v-5.1c0-4.1-4.3-4.7-6-2.7V9h-3Z'],
+      ['Email', 'mailto:?subject=' + title + '&body=' + url, 'M3.5 4h17A1.5 1.5 0 0 1 22 5.5v.7l-9.3 6.2a1.3 1.3 0 0 1-1.4 0L2 6.2v-.7A1.5 1.5 0 0 1 3.5 4ZM2 8.6l8.2 5.5a3.2 3.2 0 0 0 3.6 0L22 8.6v9.9a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8.6Z']
+    ];
+    return `<nav class="article-share" aria-labelledby="article-share-title">
+      <h2 id="article-share-title">${copy('Bagikan', 'Share')}</h2>
+      <ul>${links.map(([name, href, icon]) => {
+        const label = copy('Bagikan via ', 'Share via ') + name;
+        return `<li><a href="${esc(href)}" aria-label="${label}" title="${label}"${name === 'Email' ? '' : ' target="_blank" rel="noopener noreferrer"'}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${icon}"/></svg>
+        </a></li>`;
+      }).join('')}</ul>
+    </nav>`;
+  };
+
   const articlePage = () => {
     const post = selectedPost();
-    const related = posts.filter(item => item !== post);
+    const related = posts.filter(item => item !== post).slice(0, 3);
     return `<main class="single-post">
       <section class="inner-hero preview-detail-hero single-post-hero">
         <div class="shell hero-inner">
@@ -286,11 +321,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
               </section>
             </aside>
           </div>
+          ${shareArticle(post)}
         </div>
       </section>
       <section class="section-pad section-warm" aria-labelledby="related-posts"><div class="shell">
         <h2 class="perspectives-heading" id="related-posts">${copy('Artikel terkait','Related articles')}</h2>
-        <div class="preview-card-grid">
+        <div class="preview-card-grid related-post-grid">
           ${related.map(item => `<article class="preview-card"><div class="preview-cover"><img src="${articleImage(item)}" alt="" loading="lazy"></div>
             <div class="preview-card-content"><p class="preview-meta">${esc(item.cat)}</p><h3>${esc(item.title)}</h3>
               <p>${esc(item.summary)}</p><a class="cta cta-primary" href="${articleUrl(item.slug)}">${copy('Baca artikel','Read article')}<span class="preview-sr"> — ${esc(item.title)}</span></a>
