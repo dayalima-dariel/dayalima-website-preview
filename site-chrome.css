@@ -1,0 +1,157 @@
+@import url("typography.css");
+
+:root {
+  --surface-base: #fff;
+  --surface-muted: #f4f4f5;
+}
+
+/* Shared presentation for the Dayalima preview header and footer. */
+.site-header,.site-footer{font:400 16px/1.65 var(--font-brand);letter-spacing:normal}
+.site-header a,.site-footer a{color:inherit;text-decoration:none}
+.site-header .brand,.site-footer .brand{display:inline-flex;align-items:center;flex-shrink:0}
+.site-header .dayalima-logo,.site-footer .dayalima-logo{display:block;width:158px;max-width:100%;max-height:48px;object-fit:contain;object-position:left center}
+.site-header .dayalima-logo{filter:brightness(0) invert(1)}
+.site-header{height:88px;display:flex;justify-content:space-between;align-items:center;gap:18px;color:#fff}
+.site-header #home-nav{display:flex;align-items:center;gap:34px;font-size:13px;font-weight:600}
+.site-header .nav-cta{padding:13px 19px;border:1px solid rgba(255,255,255,.72);border-radius:50px;white-space:nowrap}
+.site-header #home-nav .language-trigger{display:inline-flex;width:auto;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1px solid currentColor;border-radius:24px}
+.language-flag{display:block;width:24px;height:auto;border:1px solid #27212626;border-radius:2px}
+.site-header #home-nav .language-options{left:auto;right:0;min-width:0;width:max-content;grid-template-columns:repeat(2,44px);gap:4px;padding:5px}
+.site-header #home-nav .language-options .language-choice{display:grid;width:44px;height:40px;place-items:center;padding:0;border-radius:4px}
+.site-header #home-nav .language-options .is-current{background:#f5ebe9;box-shadow:inset 0 -2px #a52228}
+.site-footer{background:linear-gradient(125deg,#a52228 0%,#a52228 70%,#921d28 100%);border-top:4px solid #f2cf36;color:#fff;padding:70px 0 24px}
+.site-footer-inner{width:min(1240px,calc(100% - 64px));margin:auto}
+.site-footer .footer-top{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:40px;padding-bottom:58px}
+.site-footer .footer-about p{font-size:13px;color:#ffffffd1;max-width:260px;line-height:1.7;margin:20px 0 0}
+.site-footer h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffdf50;margin:8px 0 20px}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:13px;color:#ffffffe6}
+.site-footer .footer-contact{font-size:13px;line-height:1.8;color:#ffffffe6}
+.site-footer .footer-contact a{text-decoration:underline;text-underline-offset:4px}
+.site-footer .footer-bottom{border-top:1px solid #ffffff5c;padding-top:20px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#ffffffc7}
+.site-footer .footer-bottom-links{display:flex;flex-wrap:wrap;gap:22px}
+.site-footer a:hover{color:#ffdf50}
+.site-footer .footer-social h4{margin-bottom:10px}
+.site-header a:focus-visible,.site-header button:focus-visible,.site-footer a:focus-visible{outline:2px solid #f2cf36;outline-offset:3px}
+@media(max-width:1050px){.site-header #home-nav{gap:20px;font-size:12px}}
+@media(max-width:800px){.site-footer .footer-top{grid-template-columns:1fr 1fr;gap:35px}.site-footer .footer-about{grid-column:1/-1}.site-footer .footer-bottom{flex-direction:column}}
+@media(max-width:560px){.site-footer-inner{width:calc(100% - 36px)}.site-footer .footer-top{gap:26px 16px}.site-footer .footer-contact{font-size:12px}.site-header .dayalima-logo{width:132px}}
+
+/* Grouped navigation shared by the Home and inner page headers. */
+.topbar{position:fixed!important;inset:0 0 auto!important;left:0!important;right:0!important;top:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding-inline:max(32px,calc((100% - 1240px)/2));z-index:1000!important;transition:color .22s,box-shadow .22s}
+.topbar:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(36,33,38,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .22s;z-index:0}
+.topbar>*{z-index:1}
+.topbar.is-scrolled{color:#242126;box-shadow:0 6px 24px rgba(36,33,38,.06)}
+.topbar.is-scrolled:before{opacity:1}
+.topbar.is-scrolled .brand img{filter:none!important}
+.topbar.is-scrolled .nav-cta{color:#242126!important;border-color:rgba(36,33,38,.35)!important}
+.topbar.is-scrolled .mobile-menu,.topbar.is-scrolled .menu-toggle{color:#242126;border-color:rgba(36,33,38,.35)}
+.topbar nav .nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 0;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.dropdown-caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+.dropdown-toggle[aria-expanded="true"] .dropdown-caret{transform:rotate(225deg) translate(-1px,-1px)}
+.dropdown-menu{position:absolute;top:calc(100% + 12px);left:-18px;min-width:210px;padding:9px;background:#fff;color:#272126;box-shadow:0 16px 40px rgba(20,14,18,.2);border:1px solid rgba(36,33,38,.1);display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .18s,transform .18s,visibility .18s;z-index:20}
+.nav-dropdown:not(.language-switch):hover .dropdown-menu,.nav-dropdown:not(.language-switch):focus-within .dropdown-menu,.nav-dropdown:has(.dropdown-toggle[aria-expanded="true"]) .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-menu a{display:block;padding:10px 12px;font-size:13px;line-height:1.35;color:#272126;white-space:nowrap}
+.dropdown-menu a:hover,.dropdown-menu a:focus-visible{background:var(--surface-muted, #f4f4f5);color:#8f1c24}
+.topbar .mobile-menu{display:none}
+@media(max-width:1050px){.topbar nav{gap:20px;font-size:12px}.dropdown-menu{left:-12px}}
+@media(max-width:800px){
+  .topbar{height:74px!important;padding-inline:18px}
+  .topbar .mobile-menu{display:block;border:1px solid rgba(255,255,255,.65);border-radius:40px;background:transparent;color:white;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer}
+  .topbar nav#home-nav{display:none;position:absolute;top:68px;left:0;right:0;align-items:stretch;flex-direction:column;gap:8px;padding:18px;background:#2b2026;color:#fff;box-shadow:0 16px 35px rgba(18,12,16,.24)}
+  .topbar nav#home-nav.is-open{display:flex}
+  .topbar nav#home-nav .nav-dropdown{display:block}
+  .topbar nav#home-nav .dropdown-toggle{width:100%;justify-content:space-between;padding:10px 2px}
+  .topbar nav#home-nav .dropdown-menu{position:static;display:none;min-width:0;padding:4px 0 8px;box-shadow:none;border:0;background:transparent;color:#fff;opacity:1;visibility:visible;transform:none}
+  .topbar nav#home-nav .nav-dropdown:has(.dropdown-toggle[aria-expanded="true"]) .dropdown-menu{display:grid}
+  .topbar nav#home-nav .dropdown-menu a{color:rgba(255,255,255,.82);white-space:normal;padding:9px 12px}
+  .topbar nav#home-nav .dropdown-menu a:hover,.topbar nav#home-nav .dropdown-menu a:focus-visible{background:rgba(255,255,255,.08);color:#f2cf36}
+  .topbar nav#home-nav .nav-cta{display:block;text-align:center;margin-top:5px}
+  .topbar nav#home-nav .language-switch{align-self:flex-start}
+  .topbar nav#home-nav .language-options{margin-top:6px;background:#fff;border-radius:6px}
+}
+.topbar nav .nav-feature{white-space:nowrap}
+
+.footer-social{margin-top:20px}
+.footer-social h4{margin-bottom:10px}
+.social-links{display:flex;flex-wrap:wrap;gap:8px}
+.social-links a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.55);border-radius:24px;padding:6px 11px;font-size:12px;font-weight:600;transition:background .18s ease,color .18s ease}
+.social-links a:hover{background:#ffdf50;color:#5b1d21!important}
+.footer .social-links a{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.footer .social-links img{display:block;width:19px;height:19px;filter:none}
+.footer .social-links a:hover img,.footer .social-links a:focus-visible img{filter:brightness(0)}
+
+.footer .dayalima-logo{filter:brightness(0) invert(1)}
+
+.site-footer .footer-contact {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.site-footer .footer-contact br {
+  display: none;
+}
+
+.site-footer .footer-bottom-links {
+  gap: 12px 22px;
+}
+
+@media (max-width: 800px) {
+  .topbar nav#home-nav {
+    top: 100%;
+    max-height: calc(100dvh - 74px);
+    overflow-y: auto;
+    padding: 16px 18px 22px;
+  }
+
+  .topbar nav#home-nav > a:not(.nav-cta),
+  .topbar nav#home-nav .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+}
+.site-header .header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header #home-nav {
+  margin-inline-start: auto;
+}
+
+.site-header .header-share-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.site-header .header-share-link:hover {
+  background: #ffffff24;
+}
+
+.site-header.is-scrolled .header-share-link:hover {
+  color: #a52228;
+  background: var(--surface-muted);
+}
+
+@media (min-width: 801px) and (max-width: 1000px) {
+  .topbar.site-header {
+    gap: 12px;
+    padding-inline: 22px;
+  }
+
+  .site-header #home-nav {
+    gap: clamp(10px, 1.4vw, 14px);
+  }
+
+  .site-header .dayalima-logo {
+    width: 128px;
+  }
+}

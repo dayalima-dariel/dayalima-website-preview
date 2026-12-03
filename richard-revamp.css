@@ -1,0 +1,45 @@
+@import url("pages-v2.css") layer(revamp);
+
+/* Keep the standalone landing page styles in charge of its content. */
+@layer revamp {
+  body[data-page="richard"] main,
+  body[data-page="richard"] main *,
+  body[data-page="richard"] main *::before,
+  body[data-page="richard"] main *::after {
+    all: revert-layer;
+  }
+}
+
+body[data-page="richard"] {
+  padding-top: 86px;
+}
+
+body[data-page="richard"] main [id] {
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 800px) {
+  body[data-page="richard"] {
+    padding-top: 74px;
+  }
+
+  body[data-page="richard"] main [id] {
+    scroll-margin-top: 74px;
+  }
+}
+
+@media (max-width: 420px) {
+  body[data-page="richard"] main :is(h1, h2) {
+    overflow-wrap: anywhere;
+  }
+
+  body[data-page="richard"] main :is(.collaboration-intro, .journey, .community) h2 {
+    font-size: clamp(28px, 8.5vw, 36px);
+  }
+
+  body[data-page="richard"] main .program-cta-panel .cta {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+}

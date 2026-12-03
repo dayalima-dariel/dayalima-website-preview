@@ -1,0 +1,59 @@
+:root {
+  --card-radius: 8px;
+  --card-border: #2b202624;
+  --card-border-dark: #ffffff38;
+  --card-shadow: 0 8px 24px rgb(43 32 38 / 8%);
+}
+
+/* Standalone cards start with a border. Elevation signals an action. */
+main :is(.business-grid.ecosystem-extra .business-card, .business-card,
+         .business-row, .insight-item, .preview-card, .leader-card, .program-preview) {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+}
+
+main #leadership .leader-card { border-color: var(--card-border-dark); }
+main .preview-card .preview-cover { border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; }
+
+@media (hover: hover) {
+  main :is(.business-grid.ecosystem-extra .business-card, .business-card, .business-row,
+           a.insight-item, .preview-card, .leader-card):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
+  }
+}
+
+main :is(.business-grid.ecosystem-extra .business-card, .business-card, .insight-item, .leader-card):focus-visible {
+  outline: 2px solid #a52228;
+  outline-offset: 3px;
+  box-shadow: var(--card-shadow);
+  transform: none;
+}
+main #leadership .leader-card:focus-visible { outline-color: #f2cf36; }
+main :is(.business-row, .preview-card):focus-within { box-shadow: var(--card-shadow); }
+
+/* Forms carry elevation because completing them is the page's main task. */
+main .preview-form {
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Editorial and informational panels use edges and layout instead of shadows. */
+main :is(.aliansi-section .alliance-card, .solution-card,
+         .outcome-grid article, .program-row, .foundation-programs article,
+         .preview-aside, .review-grid article, .recognition-image, .program-cta-panel) {
+  border-radius: 0;
+  box-shadow: none;
+}
+main .aliansi-section .alliance-card:is(:hover, :focus-within) { box-shadow: none; }
+main .aliansi-section .alliance-card { border-color: var(--card-border-dark); }
+main .preview-aside { border-inline: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+
+@media (prefers-reduced-motion: reduce) {
+  main :is(.business-grid.ecosystem-extra .business-card, .business-card, .business-row,
+           .insight-item, .preview-card, .leader-card):is(:hover, :focus-within) {
+    transform: none;
+    transition: none;
+  }
+}

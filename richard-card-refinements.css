@@ -1,0 +1,29 @@
+/* Card upgrades requested in review */
+.hero h1{max-width:13ch;font-size:clamp(3.05rem,4.65vw,5rem);line-height:1.04}
+.hero-photo img{object-position:68% center}
+.profile-section .portrait{background-position:92% 45%}
+.profile-section .detail{padding-top:38px;padding-bottom:38px}
+.programs{gap:18px;margin-top:38px;border:0;background:transparent}
+.program{position:relative;min-height:245px;padding:33px 30px;border:1px solid #dedede;background:#fff;box-shadow:0 9px 24px rgba(24,24,24,.06);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.program:before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.program:hover{transform:translateY(-7px);border-color:var(--red);box-shadow:0 18px 34px rgba(24,24,24,.14)}
+.program:hover:before{transform:scaleX(1)}
+.program h3{margin:0 0 18px;font-size:1.48rem}.program p{font-size:13px;line-height:1.65}
+.timeline{gap:18px;border:0}
+.step{min-height:250px;padding:30px 28px;border:1px solid rgba(255,255,255,.22);background:#343434;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.step:not(:first-child){padding-left:28px}.step:hover{transform:translateY(-7px);border-color:var(--accent);background:#3b3b3b}.step h3{font-size:1.48rem}.step p{font-size:13px;line-height:1.62}
+@media(max-width:760px){.hero h1{max-width:11ch;font-size:3.1rem}.hero-photo img{object-position:68% center}.profile-section .portrait{background-position:92% center}.profile-section .detail{padding-top:38px;padding-bottom:38px}.programs,.timeline{gap:12px}.program{min-height:0;padding:27px 24px}.step,.step:not(:first-child){padding:26px 24px;border:1px solid rgba(255,255,255,.22)}}
+
+/* Solo portrait and icon-led credentials */
+.hero-photo{background:#1c1c1c}.hero-photo img{object-fit:cover;object-position:center 34%}
+.band{padding:21px 0}.band-items{gap:0}.band-item{display:flex;align-items:center;gap:15px;min-height:58px;padding:0 24px;border-left:1px solid rgba(37,37,37,.16)}.band-item:first-child{padding-left:0;border-left:0}.band-icon{display:grid;flex:0 0 31px;place-items:center;width:31px;height:31px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:17px;font-style:normal;font-weight:800;line-height:1}.band-item strong{margin-bottom:2px}.band-item span{display:block;line-height:1.45}
+.hero-photo img{object-position:center center}.profile-section .detail h2{font-size:clamp(2.35rem,3.35vw,3.75rem);line-height:1.05}
+@media(max-width:760px){.hero-photo img{object-position:center 30%}.band{padding:18px 0}.band-item,.band-item:first-child{padding:12px 0;border-left:0;border-bottom:1px solid rgba(37,37,37,.16)}.band-item:last-child{border-bottom:0}.band-icon{flex-basis:29px;width:29px;height:29px}}
+
+/* Supplied Richard Barrett imagery */
+.profile-section .portrait{background-image:url('assets/richard-barrett/richard-barrett-profile-v2.webp');background-position:52% 48%}
+.community{background-image:linear-gradient(90deg,rgba(18,18,18,.82) 0%,rgba(35,18,18,.55) 44%,rgba(162,31,33,.22) 100%),url('assets/richard-barrett/wp-optimized-2026-11/richard-barrett-cta-refined-v1.webp')}
+
+/* Richard Barrett profile resources */
+.profile-links{margin-top:22px;padding-top:17px;border-top:1px solid #aaa}.profile-role{margin:0 0 12px;color:#555;font-size:11px;font-weight:700;line-height:1.5}.profile-actions{display:flex;flex-wrap:wrap;gap:8px}.profile-actions a{display:inline-flex;align-items:center;min-height:34px;padding:7px 10px;border:1px solid var(--red);color:var(--red);font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;transition:background .2s,color .2s}.profile-actions a:hover,.profile-actions a:focus-visible{background:var(--red);color:#fff}
+@media(max-width:760px){.profile-links{margin-top:20px}.profile-actions{gap:7px}.profile-actions a{font-size:8px;padding:7px 9px}}

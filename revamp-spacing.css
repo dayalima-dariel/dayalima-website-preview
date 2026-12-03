@@ -1,0 +1,337 @@
+:root {
+  --section-space: clamp(54px, 7.4vw, 104px);
+  --section-space-compact: clamp(44px, 5.5vw, 76px);
+  --heading-space: clamp(24px, 3.5vw, 44px);
+  --card-space: clamp(18px, 2.35vw, 34px);
+  --grid-space: clamp(16px, 2vw, 26px);
+}
+
+/* Shared section rhythm for the Home and inner-page templates. */
+main .section-pad,
+main#top > :is(.intro, .section:not(.foundation), .trusted, .timeline) {
+  padding-block: var(--section-space);
+}
+
+main#top > :is(.trusted, .home-events, .home-insights, .recognition),
+main .conversion-callout.section-dark {
+  padding-block: var(--section-space-compact);
+}
+
+main :is(.section-head, .split-heading) {
+  column-gap: clamp(24px, 5vw, 68px);
+  row-gap: 16px;
+  margin-block-end: var(--heading-space);
+}
+
+main :is(.section-head, .split-heading) p + .cta {
+  margin-block-start: 16px;
+}
+
+main :is(.section-head, .split-heading) h2 {
+  text-wrap: balance;
+}
+
+main#top :is(.home-events, .home-insights) .section-head h2 {
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.08;
+}
+
+/* Use the Home hero's left alignment, type rhythm and brand tones. */
+main .inner-hero {
+  min-height: clamp(440px, 49vw, 570px);
+  padding-block: clamp(124px, 13vw, 160px) var(--section-space-compact);
+  background: linear-gradient(112deg, #651922, #83232d 58%, #39242b);
+}
+
+main .inner-hero h1 {
+  font-size: clamp(38px, 7vw, 78px);
+  line-height: 1.04;
+  margin-block: 20px 22px;
+  overflow-wrap: break-word;
+}
+
+main .inner-hero .hero-inner > p {
+  line-height: 1.65;
+}
+
+main .inner-hero::before,
+main .inner-hero::after {
+  opacity: .5;
+  pointer-events: none;
+}
+
+main#top > .hero .hero-copy h1 {
+  line-height: 1.04;
+  margin-block-end: 22px;
+  overflow-wrap: break-word;
+}
+
+main#top > .hero .hero-copy p {
+  margin-block-end: 24px;
+  line-height: 1.65;
+}
+
+main .hero-actions,
+main#top .hero-copy .actions {
+  gap: 14px;
+}
+
+body:is([data-page="contact"], [data-page="inquiry"], [data-page="job"]) main .inner-hero {
+  min-height: auto;
+  padding-block: clamp(112px, 12vw, 146px) var(--section-space-compact);
+}
+
+body:is([data-page="contact"], [data-page="inquiry"], [data-page="job"]) .inner-hero h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.05;
+  margin-block: 18px;
+  overflow-wrap: break-word;
+}
+
+/* Align card media, text and actions while keeping each existing grid. */
+main :is(.business-grid, .preview-card-grid, .values-grid) {
+  gap: var(--grid-space);
+}
+
+main#top :is(.business-card, .insight-item) {
+  min-width: 0;
+  padding: var(--card-space);
+}
+
+main .preview-card-content {
+  padding: var(--card-space);
+}
+
+main .preview-card-content > .cta {
+  margin-block-start: auto;
+}
+
+main .preview-card .preview-cover {
+  margin: var(--card-space) var(--card-space) 0;
+  border-radius: calc(var(--card-radius) / 2);
+}
+
+main .program-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--grid-space);
+}
+
+main .program-preview {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface-base);
+}
+
+main .program-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+main .program-preview-copy {
+  padding: var(--card-space);
+}
+
+main .program-preview-copy > span {
+  color: var(--red);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+main .program-preview-copy h3 {
+  margin-block: 8px 10px;
+}
+
+main .ecosystem-callout + .business-directory {
+  margin-block-start: var(--heading-space);
+}
+
+main .foundation-business-link {
+  margin-block-start: var(--heading-space);
+  padding-block-start: var(--heading-space);
+  border-block-start: 1px solid var(--card-border);
+}
+
+main .foundation-business-link p {
+  margin-block: 8px 18px;
+}
+
+main .solution-service-details {
+  margin-block: 24px 0;
+}
+
+main .solution-service-details > div {
+  padding-block: 14px;
+  border-block-start: 1px solid var(--card-border);
+}
+
+main .solution-service-details dt {
+  font-weight: 700;
+}
+
+main .solution-service-details dd {
+  margin: 5px 0 0;
+  line-height: 1.55;
+}
+
+main .solution-foundations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--grid-space);
+  margin-inline: auto;
+}
+
+main .solution-foundations > div {
+  border-color: var(--card-border-dark);
+}
+
+main .office-layout address {
+  margin-block: 12px 18px;
+}
+
+main .contact-layout > div > p + .cta {
+  margin-block-start: 16px;
+}
+
+main .office-map .cta {
+  margin-block-start: 14px;
+}
+
+@media (min-width: 901px) {
+  main .office-layout .office-primary {
+    grid-row: span 2;
+  }
+}
+
+main#top .business-card .card-bottom {
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block-start: 16px;
+}
+
+main#top .insights-grid {
+  gap: var(--grid-space);
+}
+
+main#top .insight-item {
+  min-width: 0;
+}
+
+main#top .insight-item .insight-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 18px;
+  border-radius: calc(var(--card-radius, 8px) / 2);
+}
+
+main#top .insight-item > h3 {
+  line-height: 1.24;
+  overflow-wrap: break-word;
+}
+
+main#top .insight-item > p {
+  margin-block-end: 20px;
+}
+
+main#top .insight-item > .cta {
+  margin-block-start: auto;
+}
+
+main#top .rb-feature__content {
+  padding: clamp(32px, 5.3vw, 84px);
+}
+
+main#top .rb-feature__details {
+  gap: 16px;
+}
+
+/* Keep the journey from solution to inquiry and the form easy to scan. */
+main .solution-phase .inquiry-topics {
+  gap: 16px;
+  margin-block-start: 26px;
+}
+
+main .solution-phase .inquiry-topic-link {
+  gap: 12px;
+  padding: 20px;
+}
+
+main .solution-phase .inquiry-topic-action {
+  padding-block-start: 12px;
+  border-block-start: 1px solid #a5222824;
+}
+
+main :is(.contact-layout, .inquiry-layout, .office-layout, .preview-detail-layout) {
+  gap: clamp(24px, 4.5vw, 60px);
+}
+
+main .preview-form {
+  gap: 20px;
+  padding: clamp(20px, 3.4vw, 42px);
+}
+
+main .preview-form-grid {
+  gap: 18px;
+}
+
+main .preview-form label {
+  gap: 8px;
+}
+
+main .preview-form :is(input, select, textarea) {
+  min-height: 44px;
+}
+
+main .preview-form > .cta {
+  justify-self: start;
+}
+
+main .inquiry-sidebar > :not(:first-child) {
+  margin-block-start: 18px;
+}
+
+main .preview-prose {
+  line-height: 1.75;
+}
+
+main .preview-prose h2 {
+  margin-block: 32px 14px;
+}
+
+main .conversion-callout-inner {
+  gap: clamp(20px, 4vw, 52px);
+}
+
+main .conversion-callout-inner > .cta {
+  justify-self: start;
+  max-width: 100%;
+}
+
+#leadership .leader-info {
+  padding: 16px;
+}
+
+@media (max-width: 800px) {
+  main#top > .hero .hero-copy h1 {
+    font-size: clamp(38px, 8.5vw, 62px);
+  }
+}
+
+@media (max-width: 550px) {
+  #leadership .leadership-grid {
+    gap: 12px;
+  }
+
+  #leadership .leader-info {
+    padding: 14px 12px;
+  }
+
+  main .preview-form :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}

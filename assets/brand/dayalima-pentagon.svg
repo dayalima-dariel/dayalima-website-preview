@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 285">
+  <title>Dayalima pentagon</title>
+  <polygon fill="#812e36" points="54.5,14.5 230.2,14.5 284,179.9 142.4,282.5 0.9,179.9"/>
+  <polygon fill="#bd1622" points="54.5,14.5 230.2,14.5 142,127.7"/>
+  <polygon fill="#b04143" points="230.2,14.5 284,179.9 142,127.7"/>
+  <polygon fill="#a93338" points="284,179.9 142.4,282.5 142,127.7"/>
+  <polygon fill="#7a212e" points="142.4,282.5 0.9,179.9 142,127.7"/>
+</svg>

@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-Light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-Heavy.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-RegularItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-MediumItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "T-Star Pro";
+  src: url("assets/fonts/t-star-pro/T-StarPro-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-brand: "T-Star Pro", Arial, sans-serif;
+  font-family: var(--font-brand);
+}
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
