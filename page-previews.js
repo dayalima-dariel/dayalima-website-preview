@@ -17,17 +17,17 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const leaders = {
     nadia: {
       name: 'Nadia Pratama', role: 'Product Owner, Assessment',
-      photo: 'assets/leader-insights/nadia-pratama.webp',
+      photo: 'assets/leader-insights/cover-asesmen.webp', coverPosition: 17,
       bio: copy('Nadia berfokus pada cara organisasi menerjemahkan hasil asesmen menjadi prioritas pengembangan yang bisa ditindaklanjuti oleh manajer.', 'Nadia focuses on how organizations turn assessment results into development priorities that managers can act on.')
     },
     arif: {
       name: 'Arif Wicaksana', role: 'Director, Leadership Development',
-      photo: 'assets/leader-insights/arif-wicaksana.webp',
+      photo: 'assets/leader-insights/cover-umpan-balik.webp', coverPosition: 41,
       bio: copy('Arif berfokus pada pengembangan manajer, termasuk cara memberi umpan balik dan membangun kebiasaan belajar di tempat kerja.', 'Arif focuses on manager development, including how to give feedback and build learning habits at work.')
     },
     maya: {
       name: 'Maya Santoso', role: 'Product Owner, Performance',
-      photo: 'assets/leader-insights/maya-santoso.webp',
+      photo: 'assets/leader-insights/cover-hasil-belajar.webp', coverPosition: 19,
       bio: copy('Maya berfokus pada cara manajer mendampingi tim menerapkan keterampilan baru dan mengamati perubahan dalam pekerjaan sehari-hari.', 'Maya focuses on how managers help teams apply new skills and observe changes in day-to-day work.')
     }
   };
@@ -151,7 +151,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const articleImage = post => post.author?.photo || 'assets/revamp-content/' + post.image;
   const articleCover = (post, eager = false) => {
     const image = `<img src="${articleImage(post)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-    return post.author ? `<div class="leader-post-cover">${image}<div class="leader-post-cover-copy" aria-hidden="true">
+    return post.author ? `<div class="leader-post-cover" style="--leader-cover-position: ${post.author.coverPosition}%">${image}<div class="leader-post-cover-copy" aria-hidden="true">
       <span>Leader Insights</span><strong>${esc(post.coverTitle || post.title)}</strong><span>${esc(post.author.name)}</span>
     </div></div>` : image;
   };
@@ -277,7 +277,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     });
     const leaderSection = storySection(cards.filter(post => post.author), {
       id: 'leader-insights', title: 'Leader Insights', surface: 'section-warm',
-      intro: copy('Ruang untuk tulisan para pemimpin Dayalima. Preview ini menampilkan artikel contoh dengan profil penulis fiktif.', 'Essays by Dayalima leaders. This preview uses sample articles and fictional author profiles.'),
+      intro: copy('Ruang untuk tulisan para pemimpin Dayalima. Artikel dan profil penulis di preview ini adalah contoh. Potret digunakan sebagai ilustrasi.', 'Essays by Dayalima leaders. This preview uses sample articles, fictional author profiles, and illustrative portraits.'),
       pageParam: 'insights-page', readLabel: copy('Baca tulisan', 'Read insight')
     });
     return `<main>${hero}${articleSection}${newsSection}${leaderSection}${videoLibrary()}</main>`;
@@ -294,33 +294,36 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         file: 'capability',
         title: copy('Memetakan kemampuan tim', 'Mapping team capabilities'),
         summary: copy('Cara menentukan keterampilan yang paling dibutuhkan tim sebelum merancang program pengembangan.', 'How to identify the skills a team needs most before designing a development program.'),
-        speaker: leaders.nadia
+        speaker: leaders.nadia,
+        thumbnail: 'assets/leader-insights/thumbnail-asesmen.webp'
       },
       {
         file: 'learning',
         title: copy('Merancang pembelajaran yang relevan', 'Designing relevant learning'),
         summary: copy('Cara memilih situasi kerja yang perlu dilatih dan melibatkan atasan dalam proses belajar.', 'How to choose which work situations to practice and involve managers in the learning process.'),
-        speaker: leaders.arif
+        speaker: leaders.arif,
+        thumbnail: 'assets/leader-insights/thumbnail-pembelajaran.webp'
       },
       {
         file: 'performance',
         title: copy('Menerapkan hasil belajar di tempat kerja', 'Applying learning at work'),
         summary: copy('Cara mendampingi tim saat mencoba keterampilan baru dan melihat perubahan dalam pekerjaan sehari-hari.', 'How to support teams as they practice new skills and observe changes in their daily work.'),
-        speaker: leaders.maya
+        speaker: leaders.maya,
+        thumbnail: 'assets/leader-insights/thumbnail-kinerja.webp'
       }
   ];
   const videoLibrary = () => {
     return `<section class="section-pad video-library" id="video-library" aria-labelledby="video-library-title"><div class="shell">
       <div class="split-heading"><h2 id="video-library-title">${copy('Video bersama para pemimpin','Videos with leaders')}</h2>
         <p>${copy('Pratinjau seri monolog dengan thumbnail ilustrasi, profil pembicara fiktif, dan klip contoh tanpa suara.','A preview of the monologue series with illustrative thumbnails, fictional speaker profiles, and silent sample clips.')}</p></div>
-      <div class="video-library-list">${videos.map(({file, title, summary, speaker}) => `<article class="video-story" id="episode-${file}">
+      <div class="video-library-list">${videos.map(({file, title, summary, speaker, thumbnail}) => `<article class="video-story" id="episode-${file}">
         <div class="video-story-media">
-          <video controls playsinline preload="none" tabindex="-1" poster="${speaker.photo}" aria-labelledby="video-${file}-title">
+          <video controls playsinline preload="none" tabindex="-1" poster="${thumbnail}" aria-labelledby="video-${file}-title">
             <source src="assets/grow-preview/${file}.mp4" type="video/mp4">
             <a href="assets/grow-preview/${file}.mp4">${copy('Buka video','Open video')}</a>
           </video>
           <button class="video-story-play" type="button" aria-label="${esc(copy('Putar video','Play video') + ': ' + title)}">
-            <img src="${speaker.photo}" alt="" loading="lazy" width="1672" height="941">
+            <img src="${thumbnail}" alt="" loading="lazy" width="1672" height="941">
             <span aria-hidden="true"></span>
           </button>
         </div>
@@ -416,7 +419,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
                 <div><h2 id="leader-author-title">${copy('Tentang penulis', 'About the author')}</h2>
                   <p class="leader-author-name"><strong>${esc(author.name)}</strong><span>${esc(author.role)}</span></p>
                   <p>${esc(author.bio)}</p>
-                  <small>${copy('Profil fiktif untuk preview.', 'Fictional profile for preview.')}</small>
+                  <small>${copy('Profil fiktif. Potret digunakan sebagai ilustrasi.', 'Fictional profile with an illustrative portrait.')}</small>
                 </div>
               </section>` : ''}
             </article>
@@ -428,7 +431,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
               </nav>
               <section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
                 <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
-                  <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.speaker.photo}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
+                  <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.thumbnail}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
                   <strong>${esc(featuredVideo.title)}</strong>
                 </a>
                 <a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
