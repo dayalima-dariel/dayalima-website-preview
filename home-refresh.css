@@ -496,6 +496,22 @@ main#top #impact {
 .aliansi-section .alliance-card:focus-within .partner-wordmark { opacity: 0; }
 .aliansi-section .alliance-card:focus-within .alliance-portrait { opacity: 1; transform: scale(1); }
 .aliansi-section .alliance-card:focus-within::before { opacity: 1; }
+#aliansi5 .alliance-card {
+  border-radius: var(--card-radius, 8px);
+}
+#aliansi5 .alliance-card p {
+  position: absolute;
+  inset: auto 14px 14px;
+  margin: 0;
+  padding: 12px 4px 0;
+  border-top: 1px solid #ffffff2b;
+  color: #f1e7ed;
+  text-align: center;
+  line-height: 1.35;
+}
+#aliansi5 .alliance-grid + .cta {
+  margin-block-start: clamp(22px, 3vw, 36px);
+}
 @media (hover: hover) {
   .aliansi-section .alliance-card:hover .partner-wordmark { opacity: 0; }
 }

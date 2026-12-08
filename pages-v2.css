@@ -220,6 +220,8 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .article-sidebar-card .preview-link-list a:is(:hover, :focus-visible), .article-sidebar-video { color: var(--red); text-decoration: underline; text-underline-offset: .2em; }
 .article-sidebar-video { display: inline-block; }
 .article-sidebar-cover { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; margin-bottom: 16px; }
+.news-preview-image { position: relative; width: 100%; height: 100%; }
+.news-preview-image > span { position: absolute; inset: auto auto 10px 10px; padding: 5px 8px; border-radius: 4px; background: #28212be8; color: #fff; font-size: .75rem; line-height: 1.2; }
 .article-sidebar-cover img, .article-sidebar-video-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .article-sidebar-video-preview { display: grid; gap: 10px; margin-bottom: 14px; }
 .article-sidebar-video-preview:hover { color: var(--red); }
