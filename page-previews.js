@@ -33,7 +33,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   };
   const posts = [
     {
-      slug: '360-degree-feedback', image: 'editorial-feedback.webp', published: '2026-09-17', date: '17 September 2026',
+      slug: '360-degree-feedback', image: 'editorial-feedback-scene.webp', published: '2026-09-17', date: '17 September 2026',
       cat: copy('Asesmen dan Diagnostik', 'Assessment and Diagnostics'),
       title: copy('360 Degree Feedback untuk Pengembangan Kepemimpinan', '360 Degree Feedback for Leadership Development'),
       summary: copy('Cara mengubah masukan dari atasan, rekan, dan anggota tim menjadi rencana pengembangan yang bisa dijalankan.', 'How to turn feedback from managers, peers, and team members into a practical development plan.'),
@@ -44,7 +44,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     },
     {
-      slug: 'employee-experience', image: 'editorial-experience.webp', published: '2026-08-20', date: copy('20 Agustus 2026', '20 August 2026'),
+      slug: 'employee-experience', image: 'editorial-experience-scene.webp', published: '2026-08-20', date: copy('20 Agustus 2026', '20 August 2026'),
       cat: 'People strategy',
       title: copy('Employee Experience: Menghubungkan Strategi SDM dengan Realitas Kerja', 'Employee Experience: Connecting People Strategy with the Reality of Work'),
       summary: copy('Cara meninjau pengalaman kerja sehari-hari untuk menemukan hambatan yang bisa diperbaiki.', 'How to review everyday work to find obstacles the organization can address.'),
@@ -55,7 +55,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     },
     {
-      slug: 'employee-engagement', image: 'editorial-engagement.webp', published: '2026-08-13', date: copy('13 Agustus 2026', '13 August 2026'),
+      slug: 'employee-engagement', image: 'editorial-engagement-scene.webp', published: '2026-08-13', date: copy('13 Agustus 2026', '13 August 2026'),
       cat: 'People strategy',
       title: copy('Employee Engagement: Peran Pemimpin dalam Mendukung Kontribusi Tim', 'Employee Engagement: The Work and Leadership Conditions That Enable Contribution'),
       summary: copy('Cara membaca hasil survei engagement dan memilih perubahan yang bisa dilakukan di tingkat tim.', 'How to interpret engagement survey results and choose changes a team can make.'),
@@ -66,7 +66,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     },
     {
-      slug: 'coaching-tim', image: 'editorial-coaching.webp', published: '2026-08-06', date: copy('6 Agustus 2026', '6 August 2026'),
+      slug: 'coaching-tim', image: 'editorial-coaching-scene.webp', published: '2026-08-06', date: copy('6 Agustus 2026', '6 August 2026'),
       cat: copy('Pengembangan Kepemimpinan', 'Leadership Development'),
       title: copy('Coaching Tim: Dari Percakapan ke Tindakan', 'Team Coaching: From Conversation to Action'),
       summary: copy('Cara menutup sesi coaching dengan satu tindakan yang bisa dicoba dan ditinjau bersama.', 'How to end a coaching session with one action the team can try and review together.'),
@@ -116,7 +116,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
 
   const newsPosts = [
     {
-      slug: 'rebana-ceo-club', type: 'news', image: 'editorial-rebana.webp', published: '2026-06-23', date: copy('23 Juni 2026', '23 June 2026'), cat: copy('Liputan acara', 'Event recap'),
+      slug: 'rebana-ceo-club', type: 'news', image: 'editorial-rebana-scene.webp', published: '2026-06-23', date: copy('23 Juni 2026', '23 June 2026'), cat: copy('Liputan acara', 'Event recap'),
       title: copy('Dayalima Bahas Workforce Planning di Rebana CEO Club', 'Dayalima Discusses Workforce Planning at Rebana CEO Club'),
       summary: copy('Contoh liputan tentang hubungan antara kebutuhan industri, pendidikan, dan kesiapan tenaga kerja.', 'A sample recap about how industry demand, education, and workforce readiness connect.'),
       source: 'https://www.dayalima.com/id/articles/rebana-ceo-club-workforce-supply-industry-needs/',
@@ -126,7 +126,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     },
     {
-      slug: 'simulasi-workshop-manajer', type: 'news', image: 'editorial-workshop.webp', published: '2026-12-04', date: copy('4 Desember 2026', '4 December 2026'), cat: copy('Contoh liputan workshop', 'Sample workshop recap'),
+      slug: 'simulasi-workshop-manajer', type: 'news', image: 'editorial-workshop-scene.webp', published: '2026-12-04', date: copy('4 Desember 2026', '4 December 2026'), cat: copy('Contoh liputan workshop', 'Sample workshop recap'),
       title: copy('Simulasi Workshop: Percakapan Kinerja untuk Manajer', 'Sample Workshop: Performance Conversations for Managers'),
       summary: copy('Contoh liputan sesi latihan memberi umpan balik dan menyepakati tindak lanjut dengan anggota tim.', 'A sample recap of a session on giving feedback and agreeing on follow-up actions with team members.'),
       sections: [
@@ -135,7 +135,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     },
     {
-      slug: 'simulasi-forum-people-strategy', type: 'news', image: 'editorial-forum.webp', published: '2026-12-03', date: copy('3 Desember 2026', '3 December 2026'), cat: copy('Contoh kabar Dayalima', 'Sample Dayalima news'),
+      slug: 'simulasi-forum-people-strategy', type: 'news', image: 'editorial-forum-scene.webp', published: '2026-12-03', date: copy('3 Desember 2026', '3 December 2026'), cat: copy('Contoh kabar Dayalima', 'Sample Dayalima news'),
       title: copy('Simulasi Forum People Strategy: Menyiapkan Talenta Internal', 'Sample People Strategy Forum: Preparing Internal Talent'),
       summary: copy('Contoh berita tentang forum untuk membahas kesiapan talenta internal dan kebutuhan peran kritis.', 'A sample news story about a forum on internal talent readiness and critical roles.'),
       sections: [
@@ -293,6 +293,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const videos = [
       {
         file: 'capability',
+        media: 'capability-motion',
         title: copy('Memetakan kemampuan tim', 'Mapping team capabilities'),
         summary: copy('Cara menentukan keterampilan yang paling dibutuhkan tim sebelum merancang program pengembangan.', 'How to identify the skills a team needs most before designing a development program.'),
         speaker: leaders.nadia,
@@ -316,14 +317,14 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const videoLibrary = () => {
     return `<section class="section-pad video-library" id="video-library" aria-labelledby="video-library-title"><div class="shell">
       <div class="split-heading"><h2 id="video-library-title">${copy('Video bersama para pemimpin','Videos with leaders')}</h2>
-        <p>${copy('Video konsep dengan foto bergerak, narasi sintetis berbahasa Inggris, dan subtitle Indonesia serta Inggris.','Concept videos with animated stills, synthetic English narration, and Indonesian and English subtitles.')}</p></div>
-      <div class="video-library-list">${videos.map(({file, title, summary, speaker, thumbnail}) => `<article class="video-story" id="episode-${file}">
+        <p>${copy('Video konsep dengan narasi sintetis berbahasa Inggris dan subtitle Indonesia serta Inggris. Episode pertama menampilkan animasi wajah dan gestur.','Concept videos with synthetic English narration and Indonesian and English subtitles. The first episode features animated facial movement and gestures.')}</p></div>
+      <div class="video-library-list">${videos.map(({file, media = file, title, summary, speaker, thumbnail}) => `<article class="video-story" id="episode-${file}">
         <div class="video-story-media">
           <video controls playsinline preload="none" tabindex="-1" poster="${thumbnail}" aria-labelledby="video-${file}-title">
-            <source src="assets/leader-monologues/${file}.mp4" type="video/mp4">
-            <track kind="captions" src="assets/leader-monologues/${file}.en.vtt" srclang="en" label="English"${lang === 'en' ? ' default' : ''}>
-            <track kind="subtitles" src="assets/leader-monologues/${file}.id.vtt" srclang="id" label="Indonesia"${lang === 'id' ? ' default' : ''}>
-            <a href="assets/leader-monologues/${file}.mp4">${copy('Buka video','Open video')}</a>
+            <source src="assets/leader-monologues/${media}.mp4" type="video/mp4">
+            <track kind="captions" src="assets/leader-monologues/${media}.en.vtt" srclang="en" label="English"${lang === 'en' ? ' default' : ''}>
+            <track kind="subtitles" src="assets/leader-monologues/${media}.id.vtt" srclang="id" label="Indonesia"${lang === 'id' ? ' default' : ''}>
+            <a href="assets/leader-monologues/${media}.mp4">${copy('Buka video','Open video')}</a>
           </video>
           <button class="video-story-play" type="button" aria-label="${esc(copy('Putar video','Play video') + ': ' + title)}">
             <img src="${thumbnail}" alt="" loading="lazy" width="1672" height="941">
