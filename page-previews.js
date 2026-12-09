@@ -179,8 +179,8 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ${[copy('Pertanyaan umum','General inquiry'),copy('Dukungan teknis','Technical support'),copy('Tagihan','Billing'),copy('Lainnya','Other')].map(topic => `<option>${topic}</option>`).join('')}
     </select></label>
     <label>${copy('Pesan', 'Message')}<textarea name="message" rows="5" required></textarea></label>
-    <p>${copy('Tombol ini membuka draft ke info@dayalima.id di aplikasi email Anda.', 'This opens a draft to info@dayalima.id in your email app.')}</p>
-    <button class="cta cta-primary" type="submit">${copy('Buka draft email', 'Open email draft')}</button>
+    <p>${copy('Tombol ini membuka draf ke info@dayalima.com di aplikasi email Anda.', 'This opens a draft to info@dayalima.com in your email app.')}</p>
+    <button class="cta cta-primary" type="submit">${copy('Buka draf email', 'Open email draft')}</button>
   </form>`;
 
   const jobCard = ([slug, title, meta, summary]) => `<article class="preview-card">
@@ -290,6 +290,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     <li><span aria-current="page">${esc(post.title)}</span></li>
   </ol></nav>`;
 
+  // Add the official YouTube ID to an episode as youtubeId when it is available.
   const videos = [
       {
         file: 'capability',
@@ -317,16 +318,16 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const videoLibrary = () => {
     return `<section class="section-pad video-library" id="video-library" aria-labelledby="video-library-title"><div class="shell">
       <div class="split-heading"><h2 id="video-library-title">${copy('Video bersama para pemimpin','Videos with leaders')}</h2>
-        <p>${copy('Video konsep dengan narasi sintetis berbahasa Inggris dan subtitle Indonesia serta Inggris. Episode pertama menampilkan animasi wajah dan gestur.','Concept videos with synthetic English narration and Indonesian and English subtitles. The first episode features animated facial movement and gestures.')}</p></div>
-      <div class="video-library-list">${videos.map(({file, media = file, title, summary, speaker, thumbnail}) => `<article class="video-story" id="episode-${file}">
+        <p>${copy('Pratinjau video dengan narasi sintetis berbahasa Inggris serta subtitle Indonesia dan Inggris.','Preview videos with synthetic English narration and Indonesian and English captions.')}</p></div>
+      <div class="video-library-list">${videos.map(({file, media = file, title, summary, speaker, thumbnail, youtubeId}) => `<article class="video-story" id="episode-${file}">
         <div class="video-story-media">
-          <video controls playsinline preload="none" tabindex="-1" poster="${thumbnail}" aria-labelledby="video-${file}-title">
+          <template class="video-story-source" data-youtube-id="${esc(youtubeId || '')}"><video controls playsinline preload="none" poster="${thumbnail}" aria-labelledby="video-${file}-title">
             <source src="assets/leader-monologues/${media}.mp4" type="video/mp4">
             <track kind="captions" src="assets/leader-monologues/${media}.en.vtt" srclang="en" label="English"${lang === 'en' ? ' default' : ''}>
             <track kind="subtitles" src="assets/leader-monologues/${media}.id.vtt" srclang="id" label="Indonesia"${lang === 'id' ? ' default' : ''}>
             <a href="assets/leader-monologues/${media}.mp4">${copy('Buka video','Open video')}</a>
-          </video>
-          <button class="video-story-play" type="button" aria-label="${esc(copy('Putar video','Play video') + ': ' + title)}">
+          </video></template>
+          <button class="video-story-play" type="button" aria-haspopup="dialog" aria-label="${esc(copy('Putar video','Play video') + ': ' + title)}">
             <img src="${thumbnail}" alt="" loading="lazy" width="1672" height="941">
             <span aria-hidden="true"></span>
           </button>
@@ -335,35 +336,38 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
           <h3 id="video-${file}-title">${esc(title)}</h3>
           <p>${esc(summary)}</p>
           <p class="video-story-speaker"><strong>${esc(speaker.name)}</strong><span>${copy('Video konsep', 'Concept video')}</span></p>
-          <p class="video-story-status" role="status" hidden></p>
         </div>
       </article>`).join('')}</div>
+      <dialog class="editorial-dialog leader-video-dialog" aria-labelledby="leader-video-dialog-title"><div class="editorial-dialog-head"><h2 id="leader-video-dialog-title"></h2><form method="dialog"><button type="submit" aria-label="${copy('Tutup video','Close video')}">×</button></form></div><div class="leader-video-screen"></div></dialog>
     </div></section>`;
   };
 
   const bindVideoLibrary = () => {
-    document.querySelectorAll('.video-story').forEach(story => {
-      const play = story.querySelector('.video-story-play');
-      const video = story.querySelector('video');
-      const status = story.querySelector('.video-story-status');
-      play.addEventListener('click', async () => {
-        status.hidden = true;
-        try {
-          await video.play();
-          const moveFocus = document.activeElement === play;
-          video.removeAttribute('tabindex');
-          play.hidden = true;
-          if (moveFocus) video.focus();
-        } catch {
-          status.textContent = copy('Video belum bisa diputar. Coba lagi.', 'The video could not play. Try again.');
-          status.hidden = false;
+    const dialog = document.querySelector(".leader-video-dialog");
+    const screen = dialog.querySelector(".leader-video-screen");
+    const heading = dialog.querySelector("h2");
+    document.querySelectorAll(".video-story-play").forEach(button => {
+      button.addEventListener("click", () => {
+        const story = button.closest(".video-story");
+        const source = story.querySelector(".video-story-source");
+        const id = source.dataset.youtubeId;
+        heading.textContent = story.querySelector("h3").textContent;
+        if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1";
+          iframe.title = heading.textContent;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.allowFullscreen = true;
+          screen.replaceChildren(iframe);
+        } else {
+          screen.replaceChildren(source.content.cloneNode(true));
         }
+        dialog.showModal();
+        screen.querySelector("video")?.play().catch(() => {});
       });
-      video.addEventListener('play', () => {
-        document.querySelectorAll('.video-story video').forEach(other => {
-          if (other !== video) other.pause();
-        });
-      });
+    });
+    dialog.addEventListener("close", () => {
+      if (!dialog.open) screen.replaceChildren();
     });
   };
 
@@ -464,7 +468,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
       const text = [form.get('message'), '', [form.get('firstName'), form.get('lastName')].join(' '), form.get('email'), form.get('phone')].join('\n');
-      location.href = 'mailto:info@dayalima.id?subject=' + encodeURIComponent(form.get('topic')) + '&body=' + encodeURIComponent(text);
+      location.href = 'mailto:info@dayalima.com?subject=' + encodeURIComponent(form.get('topic')) + '&body=' + encodeURIComponent(text);
     });
     document.querySelector('[data-job-preview]')?.addEventListener('submit', event => {
       event.preventDefault();

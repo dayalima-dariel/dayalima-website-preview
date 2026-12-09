@@ -1,0 +1,71 @@
+.richard-editorial > .hero {
+  background: #2b2026;
+  color: #fff;
+}
+.richard-editorial > .hero .hero-grid {
+  align-items: center;
+  gap: clamp(28px, 6vw, 88px);
+}
+.richard-editorial > .hero .hero-content {
+  --cta-fill: #fff;
+  --cta-fill-text: #781b22;
+  --cta-fill-hover: #f4e8e7;
+  --cta-outline: #ffffffa6;
+  --cta-outline-text: #fff;
+  --cta-outline-hover: #ffffff1c;
+  --cta-focus: #f2cf36;
+}
+.richard-editorial > .hero :is(h1, .hero-copy) { color: #fff; }
+.richard-editorial > .hero :is(h1 em, .eyebrow) { color: #f0ce73; }
+.richard-editorial > .hero .hero-photo {
+  border-radius: var(--card-radius);
+  box-shadow: none;
+}
+.richard-editorial > .hero .hero-photo::before { display: none; }
+.richard-editorial > .band { background: var(--surface-muted); }
+.richard-editorial > .collaboration-intro,
+.richard-editorial > .journey,
+.richard-editorial > .program-section { padding-block: var(--section-space); }
+.richard-editorial > .collaboration-intro { background: var(--surface-base); }
+.richard-editorial > .profile-section { background: var(--surface-muted); }
+.richard-editorial > .profile-section .portrait { border-radius: 0; }
+.richard-editorial > .journey { background: #2b2026; }
+.richard-editorial > .journey .step {
+  border: 0;
+  border-top: 2px solid #a52228;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.richard-editorial > .program-section { background: var(--surface-base); }
+.richard-editorial .programs article {
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: none;
+}
+@media (max-width: 740px) {
+  .richard-editorial > .hero .hero-photo { min-height: auto; }
+  .richard-editorial > .hero .hero-photo img { height: clamp(245px, 75vw, 450px); }
+}
+
+.richard-editorial > .hero h1 {
+  max-width: 17ch;
+  font-size: clamp(38px, 5.1vw, 72px);
+  font-weight: 500;
+}
+.richard-editorial > .hero .audience-note { color: #e8dce2; }
+
+.richard-editorial > .community {
+  width: min(1240px, calc(100% - 64px));
+  min-height: 0;
+  margin: 0 auto var(--section-space);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background-image: linear-gradient(90deg, #2b2026 0%, #2b2026f2 43%, #2b20264d 80%),
+                    url("assets/richard-barrett/wp-optimized-2026-11/richard-barrett-cta-refined-v1.webp");
+}
+.richard-editorial > .community .community-overlay { padding: clamp(24px, 5vw, 64px); margin: 0; }
+.richard-editorial > .community h2 { max-width: 18ch; font-size: clamp(32px, 4vw, 54px); }
+@media (max-width: 620px) {
+  .richard-editorial > .community { width: calc(100% - 36px); }
+}

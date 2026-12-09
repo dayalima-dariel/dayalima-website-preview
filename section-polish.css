@@ -340,3 +340,342 @@ main .solution-enablers .solution-foundations > div {
 @media (max-width: 420px) {
   .solution-enablers .solution-foundations { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Editorial layouts for Solutions, Businesses, Alliance, About, and Careers */
+main .enablers-layout,
+main .business-intro-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 7vw, 100px);
+  align-items: start;
+}
+
+.enablers-intro h2,
+.business-intro-lead h2 {
+  margin: 12px 0 0;
+  font: 500 clamp(34px, 4.7vw, 58px)/1.05 var(--font-brand);
+  letter-spacing: -.052em;
+}
+
+.enablers-intro p { max-width: 38ch; margin: 18px 0 0; color: var(--muted); line-height: 1.65; }
+
+main .solution-enablers .solution-foundations {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+}
+
+main .solution-enablers .solution-foundations > div {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 8px var(--grid-space);
+  padding: 20px 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  background: transparent;
+}
+main .solution-enablers .solution-foundations dt { color: var(--red); font-size: 1.125rem; font-weight: 700; }
+main .solution-enablers .solution-foundations dd { margin: 0; color: var(--muted); line-height: 1.55; }
+
+.business-intro-lead {
+  margin-block-end: var(--heading-space);
+  padding-block-end: var(--heading-space);
+  border-block-end: 1px solid var(--line);
+}
+
+.business-intro-copy p { max-width: 61ch; margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.65; }
+.business-intro-copy p + p { margin-top: 14px; }
+
+.alliance-process { background: var(--surface-muted, #f4f4f5); }
+.alliance-process .collaboration-steps {
+  gap: var(--grid-space);
+  margin-block-end: 0;
+  padding-inline-start: 0;
+}
+.alliance-process .collaboration-steps li {
+  padding: 20px 0 0;
+  border-top: 2px solid var(--line);
+}
+.alliance-process .collaboration-steps li::before { content: none; }
+.collaboration-step-icon { display: block; width: 34px; height: 34px; margin-bottom: 16px; color: var(--red); }
+.alliance-process .collaboration-steps p { margin-bottom: 0; }
+
+.about-story .about-brand {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  aspect-ratio: 5 / 3;
+  background: var(--surface-muted, #f4f4f5);
+}
+.about-story .about-brand img {
+  position: static;
+  width: 69%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+#reasons-to-collaborate .collaboration-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 7vw, 84px);
+  margin-top: var(--heading-space);
+  border: 0;
+  background: transparent;
+}
+#reasons-to-collaborate .collaboration-reasons article {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 23px 0;
+  border-block-start: 1px solid var(--line);
+  background: transparent;
+}
+.collaboration-reasons article h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.collaboration-reasons article p { margin: 0; color: var(--muted); line-height: 1.6; }
+.collaboration-reasons .collaboration-icon { width: 44px; height: 44px; margin: 0; background: transparent; }
+.collaboration-reasons .collaboration-icon img { width: 100%; height: 100%; }
+
+main .career-culture .career-values {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.career-culture .career-values article {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 8px var(--grid-space);
+  min-height: 0;
+  padding: clamp(18px, 2.6vw, 34px) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.career-culture .career-values h3 { margin: 0; font-size: clamp(25px, 4vw, 44px); letter-spacing: -.04em; line-height: 1.1; }
+.career-culture .career-values p { max-width: 44ch; align-self: center; font-size: 1rem; line-height: 1.6; }
+
+@media (max-width: 700px) {
+  main .enablers-layout,
+  main .business-intro-lead,
+  #reasons-to-collaborate .collaboration-reasons { grid-template-columns: minmax(0, 1fr); }
+  .alliance-process .collaboration-steps { grid-template-columns: minmax(0, 1fr); }
+  .about-metrics .proof-ribbon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-metrics .proof-ribbon-grid > div:nth-child(2) { border: 0; }
+}
+
+@media (max-width: 480px) {
+  main .solution-enablers .solution-foundations > div,
+  .career-culture .career-values article { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* About statistics use the same type scale and compact rhythm as Home. */
+
+.solution-head-profile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  max-width: 700px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--card-border-dark);
+}
+.solution-head-profile h4 { margin: 0 0 4px; font: 700 1.25rem/1.25 var(--font-brand); }
+.solution-head-profile p { margin: 0; color: #f0ce73; }
+.solution-head-profile a { color: #fff; text-underline-offset: 4px; }
+
+.about-practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 7vw, 96px);
+  align-items: start;
+}
+.about-practice-intro h2 {
+  max-width: 13ch;
+  margin: 12px 0 0;
+  font: 500 clamp(34px, 4.7vw, 58px)/1.05 var(--font-brand);
+  letter-spacing: -.052em;
+}
+.about-practice-principles { border-bottom: 1px solid var(--line); }
+.about-practice-principles article { padding-block: 20px; border-top: 1px solid var(--line); }
+.about-practice-principles h3 { margin: 0 0 8px; color: var(--red); font-size: 1.25rem; }
+.about-practice-principles p { max-width: 57ch; margin: 0; color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .about-practice-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-metrics .proof-ribbon-grid { padding-block: 12px; }
+  .about-metrics .proof-ribbon-grid > div { padding: 12px 10px; }
+}
+@media (max-width: 480px) {
+  .about-metrics .proof-ribbon-grid > div { flex-direction: column; align-items: center; gap: 2px; }
+  .about-metrics strong { font-size: 24px; }
+  .about-metrics span { font-size: 8px; }
+}
+
+/* Page layouts with the same surfaces and typography as Home. */
+.service-approach { background: var(--surface-base); }
+.service-approach-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .55fr);
+  align-items: center;
+  gap: var(--heading-space);
+  border-inline-start: 3px solid var(--red);
+  padding-inline-start: clamp(22px, 5vw, 76px);
+}
+.service-approach h2,
+.impact-program-section h2 {
+  font: 500 clamp(34px, 4.5vw, 52px)/1.08 var(--font-brand);
+  letter-spacing: -.045em;
+  margin: 12px 0 18px;
+}
+.service-approach p { max-width: 64ch; color: var(--muted); margin: 0; line-height: 1.65; }
+.service-approach-art { display: grid; place-items: center; }
+.service-approach-art img { width: min(54%, 150px); opacity: .45; }
+
+
+#reasons-to-collaborate { background: var(--surface-base); }
+.collaboration-case > .shell {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr);
+  gap: var(--heading-space);
+}
+.collaboration-case-intro {
+  padding: clamp(28px, 4vw, 60px);
+  background: #761b25;
+  color: #fff;
+  align-content: center;
+}
+.collaboration-case-intro p { margin: 18px 0 0; max-width: 28ch; font-size: 1.0625rem; }
+#reasons-to-collaborate .collaboration-reasons { margin: 0; column-gap: var(--grid-space); }
+#reasons-to-collaborate .collaboration-reasons article {
+  display: block;
+  padding: 16px 0;
+}
+.collaboration-reasons article h3 { color: #a52228; margin: 0 0 8px; }
+
+.about-practice .about-practice-layout {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: var(--grid-space) var(--heading-space);
+  align-items: center;
+}
+.about-practice-photo { grid-column: 1; margin: 0; }
+.about-practice-photo img, .career-culture-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--card-radius); }
+.about-practice-photo figcaption, .career-culture-photo figcaption { margin-block-start: 8px; color: var(--muted); font-size: .875rem; }
+.about-practice .about-practice-intro h2 { max-width: 17ch; }
+.about-practice .about-practice-principles {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-space);
+  border: 0;
+}
+.about-practice .about-practice-principles article { border-top: 2px solid #a52228; padding-bottom: 0; }
+
+.about-client-section { background: var(--surface-base); }
+.about-client-section .client-logo-grid {
+  background: transparent;
+  border-block: 1px solid var(--card-border);
+  padding-inline: 0;
+}
+.about-client-section .client-logo-grid img { mix-blend-mode: multiply; }
+
+main .career-culture .career-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: center;
+  gap: var(--heading-space);
+  border: 0;
+}
+.career-culture-photo { margin: 0; }
+.career-culture .career-culture-values article {
+  display: block;
+  padding-block: 18px;
+  border-inline-start: 2px solid var(--red);
+  border-top: 0;
+  padding-inline-start: 20px;
+}
+.career-culture .career-culture-values article + article { margin-block-start: 12px; }
+.career-culture .career-culture-values h3 { font-size: clamp(22px, 3vw, 30px); margin-block-end: 8px; color: var(--ink); }
+
+.impact-editorial .impact-statement { text-align: left; }
+.impact-program-section { background: var(--surface-muted); }
+.impact-program-section .program-preview-grid { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--heading-space); }
+.impact-program-section .program-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--grid-space);
+}
+.impact-program-section .program-preview .impact-program-logo {
+  width: clamp(58px, 10vw, 110px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--card-radius);
+  margin-inline-end: var(--card-space);
+}
+@media (max-width: 740px) {
+  .service-approach-inner,
+  .collaboration-case > .shell,
+  .about-practice .about-practice-layout,
+  .about-practice .about-practice-principles,
+  main .career-culture .career-values { grid-template-columns: minmax(0, 1fr); }
+  .service-approach-art { display: none; }
+  .about-practice-photo { grid-row: 2; }
+}
+
+body[data-page="impact"] main .inner-hero-impact {
+  background: var(--surface-base);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  --cta-fill: #a52228;
+  --cta-fill-text: #fff;
+  --cta-fill-hover: #831820;
+  --cta-focus: #a52228;
+}
+body[data-page="impact"] main .inner-hero-impact::before,
+body[data-page="impact"] main .inner-hero-impact::after { display: none; }
+body[data-page="impact"] main .inner-hero-impact h1 { color: var(--ink); max-width: 16ch; }
+body[data-page="impact"] main .inner-hero-impact p { color: var(--muted); }
+body[data-page="impact"] main .inner-hero-impact .eyebrow { color: var(--red); }
+
+/* Documentary introduction and connected collaboration steps. */
+.service-approach-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); }
+.service-approach-art { display: block; margin: 0; }
+.service-approach-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--card-radius);
+  opacity: 1;
+}
+.service-approach-art figcaption { margin-block-start: 8px; color: var(--muted); font-size: .875rem; }
+.alliance-process .collaboration-steps { gap: 0; }
+.alliance-process .collaboration-steps li {
+  padding: 20px var(--card-space) 0;
+  border-top-color: #a52228;
+}
+.alliance-process .collaboration-steps li:first-child { padding-inline-start: 0; }
+.alliance-process .collaboration-steps li + li { border-inline-start: 1px solid var(--line); }
+
+.conversion-callout-description {
+  max-width: 49ch;
+  margin: 0;
+  color: #f6ecf1;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 740px) {
+  .service-approach-inner { grid-template-columns: minmax(0, 1fr); }
+  .alliance-process .collaboration-steps { gap: 12px; }
+  .alliance-process .collaboration-steps li,
+  .alliance-process .collaboration-steps li:first-child {
+    padding: 14px 0 14px 18px;
+    border: 0;
+    border-inline-start: 2px solid #a52228;
+  }
+}

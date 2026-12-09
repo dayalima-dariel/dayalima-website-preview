@@ -15,7 +15,7 @@
   ];
   const findTopic = id => topics.find(topic => topic[0] === id);
   const title = topic => copy(topic[2], topic[3]);
-  const email = 'info@dayalima.id';
+  const email = 'info@dayalima.com';
   const cta = copy('Diskusikan kebutuhan Anda', 'Discuss your needs');
   const topicDetails = {
     recruitment: ['Susun strategi mencari dan menyeleksi kandidat sesuai kebutuhan peran.', 'Design a sourcing and selection process around what the role requires.'],
@@ -51,7 +51,7 @@
     </section>
     <section class="section-pad section-warm"><div class="shell inquiry-layout">
       <form class="preview-form" id="inquiry-form" method="post">
-        <h2>${copy('Inquiry bisnis', 'Business inquiry')}</h2>
+        <h2>${copy('Konsultasi bisnis', 'Business inquiry')}</h2>
         <div class="preview-form-grid">
           <label>${copy('Nama lengkap', 'Full name')}<input name="name" required maxlength="120" autocomplete="name"></label>
           <label>${copy('Organisasi', 'Organization')}<input name="organization" required maxlength="150" autocomplete="organization"></label>
@@ -66,11 +66,11 @@
         <label>${copy('Ceritakan kebutuhan Anda', 'Tell us what you need')}
           <textarea name="message" rows="5" maxlength="1200" required placeholder="${copy('Misalnya, kami ingin menyiapkan penerus untuk tiga posisi kritis.', 'For example, we need to prepare successors for three critical roles.')}"></textarea>
         </label>
-        <p>${copy('Formulir ini menyiapkan draf ke info@dayalima.id. Tinjau dan kirim pesan dari aplikasi email Anda.', 'This form prepares a draft to info@dayalima.id. Review and send it from your email app.')}</p>
+        <p>${copy('Formulir ini menyiapkan draf ke info@dayalima.com. Tinjau dan kirim pesan dari aplikasi email Anda.', 'This form prepares a draft to info@dayalima.com. Review and send it from your email app.')}</p>
         <button class="cta cta-primary" type="submit">${copy('Siapkan draft inquiry', 'Prepare inquiry draft')}</button>
         <div class="inquiry-handoff" data-handoff hidden>
           <p role="status" data-inquiry-status></p>
-          <a class="cta cta-primary" data-inquiry-draft href="mailto:${email}">${copy('Buka draft di email', 'Open email draft')}</a>
+          <a class="cta cta-primary" data-inquiry-draft href="mailto:${email}">${copy('Buka draf email', 'Open email draft')}</a>
         </div>
       </form>
       <aside class="preview-aside inquiry-sidebar">

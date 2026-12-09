@@ -190,7 +190,7 @@
 .home-testimony-options button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 14px;
   min-height: 46px;
   padding: 12px 16px;
@@ -219,9 +219,15 @@
   outline-offset: 2px;
 }
 
-.home-testimony-options button span {
-  font-size: 17px;
+.home-testimony-options button::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  border: 1px solid #a52228;
+  border-radius: 50%;
 }
+
+.home-testimony-options button[aria-pressed="true"]::before { background: #a52228; }
 
 .home-testimony-stage {
   position: relative;
@@ -230,18 +236,17 @@
   min-width: 0;
   padding: clamp(30px, 5vw, 68px);
   overflow: hidden;
-  border: 1px solid #a522281f;
+  border: 1px solid #761b25;
   border-radius: var(--card-radius, 8px);
-  background:
-    repeating-radial-gradient(circle at 100% 115%, transparent 0 52px, #a5222810 53px 54px, transparent 55px 87px),
-    #fbf4f3;
+  background: #761b25;
+  color: #fff;
 }
 
 .home-testimony-stage::before {
   content: "“";
   display: block;
   margin-bottom: 18px;
-  color: #a52228;
+  color: #f0ce73;
   font: 700 clamp(58px, 8vw, 96px)/.72 var(--font-brand);
 }
 
@@ -277,7 +282,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  color: #8d1d25;
+  color: #ffe39a;
   font-size: .88rem;
   font-weight: 700;
 }
@@ -326,5 +331,32 @@
   .client-proof-quotes .client-proof-card:first-child {
     grid-row: auto;
     margin-bottom: 14px;
+  }
+}
+
+/* A single results panel separates client outcomes from the group metrics. */
+main #proof-of-impact { background: var(--surface-base); }
+main #proof-of-impact .client-proof-inner {
+  padding: clamp(22px, 4vw, 56px);
+  border-radius: var(--card-radius, 8px);
+  background: #2b2026;
+  color: #fff;
+}
+main #proof-of-impact .client-proof-heading > p { color: #f0ce73; }
+main #proof-of-impact .client-proof-card {
+  padding: 0 0 0 var(--grid-space);
+  border: 0;
+  border-inline-start: 1px solid #ffffff42;
+  border-radius: 0;
+  background: transparent;
+}
+main #proof-of-impact .client-proof-card :is(dt, .client-proof-sector, .client-proof-metric strong) { color: #f0ce73; }
+main #proof-of-impact .client-proof-card dl { border-color: #ffffff42; }
+main #proof-of-impact .client-proof-card dd { color: #f6ecf1; }
+@media (max-width: 840px) {
+  main #proof-of-impact .client-proof-card {
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid #ffffff42;
   }
 }

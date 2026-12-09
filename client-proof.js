@@ -95,7 +95,7 @@
           ${isHome ? `
           <div class="home-testimony-options" role="group" aria-label="${copy('Pilih testimoni klien', 'Choose a client testimonial')}">
             ${testimonials.map(({sector}, index) => `
-              <button type="button" aria-pressed="${index === 0}" aria-controls="home-testimony-stage">${sector}<span aria-hidden="true">→</span></button>`).join('')}
+              <button type="button" aria-pressed="${index === 0}" aria-controls="home-testimony-stage">${sector}</button>`).join('')}
           </div>
           <div class="home-testimony-stage" id="home-testimony-stage" aria-live="polite">` : ''}
           ${testimonials.map(({sector,quote}, index) => `

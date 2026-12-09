@@ -1,0 +1,106 @@
+/* Shared sections use the same layout and surfaces on Home and detail pages. */
+main .proof-strip {
+  padding: 0;
+  overflow: visible;
+  background: #a52228;
+  color: #fff;
+}
+main .proof-strip .ribbon-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1240px, calc(100% - 64px));
+  margin-inline: auto;
+  padding: 0;
+}
+main .proof-strip .ribbon-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 12px;
+  border: 0;
+  border-inline-end: 1px solid rgb(36 33 38 / 18%);
+  text-align: center;
+  white-space: normal;
+}
+main .proof-strip .ribbon-metric:last-child { border-inline-end: 0; }
+main .proof-strip .ribbon-metric strong { color: #fff; font: 700 28px/1.1 var(--font-brand); letter-spacing: -.06em; }
+main .proof-strip .ribbon-metric span { color: #f3d36d; font: 700 10px/1.4 var(--font-brand); letter-spacing: .08em; text-transform: uppercase; }
+
+main .home-program-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--card-border);
+  background: var(--surface-base);
+}
+main .home-program-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 58px;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: 96px;
+  padding: 18px var(--card-space);
+  border-block-end: 1px solid var(--card-border);
+}
+.home-program-list li > p { margin: 0; color: #554b50; font: 400 14px/1.58 var(--font-brand); }
+.home-program-label { margin: 0 0 5px; color: #a52228; font: 700 10px/1.4 var(--font-brand); letter-spacing: .075em; text-transform: uppercase; }
+.home-program-list h3 { margin: 0; font: 700 clamp(16px, 1.7vw, 23px)/1.22 var(--font-brand); letter-spacing: -.035em; }
+.home-impact-logo { display: block; width: 52px; height: auto; border-radius: 6px; }
+#impact-programs { scroll-margin-top: 104px; }
+
+main .cta-banner.conversion-callout,
+main.richard-editorial > .cta-banner.community {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding-block: var(--section-space-compact);
+  overflow: visible;
+  border: 0;
+  background: var(--surface-base);
+  color: #fff;
+}
+main .cta-banner .conversion-callout-inner {
+  --banner-photo: url("assets/revamp-content/home-leadership-workshop.webp");
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  justify-items: start;
+  gap: 16px;
+  min-height: 248px;
+  width: min(1240px, calc(100% - 64px));
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px);
+  padding-inline-end: min(42%, 510px);
+  border-radius: var(--card-radius);
+  background: linear-gradient(90deg, #2b2026 0%, #411e29 42%, #671d28a3 68%, #50192425 100%),
+              var(--banner-photo) right center / 62% auto no-repeat, #411e29;
+  color: #fff;
+}
+main.richard-editorial .cta-banner .conversion-callout-inner {
+  --banner-photo: url("assets/richard-barrett/wp-optimized-2026-11/richard-barrett-cta-refined-v1.webp");
+  margin-inline: auto;
+}
+main .cta-banner .conversion-callout-inner h2 { max-width: 24ch; margin: 0; font: 500 clamp(29px, 3.6vw, 46px)/1.08 var(--font-brand); letter-spacing: -.04em; }
+main .cta-banner .conversion-callout-inner p { max-width: 52ch; margin: 0; color: #f6ecf1; line-height: 1.55; }
+main .cta-banner .conversion-callout-inner .eyebrow { color: #f0ce73; }
+main .cta-banner .conversion-callout-action { min-width: 0; }
+@media (max-width: 720px) {
+  main .proof-strip .ribbon-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .proof-strip .ribbon-metric:nth-child(-n + 2) { border-bottom: 1px solid rgb(36 33 38 / 18%); }
+  main .proof-strip .ribbon-metric:nth-child(2) { border-inline-end: 0; }
+  main .cta-banner .conversion-callout-inner {
+    min-height: 0;
+    padding: var(--card-space);
+    background: linear-gradient(95deg, #2b2026f7, #501924d9), var(--banner-photo) center / cover;
+  }
+}
+@media (max-width: 620px) {
+  main .proof-strip .ribbon-metrics, main .cta-banner .conversion-callout-inner { width: calc(100% - 36px); }
+  main .proof-strip .ribbon-metric strong { font-size: 24px; }
+  main .home-program-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  main .home-program-list li > p { grid-row: 2; grid-column: 1 / -1; }
+  .home-impact-logo { grid-row: 1; grid-column: 2; }
+}

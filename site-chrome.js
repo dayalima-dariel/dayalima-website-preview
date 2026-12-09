@@ -14,7 +14,7 @@
     ? new URL(filename || home, 'https://dayalima-dariel.github.io/dayalima-website-preview/')
     : new URL(location.pathname, location.origin);
   const currentParams = new URLSearchParams(location.search);
-  for (const key of ['lang', 'role', 'post', 'view', 'page', 'topic']) {
+  for (const key of ['lang', 'role', 'post', 'view', 'page', 'topic', 'format']) {
     const value = currentParams.get(key);
     if (value && /^[a-z0-9-]+$/i.test(value)) shareUrl.searchParams.set(key, value);
   }
@@ -35,11 +35,12 @@
     ecosystem: copy('Ekosistem', 'Ecosystem'),
     business: copy('Bisnis Dayalima', 'Dayalima businesses'),
     career: copy('Karier', 'Careers'),
+    events: copy('Agenda', 'Events'),
     contact: copy('Hubungi Dayalima', 'Contact Dayalima'),
   };
   const ecosystem = [
     [file('business'), label.business],
-    [file('aliansi5'), 'Strategic Aliance'],
+    [file('aliansi5'), 'Strategic Alliance'],
     [file('social-impact'), 'Social Impact'],
   ];
   const businesses = [
@@ -57,7 +58,9 @@
     ...ecosystem.slice(1),
     [richard, 'Global Collaboration'],
     [file('articles'), copy('Artikel &amp; Berita', 'Articles &amp; News')],
+    [file('events'), label.events],
     [file('career'), label.career],
+    [contact, label.contact],
   ];
   const escape = (value) => value.replace(/[&"<>]/g, char => ({
     '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;'
@@ -92,6 +95,7 @@
         [file('career'), label.career],
       ], 'site-nav-about')}
       <a href="${file('articles')}"${page === 'stories' ? ' aria-current="page"' : page === 'article' ? ' aria-current="location"' : ''}>Perspectives</a>
+      <a href="${file('events')}"${page === 'events' ? ' aria-current="page"' : ''}>${label.events}</a>
       <a class="nav-feature" href="${richard}"${page === 'richard' ? ' aria-current="page"' : ''}>Global Collaboration</a>
       <a class="cta cta-primary" href="${contact}">${label.contact}</a>
       ${languageSwitch}
@@ -109,11 +113,15 @@
 
   const footer = `<footer class="footer site-footer" id="contact"><div class="site-footer-inner">
     <div class="footer-top">
-      <div class="footer-about">${brand()}<p>Advancing heroes, adding zeros. ${copy('People Strategies Group di Indonesia sejak 1998.', 'People Strategies Group in Indonesia since 1998.')}</p></div>
+      <div class="footer-about">${brand()}<p>Advancing heroes, adding zeros. ${copy('A People Strategist Group. Berkarya di Indonesia sejak 1998.', 'A People Strategist Group. Working in Indonesia since 1998.')}</p></div>
       <div><h4>${copy('Jelajahi', 'Explore')}</h4><ul>${list(explore)}</ul></div>
       <div><h4>${label.business}</h4><ul>${list(businesses.map(([id, name]) => [file('business') + '#' + id, name]))}</ul></div>
       <div><h4>${copy('Hubungi kami', 'Contact us')}</h4>
-        <div class="footer-contact"><a href="tel:+6281289525949">+62 812 8952 5949</a><br><a href="${contact}">${label.contact}</a><br><a data-inquiry-cta href="${file('inquiry')}">${copy('Inquiry bisnis', 'Business inquiry')}</a></div>
+        <div class="footer-contact">
+          <a href="tel:+6281289525949">+62 812 8952 5949</a>
+          <a href="mailto:info@dayalima.com">info@dayalima.com</a>
+          <a class="cta cta-primary" data-inquiry-cta href="${file('inquiry')}">${copy('Konsultasi bisnis', 'Business inquiry')}</a>
+        </div>
         <div class="footer-social"><h4>${copy('Ikuti Dayalima', 'Follow Dayalima')}</h4><div class="social-links">
           <a href="https://www.instagram.com/dayalima.id/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/revamp-content/instagram.svg" alt="" width="19" height="19"></a>
           <a href="https://www.linkedin.com/company/dayalimagroup/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/revamp-content/linkedin.svg" alt="" width="19" height="19"></a>
@@ -164,4 +172,44 @@
   const syncScroll = () => bar.classList.toggle('is-scrolled', page === 'richard' || window.scrollY > 24);
   window.addEventListener('scroll', syncScroll, { passive: true });
   syncScroll();
+
+  // Animate headings once as they enter view. Content stays visible if motion is disabled.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!('IntersectionObserver' in window) || !window.matchMedia || !Element.prototype.animate) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches) return;
+
+    const headings = document.querySelectorAll('main h1, main .section-head h2, main .split-heading h2');
+    const running = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < .25) continue;
+        observer.unobserve(entry.target);
+
+        const animation = entry.target.animate([
+          { opacity: .76, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 300, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+
+        running.add(animation);
+        const clear = () => running.delete(animation);
+        animation.addEventListener('finish', clear, { once: true });
+        animation.addEventListener('cancel', clear, { once: true });
+      }
+    }, { threshold: .25 });
+
+    for (const heading of headings) {
+      // Respect a restored scroll position or a direct link to a section.
+      if (location.hash && heading.getBoundingClientRect().top < innerHeight) continue;
+      observer.observe(heading);
+    }
+
+    preference.addEventListener('change', ({ matches }) => {
+      if (!matches) return;
+      observer.disconnect();
+      for (const animation of running) animation.cancel();
+      running.clear();
+    });
+  }, { once: true });
+
 })();

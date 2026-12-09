@@ -26,7 +26,7 @@
 .site-footer h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffdf50;margin:8px 0 20px}
 .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:13px;color:#ffffffe6}
 .site-footer .footer-contact{font-size:13px;line-height:1.8;color:#ffffffe6}
-.site-footer .footer-contact a{text-decoration:underline;text-underline-offset:4px}
+.site-footer .footer-contact a:not(.cta){text-decoration:underline;text-underline-offset:4px}
 .site-footer .footer-bottom{border-top:1px solid #ffffff5c;padding-top:20px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#ffffffc7}
 .site-footer .footer-bottom-links{display:flex;flex-wrap:wrap;gap:22px}
 .site-footer a:hover{color:#ffdf50}
@@ -89,8 +89,12 @@
   gap: 8px;
 }
 
-.site-footer .footer-contact br {
-  display: none;
+.site-footer .footer-contact .cta {
+  --cta-fill: #fff;
+  --cta-fill-text: #781b22;
+  --cta-fill-hover: #f4e8e7;
+  --cta-focus: #f2cf36;
+  margin-block-start: 8px;
 }
 
 .site-footer .footer-bottom-links {
@@ -141,7 +145,7 @@
   background: var(--surface-muted);
 }
 
-@media (min-width: 961px) and (max-width: 1140px) {
+@media (min-width: 961px) and (max-width: 1200px) {
   .topbar.site-header {
     gap: 12px;
     padding-inline: 22px;
@@ -154,4 +158,12 @@
   .site-header .dayalima-logo {
     width: 128px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto !important; }
+  .site-header,
+  .site-header *,
+  .cta.cta-primary,
+  .cta.cta-secondary { transition: none; }
 }
