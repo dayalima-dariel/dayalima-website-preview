@@ -48,7 +48,7 @@ main .home-program-list li {
 .home-program-label { margin: 0 0 5px; color: #a52228; font: 700 10px/1.4 var(--font-brand); letter-spacing: .075em; text-transform: uppercase; }
 .home-program-list h3 { margin: 0; font: 700 clamp(16px, 1.7vw, 23px)/1.22 var(--font-brand); letter-spacing: -.035em; }
 .home-impact-logo { display: block; width: 52px; height: auto; border-radius: 6px; }
-#impact-programs { scroll-margin-top: 104px; }
+#impact-programs, #impact-programs li { scroll-margin-top: 104px; }
 
 main .cta-banner.conversion-callout,
 main.richard-editorial > .cta-banner.community {

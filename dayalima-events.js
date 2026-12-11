@@ -41,7 +41,7 @@
     <a href="${escape(event.url)}" target="_blank" rel="noopener noreferrer">
       ${event.poster
         ? `<img class="event-poster ${event.format ? 'event-poster-upcoming' : ''}" src="${escape(event.poster)}" alt="" loading="lazy">`
-        : `<div class="event-poster event-poster-type" aria-hidden="true"><img src="assets/dayalima-logo-white.png" alt=""><strong>${escape(event.title)}</strong></div>`}
+        : `<div class="event-poster event-poster-type" aria-hidden="true"><img src="assets/brand/Logo-Dayalima-White.png" alt=""><strong>${escape(event.title)}</strong></div>`}
       <div class="event-poster-copy">
         <p class="event-poster-date">${dateMarkup(event)}</p>
         ${event.location ? `<p>${escape(event.location)}</p>` : ''}

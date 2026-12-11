@@ -67,7 +67,8 @@
   })[char]);
   const list = (items) => items.map(([url, name]) => `<li><a href="${url}">${name}</a></li>`).join('');
   const brand = (eager = false) => `<a class="brand" href="${home}" aria-label="${copy('Beranda Dayalima', 'Dayalima home')}">
-    <img class="dayalima-logo" src="assets/dayalima-preview-wordmark.png" alt="Dayalima" loading="${eager ? 'eager' : 'lazy'}">
+    ${eager ? '<img class="dayalima-logo dayalima-logo-color" src="assets/brand/Logo-Dayalima.png" alt="" decoding="async">' : ''}
+    <img class="dayalima-logo dayalima-logo-white" src="assets/brand/Logo-Dayalima-White.png" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
   </a>`;
   const dropdown = (name, items, id) => `<div class="nav-dropdown">
     <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="${id}">${name}<span class="dropdown-caret" aria-hidden="true"></span></button>

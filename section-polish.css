@@ -273,7 +273,7 @@
 }
 .alliance-index-mark:is(:hover, :focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
 .alliance-index-mark img { max-width: min(100%, 145px); max-height: 34px; }
-.alliance-index-mark img[src="assets/dayalima-logo.png"] { filter: brightness(0) invert(1); }
+.alliance-index-mark img[src="assets/brand/Logo-Dayalima.png"] { filter: brightness(0) invert(1); }
 .alliance-name { font: 600 clamp(17px, 2vw, 23px)/1.05 var(--font-brand); }
 .alliance-index-mark-makkimakki img { aspect-ratio: 5; width: min(100%, 145px); object-fit: cover; object-position: center 31%; }
 .alliance-profile-logo-makkimakki { width: min(100%, 245px); aspect-ratio: 5; overflow: hidden; }

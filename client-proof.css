@@ -334,29 +334,11 @@
   }
 }
 
-/* A single results panel separates client outcomes from the group metrics. */
-main #proof-of-impact { background: var(--surface-base); }
-main #proof-of-impact .client-proof-inner {
-  padding: clamp(22px, 4vw, 56px);
-  border-radius: var(--card-radius, 8px);
+#proof-of-impact .client-proof-card {
+  border-color: #2b2026;
   background: #2b2026;
   color: #fff;
 }
-main #proof-of-impact .client-proof-heading > p { color: #f0ce73; }
-main #proof-of-impact .client-proof-card {
-  padding: 0 0 0 var(--grid-space);
-  border: 0;
-  border-inline-start: 1px solid #ffffff42;
-  border-radius: 0;
-  background: transparent;
-}
-main #proof-of-impact .client-proof-card :is(dt, .client-proof-sector, .client-proof-metric strong) { color: #f0ce73; }
-main #proof-of-impact .client-proof-card dl { border-color: #ffffff42; }
-main #proof-of-impact .client-proof-card dd { color: #f6ecf1; }
-@media (max-width: 840px) {
-  main #proof-of-impact .client-proof-card {
-    padding: 18px 0 0;
-    border: 0;
-    border-top: 1px solid #ffffff42;
-  }
-}
+#proof-of-impact .client-proof-card :is(dt, .client-proof-sector, .client-proof-metric strong) { color: #f0ce73; }
+#proof-of-impact .client-proof-card dl { border-color: #ffffff42; }
+#proof-of-impact .client-proof-card dd { color: #f6ecf1; }
