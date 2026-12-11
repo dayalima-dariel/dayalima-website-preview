@@ -7,6 +7,9 @@
 }
 
 /* Shared section rhythm for the Home and inner-page templates. */
+main .eyebrow::before,
+main .inner-hero .eyebrow::before { content: none; }
+
 main .section-pad,
 main#top > :is(.intro, .section:not(.foundation), .trusted, .timeline) {
   padding-block: var(--section-space);
