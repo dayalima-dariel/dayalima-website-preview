@@ -18,17 +18,17 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     nadia: {
       name: 'Muhammad Dariel Fadli', role: copy('Penulis contoh', 'Sample author'),
       photo: 'assets/leader-insights/cover-asesmen.webp', coverPosition: 17,
-      bio: copy('Tulisan ini membahas cara organisasi menerjemahkan hasil asesmen menjadi prioritas pengembangan yang bisa ditindaklanjuti oleh manajer.', 'This article explores how organizations turn assessment results into development priorities that managers can act on.')
+      bio: copy('Dariel menulis tentang cara manajer menggunakan hasil asesmen untuk menentukan prioritas pengembangan tim.', 'Dariel writes about how managers use assessment results to set team development priorities.')
     },
     arif: {
       name: 'Muhammad Dariel Fadli', role: copy('Penulis contoh', 'Sample author'),
       photo: 'assets/leader-insights/cover-umpan-balik.webp', coverPosition: 41,
-      bio: copy('Tulisan ini membahas pengembangan manajer, termasuk cara memberi umpan balik dan membangun kebiasaan belajar di tempat kerja.', 'This article explores manager development, including how to give feedback and build learning habits at work.')
+      bio: copy('Dariel menulis tentang pengembangan manajer, dengan fokus pada umpan balik dan kebiasaan belajar di tempat kerja.', 'Dariel writes about manager development, with a focus on feedback and learning habits at work.')
     },
     maya: {
       name: 'Muhammad Dariel Fadli', role: copy('Penulis contoh', 'Sample author'),
       photo: 'assets/leader-insights/cover-hasil-belajar.webp', coverPosition: 19,
-      bio: copy('Tulisan ini membahas cara manajer mendampingi tim menerapkan keterampilan baru dan mengamati perubahan dalam pekerjaan sehari-hari.', 'This article explores how managers help teams apply new skills and observe changes in day-to-day work.')
+      bio: copy('Dariel menulis tentang cara manajer mendampingi tim menerapkan keterampilan baru dalam pekerjaan sehari-hari.', 'Dariel writes about how managers help teams apply new skills in their day-to-day work.')
     }
   };
   const posts = [
@@ -144,7 +144,148 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     }
   ];
-  const allPosts = [...posts, ...newsPosts];
+  const komalJawad = {
+    name: 'Komal Jawad',
+    profile: 'https://www.linkedin.com/in/komal-jawad/',
+    photo: 'assets/leader-insights/komal-jawad.jpg',
+    coverPosition: 25,
+    role: copy('Direktur Unit Bisnis, Dayainara', 'Business Unit Director, Dayainara'),
+    bio: copy('Komal mendampingi organisasi dalam merancang struktur, mengembangkan talenta, dan memperkuat pengelolaan kinerja. Ia juga mendirikan Komal’s HR Clinic.', 'Komal advises organizations on organizational design, talent development, and performance management. She also founded Komal’s HR Clinic.')
+  };
+  const komalInsights = [
+    {
+      slug: 'karakter-dan-kinerja',
+      author: komalJawad,
+      cat: 'Leader Insights',
+      published: '2026-04-25', date: copy('25 April 2026', '25 April 2026'),
+      source: 'https://www.linkedin.com/pulse/character-shifts-accelerate-performance-just-careers-komal-jawad-goj5c/',
+      title: "Character shifts that accelerate performance (not just careers)",
+      coverTitle: copy('Karakter dan kinerja', 'Character and performance'),
+      summary: copy('Komal Jawad mengajak pemimpin memperhatikan kebiasaan kerja yang membuat kinerja tim bertahan dari waktu ke waktu.', 'Komal Jawad asks leaders to pay attention to the everyday habits that help teams sustain performance.'),
+      manuscript: [
+        ["p","Performance management isn’t just about goals, KPIs, or ratings."],
+        ["p","At its core, it’s about who we are while we pursue results. Competence may get you noticed… but character is what sustains performance."],
+        ["h2","The truth we don’t say enough","character"],
+        ["p","In many organizations, performance is treated as:"],
+        ["ul",["A process","A system","A cycle"]],
+        ["p","But the real driver of performance sits beneath all of that:"],
+        ["p","Character: Your ability to take ownership, stay curious, step up, and grow. These are not technical skills. They are character choices."],
+        ["p","And over time, they define your trajectory more than any KPI ever will."],
+        ["h2","Four-character shifts that transform performance","four-shifts"],
+        ["h3","1. From “How can I?” → “What can I do?”","take-action"],
+        ["p","High performers don’t get stuck in uncertainty. They move into action."],
+        ["p","They don’t avoid:"],
+        ["ul",["the longer route","the harder path","the extra effort"]],
+        ["p","They understand something simple: Growth lives in effort, not convenience."],
+        ["p","In performance management, this is the difference between:"],
+        ["p","waiting for clarity"],
+        ["p","vs"],
+        ["p","creating progress"],
+        ["h3","2. From “I know enough” → “I don’t know.”","keep-learning"],
+        ["p","Strong performers are not the ones with all the answers. They are the ones willing to question themselves."],
+        ["p","They:"],
+        ["ul",["ask for help","stay open","remain learners, even at senior levels"]],
+        ["p","Confidence isn’t about knowing everything. It’s about being secure enough to keep learning."],
+        ["p","This is what builds adaptive performance in today’s world."],
+        ["h3","3. From “This isn’t my job” → “How can I be of service?”","be-of-service"],
+        ["p","This is where performance shifts from individual contribution → organizational impact."],
+        ["p","People with strong character:"],
+        ["ul",["think beyond their title","step into gaps","contribute where it matters"]],
+        ["p","And this is exactly what leaders notice. Not just what you deliver, but how you show up beyond your role."],
+        ["p","In high-performing cultures, this mindset fuels:"],
+        ["ul",["collaboration","ownership","trust"]],
+        ["h3","4. From “This isn’t my mistake” → “This is my mistake.”","take-ownership"],
+        ["p","Ownership is the foundation of credibility. When things go wrong, strong performers:"],
+        ["ul",["acknowledge","apologize","fix"]],
+        ["p","No deflection. No blame because they understand: Accountability builds trust. And trust drives performance."],
+        ["h2","Why this matters for performance management","performance-management"],
+        ["p","We often design performance systems around:"],
+        ["ul",["goals","metrics","reviews"]],
+        ["p","But systems alone don’t create performance."],
+        ["p","People do and people perform at their best when:"],
+        ["ul",["they take ownership","they stay curious","they step up","they act with integrity"]],
+        ["p","This is where character meets performance."],
+        ["h2","The shift organizations need to make","organizational-shift"],
+        ["p","If we want better performance outcomes, we must go beyond:"],
+        ["p","❌ measuring results"],
+        ["p","and start"],
+        ["p","✅ shaping behaviors and character"],
+        ["p","That means:"],
+        ["ul",["rewarding ownership, not just outcomes","recognizing effort, not just achievement","building cultures where it’s safe to say “I don’t know”","encouraging contribution beyond job descriptions"]],
+        ["p","Because in the long run:"],
+        ["p","Character shapes consistency | Character builds trust | Character sustains performance."],
+        ["h2","Final thought","final-thought"],
+        ["p","Your character shapes your future."],
+        ["p","Competence will take you far, but character determines how far you stay there."],
+        ["p","And in performance management, that’s where true growth happens."],
+        ["p","As leaders and professionals, it’s worth reflecting:"],
+        ["p","Are we only managing performance or are we shaping character?"],
+        ["p","Take a moment to consider:"],
+        ["ul",["Which of these shifts are visible in your teams today?","Which ones need to be intentionally built into your culture?"]],
+        ["p","Sustainable performance is not driven by systems alone; it is driven by the character of the people within them."],
+        ["p","If this perspective resonates, I’d welcome your thoughts on how you are embedding character into performance within your organization."],
+        ["p","#PerformanceManagement #Leadership #OrganizationalDevelopment #HRStrategy #TalentManagement #LeadershipDevelopment #FutureOfWork #PeopleAndCulture #CareerGrowth"]
+      ]
+    },
+    {
+      slug: 'gaji-dan-tunjangan',
+      author: komalJawad,
+      cat: 'Leader Insights',
+      published: '2025-10-03', date: copy('3 Oktober 2025', '3 October 2025'),
+      source: 'https://www.linkedin.com/pulse/high-salary-comprehensive-benefits-what-truly-matters-komal-jawad-8kgqc/',
+      title: "High Salary or Comprehensive Benefits: What Truly Matters in Total Remuneration?",
+      coverTitle: copy('Gaji dan tunjangan', 'Pay and benefits'),
+      summary: copy('Komal Jawad membahas cara menilai tawaran kerja dengan melihat keseluruhan paket kompensasi dan kecocokannya dengan kebutuhan Anda.', 'Komal Jawad looks at how to assess a job offer by weighing the full compensation package against your needs.'),
+      manuscript: [
+        ["p","When evaluating a job offer, the base salary is always the number that first draws the eye, but ignoring the hidden value of comprehensive benefits can be a huge mistake when considering your options. Is the higher paycheck always the smarter financial move, or does superior health coverage, retirement matching, and paid time off offer greater total remuneration? Let's break down the true cost and reward of your next career decision."],
+        ["h2","1. What Is Total Remuneration?","total-remuneration"],
+        ["p","Total Remuneration refers to the entire pay package an employee receives in exchange for their services. This includes both Fixed & Variable Pay, and other benefits tied to overall contributions."],
+        ["p","While Fixed Pay is described as the monthly base salary & the allowances, Variable Pay describes the monthly/quarterly/semi-annual or annual bonuses and/or incentives paid depending on the policy of the company. All money and/or cash paid by the company to the employee is then known as Direct Compensation."],
+        ["p","Benefits in cash or kind (e.g., car, housing, insurance) also form part of total remuneration. This along with any other non-cash benefit is known as Indirect Compensation."],
+        ["p","In short, total Remuneration includes all Direct and Indirect Compensation."],
+        ["h3","Breaking Down Direct Compensation","direct-compensation"],
+        ["p","All money paid directly to an employee for their labor is referred to as Direct Compensation. This includes:"],
+        ["h3","1. Base Salary","base-salary"],
+        ["p","A well-structured base salary forms the foundation of a remuneration package. It should be fair, competitive, and aligned with industry standards based on both internal & external factors"],
+        ["p","Internal Factors: Organizational strategy, business life cycle, people strategy, culture & leadership, experience, skills, industry standards, job complexity, and location."],
+        ["p","External Factors: Economy, society, labor market, AI & tech and compliance, industry benchmarking and salary surveys."],
+        ["p","2. Performance Based Incentive and Bonuses: Performance-based incentives and bonuses can be both individual as well as team-based and can be both short-term vs. long-term incentives. Short-term incentives include annual performance bonuses and sales commissions, whereas Long-term incentives include profit-sharing and executive bonuses."],
+        ["p","3. Equity and Stock Options: Equity and stock-options are typically used in startups and growth-stage companies to attract and retain talent."],
+        ["h3","Breaking Down Indirect Compensation","indirect-compensation"],
+        ["p","Indirect Compensation refers to all the non-cash parts of compensation that supports the employee’s overall well-being. This includes:"],
+        ["p","Benefits and Perks that enhance job satisfaction: Benefits such as health insurance, retirement plans, wellness programs, flexible work arrangements, paid leave, and childcare support."],
+        ["h3","Non-Monetary Rewards and Recognition","non-monetary-rewards"],
+        ["p","Benefits such as career development opportunities: Training programs, mentorship, leadership development, and tuition reimbursement."],
+        ["p","When you add up the costs, indirect benefits can equal 20–40% of your salary, a huge part of your total rewards."],
+        ["h2","2. Why Salary vs. Benefits Isn’t a Simple Choice","salary-and-benefits"],
+        ["p","Overall, it is about you and your circumstances."],
+        ["p","What may be more important for one person in total remuneration may not be as important to another."],
+        ["p","Someone may prefer standard salary and comprehensive insurance over no or limited insurance. Others may prefer limited or no insurance but higher cash/salary upfront so they can purchase their own insurance based on their needs."],
+        ["p","What truly matters in a total remuneration package is a combination of both high salary and comprehensive benefits as they are equally important for attracting, engaging, and retaining talent. Ultimately, the most effective total compensation packages address all the employee's needs, ensuring both current needs and future aspirations are covered."],
+        ["h3","Generational Preferences in Total Remuneration","generational-preferences"],
+        ["p","Different generations weigh salary and benefits differently. While base salary remains critical, comprehensive benefits are increasingly valued across all generations, with preferences shifting by age."],
+        ["p","Gen Z seeks competitive salaries but also values development opportunities, mentoring, and a well-rounded total rewards package."],
+        ["p","Millennials often trade higher pay for better health, wellness, and work-life balance benefits."],
+        ["p","Gen X emphasizes work-life balance and family-focused benefits like health insurance with family coverage, mental health services, and comprehensive healthcare plans that address preventive care."],
+        ["p","Baby Boomers often value comprehensive health and retirement plans most highly along with benefits that offer long-term stability and security."],
+        ["p","Modern total compensation strategies now focus on holistic packages including health, wellness, professional development, and flexible work arrangements to attract and retain talent across the multigenerational workforce."],
+        ["h2","3. How to Decide What’s Right for You","how-to-decide"],
+        ["p","Consider what aspects of a package are most important for your family's financial stability, health, and overall well-being."],
+        ["p","Understand that some companies may not offer a huge salary but compensate with other valuable benefits, like strong health coverage or more flexible work options. Think about long-term goals, such as saving for retirement or providing for children, and how the compensation package supports these aims."],
+        ["p","Here are three steps to evaluate your options:"],
+        ["p","Calculate Total Compensation: Look beyond the base salary and determine the monetary value of the employer-provided insurance and other benefits. Look at the total rewards package. This includes calculating the cost of both direct and indirect compensation. A “lower salary” job may actually be worth more once benefits are factored in."],
+        ["p","Assess your current and future needs: Ask yourself: What matters for your current lifestyle? Health? Flexibility? Long-term savings? For example, parents may prioritize family health coverage, while younger employees may value cash and development opportunities."],
+        ["p","Compare Offers Holistically: Evaluate packages by considering the entire compensation package, not just the base pay. Compare full packages side by side. Sometimes the offer with a slightly lower salary provides greater financial stability, growth, and peace of mind."],
+        ["h2","4. The Bottom Line","bottom-line"],
+        ["p","When it comes to total remuneration, the choice isn’t salary vs. benefits. The best packages combine both, striking a good balance ensuring immediate financial rewards while also securing your wellbeing, growth, and future."],
+        ["p","The key is to understand your priorities and calculate the full picture before making a decision."],
+        ["h2","5. Over to you:","over-to-you"],
+        ["p","If you had to choose, would you take a higher salary with minimal benefits or a standard salary with comprehensive coverage and perks?"],
+        ["p","Share your thoughts: I’d love to hear how you evaluate compensation packages."]
+      ]
+    }
+  ];
+  const allPosts = [...komalInsights, ...posts, ...newsPosts];
   const languageFile = (name) => name + (lang === 'en' ? '-en' : '') + '.html';
   const jobUrl = (slug) => languageFile('job') + '?role=' + encodeURIComponent(slug);
   const articleUrl = slug => route.article + '?post=' + encodeURIComponent(slug);
@@ -259,8 +400,8 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ${intro ? `<p class="perspectives-section-intro">${esc(intro)}</p>` : ''}
       <div class="preview-card-grid article-card-grid">${cards.slice((page - 1) * pageSize, page * pageSize).map(article => `<article class="preview-card">
         <div class="preview-cover">${articleCover(article)}</div>
-        <div class="preview-card-content"><p class="preview-meta">${article.author ? esc(article.author.name) : esc(article.cat)} · ${article.date}</p><h3>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
-        <a class="cta cta-primary" href="${article.url}">${readLabel}<span class="preview-sr"> — ${esc(article.title)}</span></a></div>
+        <div class="preview-card-content"><p class="preview-meta">${article.author ? esc(article.author.name) : esc(article.cat)} · ${article.date}</p><h3${article.manuscript ? ' lang="en"' : ''}>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
+        <a class="cta cta-primary" href="${esc(article.url)}">${readLabel}<span class="preview-sr"> — ${esc(article.title)}</span></a></div>
       </article>`).join('')}</div>
       ${pagination}
     </div></section>`;
@@ -278,7 +419,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     });
     const leaderSection = storySection(cards.filter(post => post.author), {
       id: 'leader-insights', title: 'Leader Insights', surface: 'section-warm',
-      intro: copy('Ruang untuk tulisan para pemimpin Dayalima. Artikel dan potret pada preview ini merupakan materi contoh.', 'Essays by Dayalima leaders. This preview uses sample articles and illustrative portraits.'),
+      intro: copy('Tulisan para pemimpin tentang pekerjaan, kinerja, dan karier.', 'Perspectives from leaders on work, performance, and careers.'),
       pageParam: 'insights-page', readLabel: copy('Baca tulisan', 'Read insight')
     });
     return `<main>${hero}${articleSection}${newsSection}${leaderSection}${videoLibrary()}</main>`;
@@ -399,14 +540,27 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     const post = selectedPost();
     const author = post.author;
     const isNews = post.type === 'news';
-    const featuredVideo = videos.find(video => video.speaker === author) || videos[0];
-    const related = (isNews ? [...newsPosts, ...posts] : posts).filter(item => item !== post).slice(0, 3);
+    const manuscript = post.manuscript;
+    const contents = manuscript
+      ? manuscript.filter(([tag]) => tag === 'h2').map(([, title, id]) => [id, title])
+      : post.sections;
+    const articleBody = manuscript
+      ? `<div class="article-manuscript" lang="en">${manuscript.map(([tag, content, id], index) => {
+        if (tag === 'ul') return `<ul>${content.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+        if (tag === 'h2' || tag === 'h3') return `<${tag} id="${esc(id)}">${esc(content)}</${tag}>`;
+        return `<p${index === 0 ? ' class="single-post-intro"' : ''}>${esc(content)}</p>`;
+      }).join('')}</div>`
+      : `<p class="single-post-intro">${esc(post.summary)}</p>
+        ${post.sections.map(([id, title, body]) => `<h2 id="${id}">${esc(title)}</h2><p>${esc(body)}</p>`).join('')}`;
+    const featuredVideo = manuscript ? null : videos.find(video => video.speaker === author) || videos[0];
+    const related = (manuscript ? [...komalInsights, ...posts] : isNews ? [...newsPosts, ...posts] : posts)
+      .filter(item => item !== post).slice(0, 3);
     return `<main class="single-post">
       <section class="inner-hero preview-detail-hero single-post-hero">
         <div class="shell hero-inner">
           ${articleBreadcrumb(post)}
-          <p class="eyebrow single-post-label">${isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
-          <h1>${esc(post.title)}</h1>
+          <p class="eyebrow single-post-label">${manuscript ? 'Leader Insights' : isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
+          <h1${manuscript ? ' lang="en"' : ''}>${esc(post.title)}</h1>
           <ul class="single-post-meta" aria-label="${copy('Informasi artikel','Article information')}">
             <li>${author ? esc(author.name) : copy('Tim Dayalima','Dayalima Team')}</li>
             <li><time datetime="${post.published}">${post.date}</time></li>
@@ -419,15 +573,16 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
           <figure class="single-post-cover">${articleCover(post, true)}</figure>
           <div class="preview-detail-layout">
             <article class="preview-prose" aria-label="${esc(post.title)}">
-              <p class="single-post-intro">${esc(post.summary)}</p>
-              ${post.sections.map(([id, title, body]) => `<h2 id="${id}">${esc(title)}</h2><p>${esc(body)}</p>`).join('')}
-              ${post.source ? `<p><a href="${post.source}">${copy('Lihat berita aslinya', 'Read the original news story')}</a></p>` : ''}
+              ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
+              ${articleBody}
+              ${post.source ? `<p><a href="${esc(post.source)}">${manuscript ? copy('Sumber publikasi di LinkedIn', 'Original publication on LinkedIn') : copy('Lihat berita aslinya', 'Read the original news story')}</a></p>` : ''}
               ${author ? `<section class="leader-author-card" aria-labelledby="leader-author-title">
                 <img src="${author.photo}" alt="" width="96" height="96" loading="lazy">
                 <div><h2 id="leader-author-title">${copy('Tentang penulis', 'About the author')}</h2>
                   <p class="leader-author-name"><strong>${esc(author.name)}</strong><span>${esc(author.role)}</span></p>
-                  <p>${esc(author.bio)}</p>
-                  <small>${copy('Artikel dan potret contoh.', 'Sample article and illustrative portrait.')}</small>
+                  <p class="leader-author-bio">${esc(author.bio)}</p>
+                  ${author.profile ? `<p><a href="${esc(author.profile)}">${copy('Lihat profil di LinkedIn', 'View LinkedIn profile')}</a></p>` :
+                    `<small>${copy('Artikel dan potret contoh.', 'Sample article and illustrative portrait.')}</small>`}
                 </div>
               </section>` : ''}
             </article>
@@ -435,15 +590,15 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
               <nav class="article-sidebar-card" aria-labelledby="article-contents">
                 <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
                 <div class="article-sidebar-cover">${articleCover(post)}</div>
-                <ul class="preview-link-list">${post.sections.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
+                <ul class="preview-link-list"${manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
               </nav>
-              <section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
+              ${featuredVideo ? `<section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
                 <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
                   <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.thumbnail}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
                   <strong>${esc(featuredVideo.title)}</strong>
                 </a>
                 <a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
-              </section>
+              </section>` : ''}
             </aside>
           </div>
           ${shareArticle(post)}
