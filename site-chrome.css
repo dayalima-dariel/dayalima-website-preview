@@ -35,8 +35,11 @@
 .site-footer .footer-social h4{margin-bottom:10px}
 .site-header a:focus-visible,.site-header button:focus-visible,.site-footer a:focus-visible{outline:2px solid #f2cf36;outline-offset:3px}
 @media(max-width:1050px){.site-header #home-nav{gap:20px;font-size:12px}}
-@media(max-width:800px){.site-footer .footer-top{grid-template-columns:1fr 1fr;gap:35px}.site-footer .footer-about{grid-column:1/-1}.site-footer .footer-bottom{flex-direction:column}}
-@media(max-width:560px){.site-footer-inner{width:calc(100% - 36px)}.site-footer .footer-top{gap:26px 16px}.site-footer .footer-contact{font-size:12px}.site-header .dayalima-logo{width:132px}}
+@media (max-width: 960px) {
+  .site-footer .footer-top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .site-footer :is(.footer-bottom, .footer-bottom-links) { flex-direction: column; align-items: flex-start; }
+}
+@media(max-width:560px){.site-footer-inner{width:calc(100% - 36px)}.site-footer .footer-top{gap:26px}.site-footer .footer-contact{font-size:12px}.site-header .dayalima-logo{width:132px}}
 
 /* Grouped navigation shared by the Home and inner page headers. */
 .topbar{position:fixed!important;inset:0 0 auto!important;left:0!important;right:0!important;top:0!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding-inline:max(32px,calc((100% - 1240px)/2));z-index:1000!important;transition:color .22s,box-shadow .22s}

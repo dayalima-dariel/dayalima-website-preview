@@ -474,20 +474,6 @@ main .career-culture .career-values {
 
 /* About statistics use the same type scale and compact rhythm as Home. */
 
-.solution-head-profile {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  max-width: 700px;
-  padding-block: 20px;
-  border-bottom: 1px solid var(--card-border-dark);
-}
-.solution-head-profile h4 { margin: 0 0 4px; font: 700 1.25rem/1.25 var(--font-brand); }
-.solution-head-profile p { margin: 0; color: #f0ce73; }
-.solution-head-profile a { color: #fff; text-underline-offset: 4px; }
-
 .about-practice-layout {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);

@@ -84,9 +84,6 @@
     return `<section class="section-pad leadership-section" id="leadership" aria-labelledby="leadership-title"><div class="shell">
       <h2 id="leadership-title">${copy('Kepemimpinan Dayalima','Dayalima leadership')}</h2>
       ${commissioners + directors}
-      <div class="leadership-group solution-heads"><div class="leadership-group-heading"><h3>Solution Heads</h3></div>
-        <article class="solution-head-profile"><div><h4>Lydia Septriani</h4><p>Solution Head · Daya Dimensi Indonesia</p></div><a href="https://dayadimensi.id/articles/mini-workshop-invisible-misalignment/">${copy('Lihat workshop Lydia','See Lydia’s workshop')}</a></article>
-      </div>
     </div><dialog class="leader-dialog" id="leader-dialog" aria-labelledby="leader-dialog-name">
       <button class="leader-dialog-close" type="button" aria-label="${copy('Tutup profil','Close profile')}">×</button>
       <div class="leader-dialog-photo"><img id="leader-dialog-image" alt=""></div>
