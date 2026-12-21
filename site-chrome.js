@@ -10,16 +10,6 @@
   const alternateLabel = copy('EN', 'ID');
   const currentLanguage = copy('id', 'en');
   const filename = location.pathname.split('/').pop();
-  const shareUrl = location.protocol === 'file:'
-    ? new URL(filename || home, 'https://dayalima-dariel.github.io/dayalima-website-preview/')
-    : new URL(location.pathname, location.origin);
-  const currentParams = new URLSearchParams(location.search);
-  for (const key of ['lang', 'role', 'post', 'view', 'page', 'topic', 'format']) {
-    const value = currentParams.get(key);
-    if (value && /^[a-z0-9-]+$/i.test(value)) shareUrl.searchParams.set(key, value);
-  }
-  const whatsappShare = 'https://wa.me/?text=' + encodeURIComponent(shareUrl.href);
-  const whatsappLabel = copy('Bagikan via WhatsApp', 'Share via WhatsApp');
   let alternate = copy('en.html', 'index.html');
   if (page === 'richard') {
     alternate = 'richard-barrett.html?lang=' + copy('en', 'ina');
@@ -82,8 +72,8 @@
     </button>
     <div class="dropdown-menu language-options" id="site-nav-language">
       ${['id', 'en'].map(lang => lang === currentLanguage
-        ? `<span class="language-choice is-current" role="img" aria-current="true" aria-label="${languageName(lang)}" title="${languageName(lang)}">${flag(lang)}</span>`
-        : `<a class="language-choice" href="${escape(alternate)}" lang="${alternateLanguage}" aria-label="${languageName(lang)}" title="${languageName(lang)}">${flag(lang)}</a>`).join('')}
+        ? `<span class="language-choice is-current" lang="${lang}" aria-current="true">${flag(lang)}${languageName(lang)}</span>`
+        : `<a class="language-choice" href="${escape(alternate)}" lang="${alternateLanguage}">${flag(lang)}${languageName(lang)}</a>`).join('')}
     </div>
   </div>`;
   const header = `<header class="topbar site-header">
@@ -101,20 +91,12 @@
       <a class="cta cta-primary" href="${contact}">${label.contact}</a>
       ${languageSwitch}
     </nav>
-    <div class="header-actions">
-      <a class="header-share-link" href="${whatsappShare}" target="_blank" rel="noopener noreferrer" aria-label="${whatsappLabel}" title="${whatsappLabel}">
-        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M13.6 2.3A7.9 7.9 0 0 0 1.1 11.9L0 16l4.2-1.1a7.9 7.9 0 0 0 9.4-12.6ZM8 14.5a6.5 6.5 0 0 1-3.3-.9l-.3-.2-2.5.7.7-2.5-.2-.3A6.5 6.5 0 1 1 8 14.5Z"/>
-          <path d="M11.6 9.6c-.2-.1-1.1-.6-1.3-.6-.2-.1-.3-.1-.4.1-.2.2-.5.6-.6.7-.1.2-.2.2-.4.1a5.2 5.2 0 0 1-2.6-2.3c-.2-.3.2-.3.5-.9v-.3l-.6-1.4c-.1-.3-.3-.3-.5-.3h-.3c-.2 0-.4.1-.5.2-.2.2-.7.7-.7 1.6s.7 1.8.8 2c.1.1 1.4 2.1 3.3 2.9.5.2.8.3 1 .4.4.1.8.1 1.1 0 .3 0 1.1-.4 1.3-.9.1-.5.1-.9.1-1-.1-.1-.2-.2-.4-.3Z"/>
-        </svg>
-      </a>
-      <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="home-nav">Menu</button>
-    </div>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="home-nav">Menu</button>
   </header>`;
 
   const footer = `<footer class="footer site-footer" id="contact"><div class="site-footer-inner">
     <div class="footer-top">
-      <div class="footer-about">${brand()}<p>Advancing heroes, adding zeros. ${copy('A People Strategist Group. Berkarya di Indonesia sejak 1998.', 'A People Strategist Group. Working in Indonesia since 1998.')}</p></div>
+      <div class="footer-about">${brand()}<p>Advancing heroes, adding zeros. A People Strategist Group.</p></div>
       <div><h4>${copy('Jelajahi', 'Explore')}</h4><ul>${list(explore)}</ul></div>
       <div><h4>${label.business}</h4><ul>${list(businesses.map(([id, name]) => [file('business') + '#' + id, name]))}</ul></div>
       <div><h4>${copy('Hubungi kami', 'Contact us')}</h4>

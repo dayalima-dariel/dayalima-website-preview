@@ -93,17 +93,24 @@
         </div>
         <div class="${isHome ? 'home-testimony-layout' : 'client-proof-quotes'}">
           ${isHome ? `
-          <div class="home-testimony-options" role="group" aria-label="${copy('Pilih testimoni klien', 'Choose a client testimonial')}">
+          <div class="home-testimony-options" role="tablist" aria-label="${copy('Pilih testimoni klien', 'Choose a client testimonial')}">
             ${testimonials.map(({sector}, index) => `
-              <button type="button" aria-pressed="${index === 0}" aria-controls="home-testimony-stage">${sector}</button>`).join('')}
-          </div>
-          <div class="home-testimony-stage" id="home-testimony-stage" aria-live="polite">` : ''}
-          ${testimonials.map(({sector,quote}, index) => `
-            <figure class="client-proof-card"${isHome && index > 0 ? ' aria-hidden="true"' : ''}>
+              <button type="button" role="tab" id="testimony-tab-${index}" aria-selected="${index === 0}" aria-controls="testimony-panel-${index}" tabindex="${index === 0 ? 0 : -1}">${sector}</button>`).join('')}
+          </div>` : ''}
+          ${testimonials.map(({sector,quote,video}, index) => {
+            const quotation = `<figure class="client-proof-card">
               <blockquote><p>${quote}</p></blockquote>
               <figcaption>${sector}</figcaption>
-            </figure>`).join('')}
-          ${isHome ? '</div>' : ''}
+            </figure>`;
+            return isHome ? `
+              <div class="home-testimony-stage" id="testimony-panel-${index}" role="tabpanel" aria-labelledby="testimony-tab-${index}" tabindex="0"${index > 0 ? ' hidden' : ''}>
+                <div class="home-testimony-media">
+                  ${video ? `<video src="${video}" controls playsinline preload="none" aria-label="${sector}"></video>` :
+                    `<p>${copy('Video testimoni akan ditambahkan', 'Client testimonial video coming soon')}</p>`}
+                </div>
+                ${quotation}
+              </div>` : quotation;
+          }).join('')}
         </div>
       </div>
     </section>`;
@@ -115,11 +122,32 @@
 
     if (isHome) {
       const options = [...mount.querySelectorAll('.home-testimony-options button')];
-      const quotes = [...mount.querySelectorAll('.home-testimony-stage figure')];
-      options.forEach((button, index) => button.addEventListener('click', () => {
-        options.forEach((option, position) => option.setAttribute('aria-pressed', String(position === index)));
-        quotes.forEach((quote, position) => quote.setAttribute('aria-hidden', String(position !== index)));
-      }));
+      const panels = [...mount.querySelectorAll('.home-testimony-stage')];
+      const selectTestimony = index => {
+        options.forEach((option, position) => {
+          const active = position === index;
+          option.setAttribute('aria-selected', String(active));
+          option.tabIndex = active ? 0 : -1;
+          if (!active && !panels[position].hidden) panels[position].querySelector('video')?.pause();
+          panels[position].hidden = !active;
+        });
+      };
+      options.forEach((button, index) => {
+        button.addEventListener('click', () => selectTestimony(index));
+        button.addEventListener('keydown', event => {
+          const destinations = {
+            ArrowLeft: (index + options.length - 1) % options.length,
+            ArrowRight: (index + 1) % options.length,
+            Home: 0,
+            End: options.length - 1
+          };
+          const destination = destinations[event.key];
+          if (!Number.isInteger(destination)) return;
+          event.preventDefault();
+          selectTestimony(destination);
+          options[destination].focus();
+        });
+      });
     }
   });
 })();
