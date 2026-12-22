@@ -234,6 +234,7 @@
     {
       id: 'aroai', name: 'Aroai', discipline: copy('Transformasi Keuangan','Financial Transformation'),
       representative: 'Juzuar Nazief', photo: 'assets/alliance/juzuar-nazief.webp',
+      logo: 'assets/alliance/aroai-wordmark.png',
       profile: 'https://www.makkimakki.com/#Champions-id:~:text=Juzuar%20Nazief',
       summary: copy('Aroai membantu organisasi menilai kelayakan investasi dan menata struktur modal untuk mendukung rencana pertumbuhan. Keahlian ini relevan ketika ekspansi atau perubahan bisnis membutuhkan pertimbangan pendanaan dan tata kelola.','Aroai helps organizations assess investment feasibility and structure their capital to support growth plans. This expertise is relevant when expansion or business transformation requires funding and governance decisions.'),
       contribution: copy('Dalam agenda bersama, Aroai membantu menelaah asumsi keuangan, pilihan pendanaan, dan konsekuensinya terhadap penggunaan modal. Klien dapat menggunakan penilaian tersebut untuk menentukan inisiatif mana yang layak dilanjutkan dan apa yang perlu disiapkan sebelum berinvestasi.','In joint work, Aroai helps examine financial assumptions, funding options, and their implications for capital allocation. Clients can use that assessment to decide which initiatives are viable and what needs to be in place before investing.'),
@@ -250,15 +251,14 @@
     {
       id: 'aquila-labs', name: 'Aquila Labs', discipline: copy('Transformasi Digital','Digital Transformation'),
       representative: 'Ariadi Anaya', photo: 'assets/alliance/ariadi-anaya.webp',
+      logo: 'assets/alliance/aquila-labs-wordmark.png',
       profile: 'https://www.makkimakki.com/#Champions-id:~:text=Ariadi%20Anaya',
       summary: copy('Aquila Labs membantu organisasi mengembangkan peluang bisnis berbasis teknologi. Pendekatannya menggabungkan data, analitik, dan pengembangan produk digital untuk mendukung keputusan bisnis dan memahami kebutuhan pelanggan.','Aquila Labs helps organizations develop technology-enabled business opportunities. It brings together data, analytics, and digital product development to inform business decisions and better understand customer needs.'),
       contribution: copy('Aquila Labs dapat membantu ketika strategi bisnis membutuhkan kanal digital baru atau cara yang lebih baik untuk memahami perilaku pelanggan. Perannya bisa mencakup pemilihan solusi teknologi, pengembangan produk digital, dan pemanfaatan data untuk memperbaiki pengalaman pelanggan.','Aquila Labs can help when a business strategy calls for a new digital channel or better insight into customer behaviour. Its role can include selecting technology, developing digital products, and using customer data to improve the experience.'),
       focus: copy(['Strategi dan produk digital','Data dan analitik','Pengembangan bisnis digital'], ['Digital strategy and products','Data and analytics','Digital venture building'])
     }
   ];
-  const allianceMark = ({id, name, logo}) => logo
-    ? `<img src="${logo}" alt="${esc(name)}" loading="lazy">`
-    : `<span class="alliance-name alliance-name-${id}">${esc(name)}</span>`;
+  const allianceMark = ({name, logo}) => `<img src="${logo}" alt="${esc(name)}" loading="lazy">`;
   const alliancePage=()=>`<main>${hero}
     <nav class="shell alliance-index" id="alliance-partners" aria-label="${copy('Jelajahi profil brand','Explore brand profiles')}">
       <ul>${alliancePartners.map(partner=>`<li><a class="alliance-index-mark alliance-index-mark-${partner.id}" href="#partner-${partner.id}">${allianceMark(partner)}</a></li>`).join('')}</ul>
@@ -268,7 +268,7 @@
         <div class="shell alliance-profile-layout">
           <div class="alliance-profile-heading">
             <p class="eyebrow eyebrow-red">${discipline}</p>
-            <h2 id="partner-${id}-title">${logo ? `<span class="alliance-profile-logo${id === 'skha' ? ' alliance-profile-logo-dark' : id === 'makkimakki' ? ' alliance-profile-logo-makkimakki' : ''}"><img src="${logo}" alt="${name}" loading="lazy"></span>` : name}</h2>
+            <h2 id="partner-${id}-title"><span class="alliance-profile-logo${id === 'skha' ? ' alliance-profile-logo-dark' : id === 'makkimakki' ? ' alliance-profile-logo-makkimakki' : ''}">${allianceMark({name, logo})}</span></h2>
           </div>
           <figure class="alliance-profile-figure">
             <img src="${photo}" alt="" loading="lazy" decoding="async">

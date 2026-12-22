@@ -587,6 +587,11 @@ main#top #impact {
   transition: opacity .25s ease;
 }
 .aliansi-section .partner-wordmark img { max-width: min(100%, 150px); max-height: 34px; }
+.aliansi-section .partner-wordmark img[src$="-wordmark.png"] {
+  width: auto;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
 .aliansi-section .partner-wordmark.makki img { display: block; width: min(100%, 150px); height: auto; max-height: none; }
 .aliansi-section .alliance-card:focus-within .partner-wordmark { opacity: 0; }
 .aliansi-section .alliance-card:focus-within .alliance-portrait { opacity: 1; transform: scale(1); }
