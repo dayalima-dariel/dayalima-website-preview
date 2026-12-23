@@ -58,24 +58,35 @@
 .timeline-track .milestone:hover .dot,.timeline-track .milestone:focus-visible .dot{background:#f0d26c;box-shadow:0 0 0 4px rgba(240,210,108,.18)}
 .timeline-track .milestone:hover p,.timeline-track .milestone:focus-within p{max-height:150px;opacity:1;margin-top:9px}
 @media(hover:none){.timeline-track .milestone p{max-height:150px;opacity:1;margin-top:9px}}
-/* Warm red photo treatment for the home hero. */
-.hero {
-  background-image: url("assets/revamp-content/home-leadership-workshop.webp");
-  background-position: 68% center;
-  background-size: cover;
+/* Responsive art direction for the Home hero. */
+main#top > .hero { background: #381820; }
+.hero-photo-d {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, max(875px, 82vw));
 }
-
-.hero::before {
-  background: linear-gradient(90deg, #641621ed 0%, #781c29c7 38%, #62162159 69%, #4b131a22 100%);
+.hero-photo-d img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 40%;
 }
-
-@media (max-width: 800px) {
-  .hero {
-    background-position: 73% center;
+main#top > .hero::before {
+  z-index: 1;
+  background: linear-gradient(180deg, #241720b8, transparent 22%),
+    linear-gradient(90deg, #381820 4%, #551b28f5 29%, #531923a1 53%, #34192227 76%, #261a2308);
+}
+main#top > .hero .hero-copy { z-index: 2; }
+@media (max-width: 700px) {
+  .hero-photo-d {
+    width: 100%;
+    height: clamp(310px, 84vw, 460px);
+    mask-image: linear-gradient(#000 70%, transparent 100%);
   }
-
-  .hero::before {
-    background: linear-gradient(90deg, #58151fee 0%, #651823bc 62%, #53172182 100%);
+  .hero-photo-d img { object-position: 53% 42%; }
+  main#top > .hero::before {
+    background: linear-gradient(180deg, #281820b9 0%, #38182020 19%, #381820d9 47%, #381820 65%);
   }
 }
 /* Clearer business cards and a photographic milestone hover state. */
