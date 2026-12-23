@@ -114,7 +114,15 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     }
   ];
 
+  const eventNews = (window.dayalimaEventRecaps || []).filter(item => item.description).map(item => ({
+    slug: item.slug, type: 'news', isEventRecap: true, published: item.date, title: item.title,
+    date: new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(item.date)),
+    cat: copy('Liputan acara', 'Event recap'), photo: item.poster, source: item.url,
+    summary: copy(...item.description),
+    sections: [],
+  }));
   const newsPosts = [
+    ...eventNews,
     {
       slug: 'rebana-ceo-club', type: 'news', image: 'editorial-rebana-scene.webp', published: '2026-06-23', date: copy('23 Juni 2026', '23 June 2026'), cat: copy('Liputan acara', 'Event recap'),
       title: copy('Dayalima Bahas Workforce Planning di Rebana CEO Club', 'Dayalima Discusses Workforce Planning at Rebana CEO Club'),
@@ -289,10 +297,11 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
   const languageFile = (name) => name + (lang === 'en' ? '-en' : '') + '.html';
   const jobUrl = (slug) => languageFile('job') + '?role=' + encodeURIComponent(slug);
   const articleUrl = slug => route.article + '?post=' + encodeURIComponent(slug);
-  const articleImage = post => post.author?.photo || 'assets/revamp-content/' + post.image;
+  const articleImage = post => post.author?.photo || post.photo || 'assets/revamp-content/' + post.image;
   const articleCover = (post, eager = false) => {
+    if (post.isEventRecap && !post.photo) return `<div class="event-news-cover"><div class="eyebrow">Dayalima News</div><strong>${esc(post.title)}</strong></div>`;
     const image = `<img src="${articleImage(post)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-    if (post.type === 'news') return `<div class="news-preview-image">${image}<span>${copy('Ilustrasi preview', 'Preview illustration')}</span></div>`;
+    if (post.type === 'news' && !post.photo) return `<div class="news-preview-image">${image}<span>${copy('Ilustrasi preview', 'Preview illustration')}</span></div>`;
     return post.author ? `<div class="leader-post-cover" style="--leader-cover-position: ${post.author.coverPosition}%">${image}<div class="leader-post-cover-copy" aria-hidden="true">
       <span>Leader Insights</span><strong>${esc(post.coverTitle || post.title)}</strong><span>${esc(post.author.name)}</span>
     </div></div>` : image;
@@ -552,14 +561,14 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       }).join('')}</div>`
       : `<p class="single-post-intro">${esc(post.summary)}</p>
         ${post.sections.map(([id, title, body]) => `<h2 id="${id}">${esc(title)}</h2><p>${esc(body)}</p>`).join('')}`;
-    const featuredVideo = manuscript ? null : videos.find(video => video.speaker === author) || videos[0];
+    const featuredVideo = manuscript || post.isEventRecap ? null : videos.find(video => video.speaker === author) || videos[0];
     const related = (manuscript ? [...komalInsights, ...posts] : isNews ? [...newsPosts, ...posts] : posts)
       .filter(item => item !== post).slice(0, 3);
     return `<main class="single-post">
       <section class="inner-hero preview-detail-hero single-post-hero">
         <div class="shell hero-inner">
           ${articleBreadcrumb(post)}
-          <p class="eyebrow single-post-label">${manuscript ? 'Leader Insights' : isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
+          <p class="eyebrow single-post-label">${manuscript ? 'Leader Insights' : post.isEventRecap ? copy('Liputan acara','Event recap') : isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
           <h1${manuscript ? ' lang="en"' : ''}>${esc(post.title)}</h1>
           <ul class="single-post-meta" aria-label="${copy('Informasi artikel','Article information')}">
             <li>${author ? esc(author.name) : copy('Tim Dayalima','Dayalima Team')}</li>
@@ -575,6 +584,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
             <article class="preview-prose" aria-label="${esc(post.title)}">
               ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
               ${articleBody}
+              ${post.isEventRecap ? `<p><a class="cta cta-primary" href="${languageFile('events')}#upcoming-events">${copy('Lihat agenda berikutnya','Explore upcoming events')}</a></p>` : ''}
               ${post.source ? `<p><a href="${esc(post.source)}">${manuscript ? copy('Sumber publikasi di LinkedIn', 'Original publication on LinkedIn') : copy('Lihat berita aslinya', 'Read the original news story')}</a></p>` : ''}
               ${author ? `<section class="leader-author-card" aria-labelledby="leader-author-title">
                 <img src="${author.photo}" alt="" width="96" height="96" loading="lazy">

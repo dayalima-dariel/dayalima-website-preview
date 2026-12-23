@@ -51,6 +51,7 @@
     [file('events'), label.events],
     [file('career'), label.career],
     [contact, label.contact],
+    [file('whistleblowing'), 'Whistleblowing'],
   ];
   const escape = (value) => value.replace(/[&"<>]/g, char => ({
     '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;'
@@ -85,13 +86,15 @@
         [file('about'), copy('Cerita kami', 'Our story')],
         [file('career'), label.career],
       ], 'site-nav-about')}
-      <a href="${file('articles')}"${page === 'stories' ? ' aria-current="page"' : page === 'article' ? ' aria-current="location"' : ''}>Perspectives</a>
+      <a href="${file('articles')}"${page === 'stories' ? ' aria-current="page"' : page === 'article' ? ' aria-current="location"' : ''}>${copy('Artikel', 'Articles')}</a>
       <a href="${file('events')}"${page === 'events' ? ' aria-current="page"' : ''}>${label.events}</a>
       <a class="nav-feature" href="${richard}"${page === 'richard' ? ' aria-current="page"' : ''}>Global Collaboration</a>
       <a class="cta cta-primary" href="${contact}">${label.contact}</a>
       ${languageSwitch}
     </nav>
-    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="home-nav">Menu</button>
+    <button class="mobile-menu" type="button" aria-label="${copy('Menu navigasi', 'Navigation menu')}" aria-expanded="false" aria-controls="home-nav">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </header>`;
 
   const footer = `<footer class="footer site-footer" id="contact"><div class="site-footer-inner">
@@ -152,7 +155,7 @@
       menu.focus();
     }
   });
-  const syncScroll = () => bar.classList.toggle('is-scrolled', page === 'richard' || window.scrollY > 24);
+  const syncScroll = () => bar.classList.toggle('is-scrolled', page === 'richard' || page === 'impact' || window.scrollY > 24);
   window.addEventListener('scroll', syncScroll, { passive: true });
   syncScroll();
 

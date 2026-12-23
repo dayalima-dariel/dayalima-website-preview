@@ -6,34 +6,60 @@
   <meta name="description" content="Dayalima upcoming events and archive">
   <title>Dayalima Events | Dayalima</title>
   <link rel="stylesheet" href="pages-v2.css">
-  <link rel="stylesheet" href="site-chrome.css?v=chrome-20261216">
+  <link rel="stylesheet" href="site-chrome.css?v=client-updates">
   <link rel="stylesheet" href="cta.css?v=shared-review-20261209">
   <link rel="stylesheet" href="card-system.css">
   <link rel="stylesheet" href="editorial-dialog.css?v=references-20261209">
-  <link rel="stylesheet" href="shared-sections.css?v=shared-review-20261209">
+  <link rel="stylesheet" href="shared-sections.css?v=conversion-banner-v2">
+  <link rel="stylesheet" href="event-catalog.css?v=event-cover">
   <link rel="stylesheet" href="revamp-spacing.css?v=eyebrows-20261211">
-  <script src="site-chrome.js?v=chrome-20261216" defer></script>
-  <script src="dayalima-events.js?v=official-logo-20261211" defer></script>
+  <script src="site-chrome.js?v=client-updates" defer></script>
+  <script src="event-recaps.js?v=news-recaps" defer></script>
+  <script src="dayalima-events.js?v=archive-dates" defer></script>
 </head>
 <body data-page="events">
   <div id="site-header"></div>
-  <main data-events-catalog>
-    <section class="inner-hero">
+  <main class="events-catalog" data-events-catalog>
+    <section class="inner-hero events-cover">
       <div class="shell hero-inner">
-        <h1>Dayalima events</h1>
-        <p>Explore training, workshops and forums, and read highlights from past events.</p>
+        <div class="events-cover-copy">
+        <div class="eyebrow">Dayalima Events</div>
+        <h1>Training, workshops, and forums.</h1>
+        <p>Find opportunities to build team skills, exchange perspectives, and learn with Dayalima practitioners.</p>
         <div class="hero-actions">
-          <a class="cta cta-primary" href="#upcoming-events">Explore upcoming events</a>
-          <a class="cta cta-secondary" href="#past-events">Explore past events</a>
+          <a class="cta cta-primary" href="#upcoming-events">View upcoming events</a>
+          <a class="cta cta-secondary" href="#public-training-programs">Explore Public Training</a>
         </div>
+        </div>
+        <figure class="events-cover-photo">
+          <img src="assets/impact-stories/women-empowerment.webp" alt="Attendees at the Women Empowerment Summit in Surabaya" fetchpriority="high">
+          <figcaption><a href="https://www.linkedin.com/posts/dayalimagroup_women-empowerment-summit-2026-activity-7515350387458076672-xKe2">Women Empowerment Summit 2026</a> · Surabaya</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section-pad" id="upcoming-events"><div class="shell">
+    <section class="section-pad events-schedule" id="upcoming-events"><div class="shell">
+      <nav class="events-filters" aria-label="Filter by event format" data-events-formats></nav>
       <h2 class="events-section-title">Upcoming events</h2>
       <div class="event-poster-grid" data-events-upcoming></div>
+      <div class="events-schedule-links">
+        <a href="https://workshops.dayalima.app/">Visit Dayalima Mini Workshops</a>
+        <a href="#past-events">Browse past events</a>
+      </div>
     </div></section>
-    <section class="section-pad section-warm" id="past-events"><div class="shell">
+    <section class="section-pad section-warm" id="public-training-programs"><div class="shell">
+      <div class="eyebrow eyebrow-red">Daya Dimensi Indonesia</div>
+      <h2 class="events-section-title">Public Training</h2>
+      <p class="events-catalog-intro">Browse programs by category. Open the organizer’s page for current schedules, prices, and registration details.</p>
+      <div class="events-filters" role="group" aria-label="Filter training categories">
+        <button type="button" aria-pressed="true" data-training-filter="all">All programs</button>
+        <button type="button" aria-pressed="false" data-training-filter="diagnosis">Diagnosis</button>
+        <button type="button" aria-pressed="false" data-training-filter="learning">Learning</button>
+      </div>
+      <div class="training-programs" data-training-programs></div>
+    </div></section>
+    <section class="section-pad events-archive" id="past-events"><div class="shell">
       <h2 class="events-section-title">Past events</h2>
+      <div class="events-filters" role="group" aria-label="Filter past events" data-events-archive-filters></div>
       <div class="event-poster-grid" data-events-past></div>
     </div></section>
   </main>

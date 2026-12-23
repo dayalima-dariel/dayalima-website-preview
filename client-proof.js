@@ -40,6 +40,7 @@
       )
     },
     {
+      group: 'soe',
       sector: copy('Badan Usaha Milik Negara', 'State-Owned Enterprise'),
       quote: copy(
         'Dayalima Recruitment telah menjadi mitra tepercaya dalam membantu kami mendapatkan talenta yang tepat. Berkat metode asesmen yang terukur, pemahaman mendalam tentang kebutuhan organisasi kami, dan dukungan teknologi yang optimal, setiap proses rekrutmen berjalan efektif dan efisien.',
@@ -47,6 +48,7 @@
       )
     },
     {
+      group: 'pvt',
       sector: copy('Perusahaan energi swasta', 'Private Energy Company'),
       quote: copy(
         'Daya Dimensi Indonesia telah menjadi mitra strategis yang membantu kami membangun budaya berkinerja tinggi dan memperkuat fondasi organisasi. Melalui pendekatan yang terstruktur, kolaboratif, dan berpusat pada manusia, tim Daya Dimensi mampu mendorong perubahan yang berdampak nyata serta melibatkan seluruh pemangku kepentingan dalam proses transformasi.',
@@ -54,6 +56,7 @@
       )
     },
     {
+      group: 'soe',
       sector: copy('BUMN multisektor', 'Multisector State-Owned Enterprise'),
       quote: copy(
         'Terima kasih kepada seluruh tim penyelenggara atas program pelatihan yang sangat bermanfaat dan berkesan. Materi yang disampaikan relevan, praktis, dan mudah diterapkan dalam pekerjaan sehari-hari. Seluruh program berjalan lancar, didukung fasilitator yang kompeten, panitia yang responsif, dan lingkungan belajar yang nyaman.',
@@ -84,70 +87,87 @@
       </div>
     </section>`;
 
-  const renderTestimony = (isHome) => `
+  const sectors = [
+    ['gov', copy('Pemerintah', 'Government')],
+    ['soe', copy('BUMN', 'State-owned enterprises')],
+    ['pvt', copy('Perusahaan swasta', 'Private enterprises')],
+  ];
+  const quote = ({quote: text, sector}) => `<figure class="client-proof-card"><blockquote><p>${text}</p></blockquote><figcaption>${sector}</figcaption></figure>`;
+  const renderTestimony = isHome => `
     <section class="client-proof client-proof-testimonials${isHome ? ' home-testimonials' : ''}" id="testimony" aria-labelledby="testimony-title">
       <div class="client-proof-inner">
         <div class="client-proof-heading">
           <p>${copy('Testimoni', 'Testimony')}</p>
           <h2 id="testimony-title">${copy('Pengalaman klien bekerja dengan Dayalima', 'What clients say about working with Dayalima')}</h2>
         </div>
-        <div class="${isHome ? 'home-testimony-layout' : 'client-proof-quotes'}">
-          ${isHome ? `
-          <div class="home-testimony-options" role="tablist" aria-label="${copy('Pilih testimoni klien', 'Choose a client testimonial')}">
-            ${testimonials.map(({sector}, index) => `
-              <button type="button" role="tab" id="testimony-tab-${index}" aria-selected="${index === 0}" aria-controls="testimony-panel-${index}" tabindex="${index === 0 ? 0 : -1}">${sector}</button>`).join('')}
-          </div>` : ''}
-          ${testimonials.map(({sector,quote,video}, index) => {
-            const quotation = `<figure class="client-proof-card">
-              <blockquote><p>${quote}</p></blockquote>
-              <figcaption>${sector}</figcaption>
-            </figure>`;
-            return isHome ? `
-              <div class="home-testimony-stage" id="testimony-panel-${index}" role="tabpanel" aria-labelledby="testimony-tab-${index}" tabindex="0"${index > 0 ? ' hidden' : ''}>
-                <div class="home-testimony-media">
-                  ${video ? `<video src="${video}" controls playsinline preload="none" aria-label="${sector}"></video>` :
-                    `<p>${copy('Video testimoni akan ditambahkan', 'Client testimonial video coming soon')}</p>`}
-                </div>
-                ${quotation}
-              </div>` : quotation;
-          }).join('')}
-        </div>
+        ${isHome ? `<div class="home-testimony-layout">
+          <div class="home-testimony-options" role="tablist" aria-label="${copy('Sektor klien', 'Client sector')}">
+            ${sectors.map(([key, label]) => `<button type="button" id="testimony-tab-${key}" role="tab" aria-selected="false" aria-controls="testimony-panel-${key}" tabindex="-1">${label}</button>`).join('')}
+          </div>
+          ${sectors.map(([key]) => `<div id="testimony-panel-${key}" role="tabpanel" aria-labelledby="testimony-tab-${key}" tabindex="0" hidden></div>`).join('')}
+          <div class="testimony-pagination" hidden>
+            <button type="button" data-testimony-step="-1" aria-label="${copy('Testimoni sebelumnya','Previous testimonial')}">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" data-testimony-step="1" aria-label="${copy('Testimoni berikutnya','Next testimonial')}">→</button>
+          </div>
+          <details class="additional-testimony"><summary>${copy('Testimoni lain','Another client testimonial')}</summary>${testimonials.filter(item => !item.group).map(quote).join('')}</details>
+        </div>` : `<div class="client-proof-quotes">${testimonials.map(quote).join('')}</div>`}
       </div>
     </section>`;
 
   document.querySelectorAll('[data-client-proof]').forEach(mount => {
-    const isImpact = mount.dataset.clientProof === 'impact';
-    const isHome = !isImpact && mount.closest('main#top');
-    mount.innerHTML = isImpact ? proofSection : renderTestimony(isHome);
+    const impact = mount.dataset.clientProof === 'impact';
+    const isHome = !impact && mount.closest('main#top');
+    mount.innerHTML = impact ? proofSection : renderTestimony(isHome);
+    if (!isHome) return;
 
-    if (isHome) {
-      const options = [...mount.querySelectorAll('.home-testimony-options button')];
-      const panels = [...mount.querySelectorAll('.home-testimony-stage')];
-      const selectTestimony = index => {
-        options.forEach((option, position) => {
-          const active = position === index;
-          option.setAttribute('aria-selected', String(active));
-          option.tabIndex = active ? 0 : -1;
-          if (!active && !panels[position].hidden) panels[position].querySelector('video')?.pause();
-          panels[position].hidden = !active;
-        });
-      };
-      options.forEach((button, index) => {
-        button.addEventListener('click', () => selectTestimony(index));
-        button.addEventListener('keydown', event => {
-          const destinations = {
-            ArrowLeft: (index + options.length - 1) % options.length,
-            ArrowRight: (index + 1) % options.length,
-            Home: 0,
-            End: options.length - 1
-          };
-          const destination = destinations[event.key];
-          if (!Number.isInteger(destination)) return;
-          event.preventDefault();
-          selectTestimony(destination);
-          options[destination].focus();
-        });
+    const tabs = [...mount.querySelectorAll('[role="tab"]')];
+    const panels = [...mount.querySelectorAll('[role="tabpanel"]')];
+    const pagination = mount.querySelector('.testimony-pagination');
+    const arrows = [...pagination.querySelectorAll('button')];
+    let active = 1;
+    let page = 0;
+
+    const render = () => {
+      panels[active].querySelector('video')?.pause();
+      const items = testimonials.filter(item => item.group === sectors[active][0]);
+      const item = items[page];
+      panels[active].innerHTML = item ? `<div class="home-testimony-stage">
+        <div class="home-testimony-media">${item.video ? `<video src="${item.video}" controls playsinline preload="none" aria-label="${item.sector}"></video>` :
+          `<p>${copy('Video testimoni akan ditambahkan', 'Client testimonial video coming soon')}</p>`}</div>
+        ${quote(item)}
+      </div>` : `<p class="testimony-empty">${copy('Belum ada testimoni pemerintah yang dipublikasikan.','No government testimonials have been published yet.')}</p>`;
+      pagination.hidden = items.length < 2;
+      pagination.querySelector('span').textContent = `${page + 1} / ${items.length}`;
+      arrows[0].disabled = page === 0;
+      arrows[1].disabled = page >= items.length - 1;
+    };
+    const select = index => {
+      panels[active].querySelector('video')?.pause();
+      active = index;
+      page = 0;
+      tabs.forEach((tab, i) => {
+        tab.tabIndex = i === active ? 0 : -1;
+        tab.setAttribute('aria-selected', String(i === active));
+        panels[i].hidden = i !== active;
       });
-    }
+      render();
+    };
+    arrows.forEach(button => button.addEventListener('click', () => {
+      page += Number(button.dataset.testimonyStep);
+      render();
+    }));
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', event => {
+        const keyTargets = { ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+        const destination = keyTargets[event.key];
+        if (!Number.isInteger(destination)) return;
+        event.preventDefault();
+        select(destination);
+        tabs[destination].focus();
+      });
+    });
+    select(active);
   });
 })();

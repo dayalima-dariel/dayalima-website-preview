@@ -6,34 +6,60 @@
   <meta name="description" content="Agenda dan arsip acara Dayalima">
   <title>Agenda Dayalima | Dayalima</title>
   <link rel="stylesheet" href="pages-v2.css">
-  <link rel="stylesheet" href="site-chrome.css?v=chrome-20261216">
+  <link rel="stylesheet" href="site-chrome.css?v=client-updates">
   <link rel="stylesheet" href="cta.css?v=shared-review-20261209">
   <link rel="stylesheet" href="card-system.css">
   <link rel="stylesheet" href="editorial-dialog.css?v=references-20261209">
-  <link rel="stylesheet" href="shared-sections.css?v=shared-review-20261209">
+  <link rel="stylesheet" href="shared-sections.css?v=conversion-banner-v2">
+  <link rel="stylesheet" href="event-catalog.css?v=event-cover">
   <link rel="stylesheet" href="revamp-spacing.css?v=eyebrows-20261211">
-  <script src="site-chrome.js?v=chrome-20261216" defer></script>
-  <script src="dayalima-events.js?v=official-logo-20261211" defer></script>
+  <script src="site-chrome.js?v=client-updates" defer></script>
+  <script src="event-recaps.js?v=news-recaps" defer></script>
+  <script src="dayalima-events.js?v=archive-dates" defer></script>
 </head>
 <body data-page="events">
   <div id="site-header"></div>
-  <main data-events-catalog>
-    <section class="inner-hero">
+  <main class="events-catalog" data-events-catalog>
+    <section class="inner-hero events-cover">
       <div class="shell hero-inner">
-        <h1>Agenda Dayalima</h1>
-        <p>Temukan pelatihan, workshop, dan forum, serta baca liputan kegiatan yang telah berlangsung.</p>
+        <div class="events-cover-copy">
+        <div class="eyebrow">Dayalima Events</div>
+        <h1>Pelatihan, workshop, dan forum.</h1>
+        <p>Temukan agenda untuk mengembangkan kemampuan tim, berbagi pengalaman, dan belajar bersama praktisi Dayalima.</p>
         <div class="hero-actions">
           <a class="cta cta-primary" href="#upcoming-events">Lihat agenda mendatang</a>
-          <a class="cta cta-secondary" href="#past-events">Lihat arsip acara</a>
+          <a class="cta cta-secondary" href="#public-training-programs">Jelajahi Public Training</a>
         </div>
+        </div>
+        <figure class="events-cover-photo">
+          <img src="assets/impact-stories/women-empowerment.webp" alt="Peserta Women Empowerment Summit di Surabaya" fetchpriority="high">
+          <figcaption><a href="https://www.linkedin.com/posts/dayalimagroup_women-empowerment-summit-2026-activity-7515350387458076672-xKe2">Women Empowerment Summit 2026</a> · Surabaya</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section-pad" id="upcoming-events"><div class="shell">
-      <h2 class="events-section-title">Acara mendatang</h2>
+    <section class="section-pad events-schedule" id="upcoming-events"><div class="shell">
+      <nav class="events-filters" aria-label="Filter format acara" data-events-formats></nav>
+      <h2 class="events-section-title">Agenda mendatang</h2>
       <div class="event-poster-grid" data-events-upcoming></div>
+      <div class="events-schedule-links">
+        <a href="https://workshops.dayalima.app/">Kunjungi Mini Workshop Dayalima</a>
+        <a href="#past-events">Lihat arsip acara</a>
+      </div>
     </div></section>
-    <section class="section-pad section-warm" id="past-events"><div class="shell">
-      <h2 class="events-section-title">Acara yang telah berlangsung</h2>
+    <section class="section-pad section-warm" id="public-training-programs"><div class="shell">
+      <div class="eyebrow eyebrow-red">Daya Dimensi Indonesia</div>
+      <h2 class="events-section-title">Public Training</h2>
+      <p class="events-catalog-intro">Jelajahi program berdasarkan kategori. Buka halaman penyelenggara untuk melihat jadwal, harga, dan informasi pendaftaran terkini.</p>
+      <div class="events-filters" role="group" aria-label="Filter kategori pelatihan">
+        <button type="button" aria-pressed="true" data-training-filter="all">Semua program</button>
+        <button type="button" aria-pressed="false" data-training-filter="diagnosis">Diagnosis</button>
+        <button type="button" aria-pressed="false" data-training-filter="learning">Learning</button>
+      </div>
+      <div class="training-programs" data-training-programs></div>
+    </div></section>
+    <section class="section-pad events-archive" id="past-events"><div class="shell">
+      <h2 class="events-section-title">Arsip acara</h2>
+      <div class="events-filters" role="group" aria-label="Filter arsip acara" data-events-archive-filters></div>
       <div class="event-poster-grid" data-events-past></div>
     </div></section>
   </main>

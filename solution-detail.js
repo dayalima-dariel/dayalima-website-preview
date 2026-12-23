@@ -133,7 +133,7 @@
         </div>
       </div>
     </section>
-    <section class="conversion-callout section-dark">
+    <section class="conversion-callout cta-banner section-dark">
       <div class="shell conversion-callout-inner">
         <h2>${copy('Kemampuan apa yang perlu diperkuat di tim Anda?', 'What capabilities does your team need to strengthen?')}</h2>
         <div class="conversion-callout-action"><a class="cta cta-primary" href="${inquiry}">${copy('Diskusikan kebutuhan Anda', 'Discuss your needs')}</a></div>

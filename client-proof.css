@@ -178,9 +178,7 @@
   gap: var(--grid-space);
 }
 
-.home-testimony-options {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+${1}3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -263,7 +261,14 @@
   margin: 0;
   padding: var(--card-space);
   border: 0;
-  background: transparent;
+  background: #f5ebeb;
+}
+
+.home-testimony-stage figure::before {
+  content: "";
+  width: 46px;
+  height: 3px;
+  background: #a52228;
 }
 
 .home-testimony-stage :is(blockquote, blockquote p) {
@@ -271,7 +276,7 @@
 }
 
 .home-testimony-stage blockquote {
-  font: 570 clamp(17px, 2.05vw, 26px)/1.53 var(--font-brand);
+  font: 540 clamp(18px, 2vw, 26px)/1.52 var(--font-brand);
   letter-spacing: -.02em;
 }
 
@@ -292,6 +297,17 @@
   flex: 0 0 24px;
   height: 1px;
   background: currentColor;
+}
+
+@media (min-width: 841px) {
+  .home-testimony-stage:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .home-testimony-stage .home-testimony-media { aspect-ratio: auto; min-height: 320px; max-height: none; }
+  .home-testimony-stage video { aspect-ratio: 16 / 9; height: auto; }
+  .home-testimony-stage figure { justify-content: center; }
 }
 
 @media (max-width: 840px) {

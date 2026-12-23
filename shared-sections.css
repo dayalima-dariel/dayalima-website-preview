@@ -50,8 +50,7 @@ main .home-program-list li {
 .home-impact-logo { display: block; width: 52px; height: auto; border-radius: 6px; }
 #impact-programs, #impact-programs li { scroll-margin-top: 104px; }
 
-main .cta-banner.conversion-callout,
-main.richard-editorial > .cta-banner.community {
+main .cta-banner.conversion-callout {
   width: auto;
   min-height: 0;
   margin: 0;
@@ -78,10 +77,6 @@ main .cta-banner .conversion-callout-inner {
   background: linear-gradient(90deg, #2b2026 0%, #411e29 42%, #671d28a3 68%, #50192425 100%),
               var(--banner-photo) right center / 62% auto no-repeat, #411e29;
   color: #fff;
-}
-main.richard-editorial .cta-banner .conversion-callout-inner {
-  --banner-photo: url("assets/richard-barrett/wp-optimized-2026-11/richard-barrett-cta-refined-v1.webp");
-  margin-inline: auto;
 }
 main .cta-banner .conversion-callout-inner h2 { max-width: 24ch; margin: 0; font: 500 clamp(29px, 3.6vw, 46px)/1.08 var(--font-brand); letter-spacing: -.04em; }
 main .cta-banner .conversion-callout-inner p { max-width: 52ch; margin: 0; color: #f6ecf1; line-height: 1.55; }
