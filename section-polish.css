@@ -310,6 +310,7 @@ ol.collaboration-steps {
   color: #fff;
   background: linear-gradient(135deg, #4a1721, #8d202b);
   border-top: 3px solid #d7b348;
+  border-radius: var(--card-radius, 8px);
 }
 .phase-marker .eyebrow { color: #f0ce73; letter-spacing: .12em; }
 .phase-marker strong { font-size: clamp(30px, 5vw, 72px); letter-spacing: -.045em; }

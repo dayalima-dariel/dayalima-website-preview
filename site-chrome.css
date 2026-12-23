@@ -172,3 +172,23 @@
 
 .site-header #home-nav .language-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 960px) { .topbar.site-header .mobile-menu { background: #a52228; color: #fff; border: 1px solid #a52228; } .topbar.site-header .mobile-menu:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; } }
+
+.site-footer .footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-footer .footer-contact-link svg { width: 18px; height: 18px; flex: none; }
+.site-whatsapp {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  inset-block-end: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 6px #0004);
+}
+.site-whatsapp img { display: block; width: clamp(44px, 5vw, 56px); height: auto; }
+.site-whatsapp:focus-visible { outline: 2px solid #a52228; outline-offset: 3px; }

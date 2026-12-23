@@ -99,13 +99,13 @@
 
   const footer = `<footer class="footer site-footer" id="contact"><div class="site-footer-inner">
     <div class="footer-top">
-      <div class="footer-about">${brand()}<p>Advancing heroes, adding zeros. A People Strategist Group.</p></div>
+      <div class="footer-about">${brand()}<p>${copy('Dayalima mendampingi organisasi di Indonesia untuk merekrut talenta, mengembangkan pemimpin, dan memperkuat kinerja tim.', 'Dayalima works with organizations in Indonesia to hire talent, develop leaders, and strengthen team performance.')}</p></div>
       <div><h4>${copy('Jelajahi', 'Explore')}</h4><ul>${list(explore)}</ul></div>
       <div><h4>${label.business}</h4><ul>${list(businesses.map(([id, name]) => [file('business') + '#' + id, name]))}</ul></div>
       <div><h4>${copy('Hubungi kami', 'Contact us')}</h4>
         <div class="footer-contact">
-          <a href="tel:+6281289525949">+62 812 8952 5949</a>
-          <a href="mailto:info@dayalima.com">info@dayalima.com</a>
+          <a class="footer-contact-link" href="tel:+6281289525949"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h4l2 5-2.4 2a14 14 0 0 0 5.4 5.4l2-2.4 5 2v4c0 1-1 2-2 2A16 16 0 0 1 3 5c0-1 1-2 2-2Z" stroke-linejoin="round"/></svg><span>+62 812 8952 5949</span></a>
+          <a class="footer-contact-link" href="mailto:info@dayalima.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" stroke-linejoin="round"/></svg><span>info@dayalima.com</span></a>
           <a class="cta cta-primary" data-inquiry-cta href="${file('inquiry')}">${copy('Konsultasi bisnis', 'Business inquiry')}</a>
         </div>
         <div class="footer-social"><h4>${copy('Ikuti Dayalima', 'Follow Dayalima')}</h4><div class="social-links">
@@ -118,7 +118,8 @@
       <a href="${copy('https://www.dayalima.com/id/syarat-dan-ketentuan-umum/', 'https://www.dayalima.com/en/terms-conditions/')}">${copy('Syarat dan Ketentuan', 'Terms &amp; Conditions')}</a>
       <a href="${escape(alternate)}" lang="${alternateLanguage}">${alternateLabel}</a>
     </div></div>
-  </div></footer>`;
+  </div></footer>
+  <a class="site-whatsapp" href="https://wa.me/6281289525949" target="_blank" rel="noopener noreferrer" aria-label="${copy('Hubungi Dayalima melalui WhatsApp', 'Contact Dayalima on WhatsApp')}"><img src="assets/brand/dayalima-whatsapp.svg" width="56" height="56" alt=""></a>`;
 
   document.getElementById('site-header').innerHTML = header;
   document.getElementById('site-footer').innerHTML = footer;

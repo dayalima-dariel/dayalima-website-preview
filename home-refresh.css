@@ -58,24 +58,24 @@
 .timeline-track .milestone:hover .dot,.timeline-track .milestone:focus-visible .dot{background:#f0d26c;box-shadow:0 0 0 4px rgba(240,210,108,.18)}
 .timeline-track .milestone:hover p,.timeline-track .milestone:focus-within p{max-height:150px;opacity:1;margin-top:9px}
 @media(hover:none){.timeline-track .milestone p{max-height:150px;opacity:1;margin-top:9px}}
-/* Warm red photo treatment for the home hero. */
+/* Still from the hero video on Dayalima’s public homepage. */
 .hero {
-  background-image: url("assets/revamp-content/home-leadership-workshop.webp");
-  background-position: 68% center;
+  background-image: url("assets/revamp-content/dayalima-official-hero.webp");
+  background-position: center 43%;
   background-size: cover;
 }
 
 .hero::before {
-  background: linear-gradient(90deg, #641621ed 0%, #781c29c7 38%, #62162159 69%, #4b131a22 100%);
+  background: linear-gradient(90deg, #321720f5 0%, #441923b8 38%, #2b202634 76%), linear-gradient(0deg, #181417bd, transparent 55%);
 }
 
 @media (max-width: 800px) {
   .hero {
-    background-position: 73% center;
+    background-position: 58% center;
   }
 
   .hero::before {
-    background: linear-gradient(90deg, #58151fee 0%, #651823bc 62%, #53172182 100%);
+    background: linear-gradient(0deg, #25151df5 5%, #351923b8 50%, #32182344 100%);
   }
 }
 /* Clearer business cards and a photographic milestone hover state. */
@@ -374,8 +374,7 @@ main#top #impact {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 72px;
+  align-items: end;
   width: 100%;
   min-height: 360px;
   padding: clamp(16px, 1.6vw, 24px);
@@ -404,16 +403,6 @@ main#top #impact {
 .home-impact-card::before {
   content: "";
   background: linear-gradient(180deg, #2b202633 0%, #2b202600 19%, #2b2026bd 53%, #2b2026 86%);
-}
-
-.home-impact-category {
-  place-self: start end;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: var(--surface-base);
-  color: #242126;
-  font-size: 12px;
-  font-weight: 700;
 }
 
 .home-impact-card h3 { margin: 0 0 7px; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.15; }
@@ -767,7 +756,8 @@ main#top #insights .insight-item .insight-category { font-size: .875rem; }
 .home-leader-link { display: flex; flex: 1; flex-direction: column; }
 .home-leader-link:focus-visible { outline: 2px solid #a52228; outline-offset: -3px; }
 .home-leader-image { position: relative; }
-.home-leader-image img { object-position: center 22%; }
+.home-leader-image img { object-position: center top; }
+.home-leader-cover-performance img { object-position: center 22%; }
 .home-leader-play {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -821,3 +811,30 @@ main#top #insights .insight-item .insight-category { font-size: .875rem; }
   .home-featured-event:not([hidden]), .home-featured-event .event-poster-card a { grid-template-columns: minmax(0, 1fr); }
   .home-featured-event .event-poster { max-height: 340px; }
 }
+
+.home-leader-copy .home-leader-author { color: #861c26; font-weight: 700; }
+.home-leader-copy .home-leader-excerpt { margin-bottom: 12px; }
+.home-leader-copy .cta { margin-top: auto; }
+.home-leader-link:focus-visible .cta { outline: 2px solid #a52228; outline-offset: 2px; }
+.home-leader-cover-performance { background: #282126; }
+.home-leader-cover-compensation { background: #581721; }
+.home-leader-cover-compensation img { object-position: center 12%; }
+.home-leader-cover-compensation::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #6b192d99, transparent 66%);
+  content: "";
+  pointer-events: none;
+}
+
+.recognition .recognition-image {
+  display: grid;
+  grid-template-columns: minmax(70px, 25%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: var(--card-space);
+}
+.recognition .recognition-image img { width: 100%; max-width: 132px; justify-self: center; }
+.recognition-commitment { display: grid; gap: 8px; }
+.recognition-commitment strong { font-size: clamp(20px, 3vw, 32px); line-height: 1.1; }
+.recognition-commitment a { color: #8d1d25; text-decoration: underline; text-underline-offset: 3px; }
