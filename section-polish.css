@@ -91,10 +91,6 @@
 .solution-phase .inquiry-topic-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #8f1c24; font-weight: 700; }
 .solution-phase .inquiry-topic-link:is(:hover,:focus-visible) { border-color: #a52228; box-shadow: var(--card-shadow); }
 
-.article-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 34px; }
-.article-pagination > :is(a,span) { min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 8px 13px; border: 1px solid #d9ccca; border-radius: 4px; background: #fff; }
-.article-pagination [aria-current] { border-color: #a52228; background: #a52228; color: #fff; font-weight: 700; }
-.article-pagination a:is(:hover,:focus-visible) { border-color: #a52228; color: #831820; outline-offset: 3px; }
 
 @media (max-width: 820px) {
   .client-logo-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }

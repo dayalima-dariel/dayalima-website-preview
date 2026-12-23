@@ -1,39 +1,6 @@
 /* Shared client directory and page refinements. */
 .ddi-clients .trusted-head h2 { max-width: none; }
 .ddi-clients .eyebrow { color: #a52228; }
-.client-sector-filters,
-.home-testimony-options {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.client-sector-filters { margin-block: 20px var(--heading-space); }
-
-:is(.client-sector-filters, .home-testimony-options) button {
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid #a52228;
-  border-radius: 999px;
-  background: var(--surface-base, #fff);
-  color: #8d1d25;
-  font: 700 13px/1.3 var(--font-brand);
-  text-align: center;
-  cursor: pointer;
-}
-:is(.client-sector-filters, .home-testimony-options) button:hover { background: #f4e8e7; }
-:is(.client-sector-filters, .home-testimony-options) :is([aria-pressed="true"], [aria-selected="true"]) {
-  background: #a52228;
-  color: #fff;
-}
-:is(.client-sector-filters, .home-testimony-options) :is([aria-pressed="true"], [aria-selected="true"]):hover {
-  background: #831820;
-  color: #fff;
-}
-:is(.client-sector-filters, .home-testimony-options, .testimony-pagination) button:focus-visible {
-  outline: 2px solid #a52228;
-  outline-offset: 3px;
-}
 .client-sector-logos {
   display: flex;
   justify-content: center;
@@ -56,36 +23,6 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .client-sector-logos img { transition: transform .2s ease; }
   .client-sector-logos li:hover img { transform: scale(1.12); }
-}
-.testimony-pagination:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-self: center;
-  gap: 12px;
-  padding: 5px;
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  background: var(--surface-base);
-}
-.testimony-pagination button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #a52228;
-  border-radius: 50%;
-  background: #a52228;
-  color: #fff;
-  cursor: pointer;
-}
-.testimony-pagination button:hover:not(:disabled) { background: #831820; border-color: #831820; }
-.testimony-pagination button:disabled { background: var(--surface-muted); border-color: var(--card-border); color: #786f73; cursor: default; }
-.testimony-pagination-status {
-  min-width: 4ch;
-  color: #6e2028;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
 }
 .additional-testimony { border-top: 1px solid var(--card-border); padding-top: 12px; }
 .additional-testimony summary { color: #a52228; cursor: pointer; }
@@ -127,8 +64,10 @@ main#top :is(.home-leader-insights, .home-leader-videos) .section-head h2 { marg
 .contact-reporting h3, .reporting-card h3 { margin-top: 0; }
 .reporting-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--grid-space); align-items: start; }
 #reporting-channel { scroll-margin-top: 100px; }
-.event-news-cover { padding: clamp(24px, 8vw, 100px); background: #74212b; color: #fff; }
-.event-news-cover strong { font-size: clamp(26px, 5vw, 62px); line-height: 1.05; display: block; }
+.event-news-cover { display: grid; align-content: center; gap: 8px; min-height: 100%; padding: var(--card-space); overflow-wrap: anywhere; border-radius: var(--card-radius); background: #74212b; color: #fff; }
+.event-news-cover strong { font-size: clamp(15px, 1.7vw, 24px); line-height: 1.12; }
+.single-post-cover .event-news-cover { min-height: clamp(160px, 26vw, 340px); padding: clamp(24px, 5vw, 68px); }
+.single-post-cover .event-news-cover strong { max-width: 24ch; font-size: clamp(26px, 4vw, 56px); }
 @media(max-width:720px) {
   .reporting-layout { grid-template-columns: minmax(0, 1fr); }
   .client-sector-logos { --logo-columns: 4; }

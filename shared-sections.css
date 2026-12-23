@@ -61,7 +61,7 @@ main .cta-banner.conversion-callout {
   color: #fff;
 }
 main .cta-banner .conversion-callout-inner {
-  --banner-photo: url("assets/revamp-content/home-leadership-workshop.webp");
+  --banner-photo: url("assets/revamp-content/dayalima-career-hero-desktop.webp");
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
@@ -89,7 +89,7 @@ main .cta-banner .conversion-callout-action { min-width: 0; }
   main .cta-banner .conversion-callout-inner {
     min-height: 0;
     padding: var(--card-space);
-    background: linear-gradient(95deg, #2b2026f7, #501924d9), var(--banner-photo) center / cover;
+    background: linear-gradient(95deg, #2b2026f7, #501924d9), url("assets/revamp-content/dayalima-career-hero-mobile.webp") 58% 44% / cover;
   }
 }
 @media (max-width: 620px) {

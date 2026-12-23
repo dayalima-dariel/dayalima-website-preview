@@ -4,6 +4,9 @@
   --heading-space: clamp(24px, 3.5vw, 44px);
   --card-space: clamp(18px, 2.35vw, 34px);
   --grid-space: clamp(16px, 2vw, 26px);
+  --content-gutter: 32px;
+  --heading-hero-size: clamp(38px, 7vw, 78px);
+  --heading-section-size: clamp(34px, 4.5vw, 52px);
 }
 
 /* Shared section rhythm for the Home and inner-page templates. */
@@ -47,7 +50,7 @@ main .inner-hero {
 }
 
 main .inner-hero h1 {
-  font-size: clamp(38px, 7vw, 78px);
+  font-size: var(--heading-hero-size);
   line-height: 1.04;
   margin-block: 20px 22px;
   overflow-wrap: break-word;
@@ -336,5 +339,63 @@ main .conversion-callout-inner > .cta {
 
   main .preview-form :is(input, select, textarea) {
     font-size: 16px;
+  }
+}
+
+/* Keep principal headings and the usual section shell aligned across page types. */
+main > section:not(#journey, .cta-banner) > :is(.shell,.wrap) {
+  width: min(1240px, calc(100% - 2 * var(--content-gutter)));
+}
+
+main :is(.section-head, .split-heading, .client-proof-heading, .home-impact-intro,
+         .about-copy, .about-partnership-intro, .practice-ledger, .career-editorial,
+         .impact-feature-story, .impact-journal-activities, .impact-journal-programs,
+         .collaboration-grid, .profile-section, .programs-head, .solution-phase-content) h2,
+main #reasons-to-collaborate h2,
+main .contact-layout > div > h2,
+main.richard-editorial .journey h2,
+main :is(.events-section-title, .perspectives-heading, .about-client-section h2,
+         .solution-enablers h2, .reporting-layout h2, .office-layout h2),
+main > .section-pad > .shell > h2,
+main#top > .intro h2,
+main#top .rb-feature__content h2,
+main#top .recognition-copy h2 {
+  font-family: var(--font-brand);
+  font-size: var(--heading-section-size);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+main .impact-cover h1 { font-size: var(--heading-hero-size); line-height: 1.04; }
+
+@media (max-width: 740px) {
+  :root { --content-gutter: 18px; }
+
+  main .inner-hero,
+  main.richard-editorial .hero,
+  main .section-pad.impact-journal-opening {
+    min-height: 0;
+    padding-block: 104px var(--section-space-compact);
+  }
+
+  body:is([data-page="contact"], [data-page="inquiry"], [data-page="job"]) main .inner-hero {
+    padding-block-start: 104px;
+  }
+
+  main :is(.inner-hero, .impact-cover) h1,
+  main.richard-editorial .hero h1 { margin-block: 12px 16px; }
+
+  main.richard-editorial .hero-actions { margin-block-start: 16px; }
+
+  main :is(.events-cover, .richard-editorial .hero) .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  main :is(.events-cover, .richard-editorial .hero) .hero-actions .cta {
+    align-self: stretch;
   }
 }

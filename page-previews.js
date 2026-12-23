@@ -387,7 +387,9 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     const pageCount = Math.ceil(cards.length / pageSize);
     const requested = Number(params.get(pageParam));
     const page = Number.isInteger(requested) ? Math.max(1, Math.min(pageCount, requested)) : 1;
-    const pageLink = (number, text, label = text) => {
+    const pageLink = (number, direction, label) => {
+      const attrs = `class="pagination-arrow" data-direction="${direction}"`;
+      if (number < 1 || number > pageCount) return `<span ${attrs} aria-hidden="true" aria-disabled="true"></span>`;
       const query = new URLSearchParams();
       for (const key of ['page', 'news-page', 'insights-page']) {
         const value = Number(params.get(key));
@@ -395,14 +397,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       }
       if (number > 1) query.set(pageParam, number);
       const search = query.size ? '?' + query : '';
-      return `<a href="${route.stories}${search}#${id}" aria-label="${label}">${text}</a>`;
+      return `<a href="${route.stories}${search}#${id}" ${attrs} aria-label="${label}"></a>`;
     };
-    const pagination = pageCount > 1 ? `<nav class="article-pagination" aria-label="${copy('Halaman','Pages')} · ${title}">
-      ${page > 1 ? pageLink(page - 1, copy('Sebelumnya','Previous')) : ''}
-      ${Array.from({ length: pageCount }, (_, i) => i + 1).map(number => number === page
-        ? `<span aria-current="page" aria-label="${copy('Halaman','Page')} ${number}">${number}</span>`
-        : pageLink(number, String(number), copy('Halaman','Page') + ' ' + number)).join('')}
-      ${page < pageCount ? pageLink(page + 1, copy('Berikutnya','Next')) : ''}
+    const pagination = pageCount > 1 ? `<nav class="article-pagination pagination-control" aria-label="${copy('Halaman','Pages')} · ${title}">
+      ${pageLink(page - 1, 'previous', copy('Halaman sebelumnya','Previous page'))}
+      <span class="pagination-status" aria-current="page">${page} / ${pageCount}</span>
+      ${pageLink(page + 1, 'next', copy('Halaman berikutnya','Next page'))}
     </nav>` : '';
     return `<section class="section-pad perspectives-section ${surface}" id="${id}" aria-labelledby="${id}-title"><div class="shell">
       <h2 class="perspectives-heading" id="${id}-title">${title}</h2>
@@ -596,12 +596,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
                 </div>
               </section>` : ''}
             </article>
-            <aside class="article-sidebar">
-              <nav class="article-sidebar-card" aria-labelledby="article-contents">
+            ${contents.length || featuredVideo ? `<aside class="article-sidebar">
+              ${contents.length ? `<nav class="article-sidebar-card" aria-labelledby="article-contents">
                 <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
-                <div class="article-sidebar-cover">${articleCover(post)}</div>
+                ${post.isEventRecap && !post.photo ? '' : `<div class="article-sidebar-cover">${articleCover(post)}</div>`}
                 <ul class="preview-link-list"${manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
-              </nav>
+              </nav>` : ''}
               ${featuredVideo ? `<section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
                 <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
                   <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.thumbnail}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
@@ -609,7 +609,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
                 </a>
                 <a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
               </section>` : ''}
-            </aside>
+            </aside>` : ''}
           </div>
           ${shareArticle(post)}
         </div>

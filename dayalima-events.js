@@ -97,7 +97,7 @@
             <h3>${escape(name)}</h3><p>${escape(description)}</p>
             <p class="training-duration">${days} ${copy('hari', days === 1 ? 'day' : 'days')}</p>
             <p class="training-schedule"><strong>${copy('Jadwal 2026', '2026 dates')}</strong><br>${programDates[slug].map(([date,endDate])=>dateMarkup({date,endDate})).join('<br>')}</p>
-            <a href="${trainingSite + slug}/">${copy('Lihat program', 'View program')}</a>
+            <a class="cta cta-primary" href="${trainingSite + slug}/">${copy('Lihat program', 'View program')}</a>
           </div>
         </article>`).join('');
       choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.trainingFilter === key)));

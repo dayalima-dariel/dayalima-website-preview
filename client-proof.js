@@ -105,10 +105,10 @@
             ${sectors.map(([key, label]) => `<button type="button" id="testimony-tab-${key}" role="tab" aria-selected="false" aria-controls="testimony-panel-${key}" tabindex="-1">${label}</button>`).join('')}
           </div>
           ${sectors.map(([key]) => `<div id="testimony-panel-${key}" role="tabpanel" aria-labelledby="testimony-tab-${key}" tabindex="0" hidden></div>`).join('')}
-          <div class="testimony-pagination" role="group" aria-label="${copy('Navigasi testimoni', 'Testimonial navigation')}" hidden>
-            <button type="button" data-testimony-step="-1" aria-label="${copy('Testimoni sebelumnya','Previous testimonial')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-            <span class="testimony-pagination-status" aria-live="polite"></span>
-            <button type="button" data-testimony-step="1" aria-label="${copy('Testimoni berikutnya','Next testimonial')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          <div class="testimony-pagination pagination-control" role="group" aria-label="${copy('Navigasi testimoni', 'Testimonial navigation')}" hidden>
+            <button type="button" class="pagination-arrow" data-direction="previous" data-testimony-step="-1" aria-label="${copy('Testimoni sebelumnya','Previous testimonial')}"></button>
+            <span class="testimony-pagination-status pagination-status" aria-live="polite"></span>
+            <button type="button" class="pagination-arrow" data-direction="next" data-testimony-step="1" aria-label="${copy('Testimoni berikutnya','Next testimonial')}"></button>
           </div>
           <details class="additional-testimony"><summary>${copy('Testimoni lain','Another client testimonial')}</summary>${testimonials.filter(item => !item.group).map(quote).join('')}</details>
         </div>` : `<div class="client-proof-quotes">${testimonials.map(quote).join('')}</div>`}

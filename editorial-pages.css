@@ -68,6 +68,11 @@ main .section-pad.impact-journal-opening { padding-block: clamp(108px, 11vw, 156
 .impact-journal-programs dd { color: var(--muted); }
 .impact-journal [id] { scroll-margin-block-start: 105px; }
 @media (max-width: 740px) {
+  .impact-cover { gap: var(--grid-space); }
+  .impact-cover-copy p { font-size: 16px; line-height: 1.55; margin-block: 0 16px; }
+  .impact-journal-opening .cta { margin-top: 0; }
+  .impact-cover-photo figcaption { padding: 8px 12px; font-size: 13px; }
+  .impact-cover-photo img { aspect-ratio: 2.8; max-height: 164px; }
   .practice-ledger, .impact-cover, .impact-feature-story, .impact-report-list, .career-editorial > .shell { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
