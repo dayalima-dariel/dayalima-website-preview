@@ -58,24 +58,24 @@
 .timeline-track .milestone:hover .dot,.timeline-track .milestone:focus-visible .dot{background:#f0d26c;box-shadow:0 0 0 4px rgba(240,210,108,.18)}
 .timeline-track .milestone:hover p,.timeline-track .milestone:focus-within p{max-height:150px;opacity:1;margin-top:9px}
 @media(hover:none){.timeline-track .milestone p{max-height:150px;opacity:1;margin-top:9px}}
-/* Still from the hero video on Dayalima’s public homepage. */
+/* Warm red photo treatment for the home hero. */
 .hero {
-  background-image: url("assets/revamp-content/dayalima-official-hero.webp");
-  background-position: center 43%;
+  background-image: url("assets/revamp-content/home-leadership-workshop.webp");
+  background-position: 68% center;
   background-size: cover;
 }
 
 .hero::before {
-  background: linear-gradient(90deg, #321720f5 0%, #441923b8 38%, #2b202634 76%), linear-gradient(0deg, #181417bd, transparent 55%);
+  background: linear-gradient(90deg, #641621ed 0%, #781c29c7 38%, #62162159 69%, #4b131a22 100%);
 }
 
 @media (max-width: 800px) {
   .hero {
-    background-position: 58% center;
+    background-position: 73% center;
   }
 
   .hero::before {
-    background: linear-gradient(0deg, #25151df5 5%, #351923b8 50%, #32182344 100%);
+    background: linear-gradient(90deg, #58151fee 0%, #651823bc 62%, #53172182 100%);
   }
 }
 /* Clearer business cards and a photographic milestone hover state. */
@@ -371,54 +371,58 @@ main#top #impact {
 }
 
 .home-impact-card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  min-height: 360px;
-  padding: clamp(16px, 1.6vw, 24px);
-  border: 1px solid #ded6d8;
+  border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
   overflow: hidden;
-  background: #2b2026;
-  color: #fff;
+  background: var(--surface-base);
+  color: var(--ink);
   text-decoration: none;
 }
 
-.home-impact-card img,
-.home-impact-card::before {
+.home-impact-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+.home-impact-media img {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 100%;
   height: 100%;
-}
-
-.home-impact-card img {
-  z-index: -2;
   object-fit: cover;
 }
-
-.home-impact-card::before {
-  content: "";
-  background: linear-gradient(180deg, #2b202633 0%, #2b202600 19%, #2b2026bd 53%, #2b2026 86%);
+.home-impact-card[href$="#klobility"] .home-impact-media { background: #d34743; }
+.home-impact-card[href$="#klobility"] .home-impact-media img {
+  width: 68%;
+  height: 84%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
 }
-
+.home-impact-card[href$="#nenilai"] .home-impact-media { background: #f2e9e7; }
+.home-impact-card[href$="#nenilai"] .home-impact-media img {
+  width: auto;
+  max-width: 85%;
+  height: 84%;
+  object-fit: contain;
+  box-shadow: 0 3px 10px #40232922;
+}
 .home-impact-card h3 { margin: 0 0 7px; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.15; }
-.home-impact-card p { margin: 0; color: #fff; font-size: 14px; line-height: 1.45; }
-
+.home-impact-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .home-impact-card-bottom {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 16px;
+  padding: clamp(14px, 1.65vw, 24px);
 }
-
-.home-impact-card-link {
-  --cta-fill: #fff;
-  --cta-fill-text: #781b22;
-  --cta-fill-hover: #f4e8e7;
-}
+.home-impact-card-link { margin-top: auto; }
 
 .home-impact-card:focus-visible { outline: 2px solid #a52228; outline-offset: 3px; }
 
@@ -437,7 +441,6 @@ main#top #impact {
 }
 
 @media (max-width: 760px) {
-  .home-impact-card { min-height: 300px; }
 }
 
 
@@ -826,15 +829,3 @@ main#top #insights .insight-item .insight-category { font-size: .875rem; }
   content: "";
   pointer-events: none;
 }
-
-.recognition .recognition-image {
-  display: grid;
-  grid-template-columns: minmax(70px, 25%) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 3vw, 32px);
-  padding: var(--card-space);
-}
-.recognition .recognition-image img { width: 100%; max-width: 132px; justify-self: center; }
-.recognition-commitment { display: grid; gap: 8px; }
-.recognition-commitment strong { font-size: clamp(20px, 3vw, 32px); line-height: 1.1; }
-.recognition-commitment a { color: #8d1d25; text-decoration: underline; text-underline-offset: 3px; }
