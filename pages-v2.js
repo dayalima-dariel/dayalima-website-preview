@@ -362,20 +362,31 @@
         </section>
       </div>
     </section>
-    <section class="section-pad section-warm impact-journal-programs">
+    <section class="section-pad section-warm impact-journal-programs" aria-labelledby="foundation-title">
       <div class="shell">
-        <h2>${copy('Inisiatif Dayalima Foundation','Dayalima Foundation initiatives')}</h2>
-        <dl>
-          <div id="klobility"><dt>Klobility</dt><dd>
-  <img src="assets/home-programs/klobility-official.jpg" alt="Klobility by Dayalima" loading="lazy">
-  <p>${copy('Klobility berdiskusi dengan PermataBank tentang kesempatan kerja bagi penyandang disabilitas. Dalam kegiatan lain, Klobility berbagi praktik kewirausahaan sosial inklusif bersama mahasiswa Institut Teknologi Sepuluh Nopember.','Klobility and PermataBank discussed employment opportunities for people with disabilities. In a separate session, Klobility shared inclusive social entrepreneurship practices with students at Institut Teknologi Sepuluh Nopember.')}</p>
-  <a class="impact-source-link" href="https://www.linkedin.com/company/klobility-id">${copy('Lihat publikasi Klobility','See publications from Klobility')}</a>
-</dd></div>
-        </dl>
-        <a class="impact-source-link" href="${copy('https://www.dayalima.com/id/dayalima-foundation-2/','https://www.dayalima.com/en/dayalima-foundation/')}">${copy('Kenali Dayalima Foundation','Learn about Dayalima Foundation')}</a>
+        <header class="foundation-overview">
+          <div><div class="eyebrow eyebrow-red">Dayalima Foundation</div><h2 id="foundation-title">${copy('Tiga inisiatif Dayalima Foundation','Three Dayalima Foundation initiatives')}</h2></div>
+          <p>${copy('Dayalima Foundation bekerja sama dengan perusahaan dan komunitas untuk memperluas kesempatan belajar, mendorong inklusi di dunia kerja, dan mengajak masyarakat mengenali nilai yang mereka pegang.','Dayalima Foundation works with companies and communities to widen access to learning, promote inclusion at work, and help people reflect on the values they share.')} <a class="impact-source-link" href="${copy('https://www.dayalima.com/id/dayalima-foundation-2/','https://www.dayalima.com/en/dayalima-foundation/')}">${copy('Profil Dayalima Foundation','Dayalima Foundation profile')}</a></p>
+        </header>
+        <ul class="foundation-initiatives">
+          <li><a href="#klobility"><strong>Klobility</strong><span>${copy('Kesempatan kerja dan usaha bagi penyandang disabilitas.','Employment and business opportunities for people with disabilities.')}</span></a></li>
+          <li><a href="#nenilai"><strong>Nenilai</strong><span>${copy('Survei dan laporan tentang nilai di masyarakat Indonesia.','Surveys and reports on values in Indonesian society.')}</span></a></li>
+          <li><a href="#impact-programs"><strong>Community Teaching</strong><span>${copy('Keterampilan hidup dan kesiapan karier bagi generasi muda.','Life skills and career readiness for young people.')}</span></a></li>
+        </ul>
+        <section id="klobility" class="klobility-activities" aria-labelledby="klobility-title">
+          <header class="klobility-intro">
+            <img src="assets/home-programs/klobility-official.jpg" alt="" width="72" height="72" loading="lazy">
+            <div><h3 id="klobility-title">Klobility</h3><p>${copy('Klobility mendukung penyandang disabilitas lewat pelatihan, akses ke lowongan kerja, dan kolaborasi dengan pelaku usaha. Berikut beberapa kegiatan yang terdokumentasi.','Klobility supports people with disabilities through training, access to job opportunities, and partnerships with businesses. These are some of its documented activities.')}</p></div>
+          </header>
+          <div class="klobility-projects">
+            <article><small>${copy('Kesiapan kerja · Maret 2022','Career readiness · March 2022')}</small><h4>${copy('Kelas CV dan profil LinkedIn','CV and LinkedIn profile workshop')}</h4><p>${copy('Peserta penyandang disabilitas belajar menyusun CV dan melengkapi profil LinkedIn dalam sesi daring. Kelas menyediakan dukungan juru ketik untuk aksesibilitas.','Participants with disabilities practiced writing a CV and completing their LinkedIn profiles in an online session with live typing support for accessibility.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/christiaan-robert-nl_tipsmenyusuncv-cvdigital-linkedin-activity-6910406798923509760-gOKv">${copy('Lihat publikasi kelas','See the workshop announcement')}</a></article>
+            <article><small>${copy('Rekrutmen inklusif · 2021','Inclusive recruitment · 2021')}</small><h4>${copy('Dukungan rekrutmen untuk IFG','Recruitment support for IFG')}</h4><p>${copy('Bersama Daya Dimensi Indonesia, Klobility mendukung pencarian kandidat penyandang disabilitas untuk posisi staf program sosial dan lingkungan di Indonesia Financial Group.','With Daya Dimensi Indonesia, Klobility helped Indonesia Financial Group reach candidates with disabilities for a social and environmental program role.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/daya-dimensi-indonesia_dayadimensiindonesia-klobility-ifg-activity-6853264040085594112-KkGi">${copy('Lihat publikasi rekrutmen','See the recruitment announcement')}</a></article>
+            <article><small>${copy('Kewirausahaan · 2022','Entrepreneurship · 2022')}</small><h4>${copy('Ruang Inovasi UMKM Inklusif SERA','SERA Inclusive MSME Innovation Program')}</h4><p>${copy('Klobility membantu SERA menyeleksi usaha inklusif, termasuk usaha yang didirikan atau mempekerjakan penyandang disabilitas. Dari 67 usaha yang mendaftar, SERA memilih tiga untuk mendapat pembinaan.','Klobility helped SERA screen inclusive businesses, including those founded by or employing people with disabilities. SERA selected three of 67 applicants for business support.')}</p><a class="impact-source-link" href="https://www.sera.astra.co.id/uploads/contents/1690441591_uR2NLDpez0.pdf#page=132">${copy('Baca laporan SERA (PDF)','Read the SERA report (PDF)')}</a></article>
+          </div>
+          <a class="cta cta-primary" href="https://www.linkedin.com/company/klobility-id">${copy('Lihat kegiatan Klobility','Explore Klobility activities')}</a>
+        </section>
       </div>
     </section>
-
     <section id="nenilai" class="section-pad nenilai-library" aria-labelledby="nenilai-title">
       <div class="shell">
         <figure><img src="assets/home-programs/nenilai-report-cover.webp" alt="Nenilai Survey Report 2020" loading="lazy"></figure>
