@@ -663,3 +663,24 @@ body[data-page="impact"] main .inner-hero-impact .eyebrow { color: var(--red); }
     border-inline-start: 2px solid #a52228;
   }
 }
+
+.article-newsletter .shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: var(--grid-space);
+  padding: clamp(26px, 5vw, 68px);
+  border-radius: var(--card-radius);
+  background: linear-gradient(115deg, #321923, #7d202d);
+  color: #fff;
+}
+.article-newsletter h2 { color: #fff; margin: 0 0 10px; }
+.article-newsletter p { margin: 0; color: #fff; }
+.article-newsletter .eyebrow { margin-bottom: 10px; color: #f3cb74; }
+.article-newsletter-action { display: grid; justify-items: start; gap: 10px; justify-self: end; }
+.article-newsletter-action .cta-primary { background: #fff; color: #8e1e28; border-color: #fff; }
+.article-newsletter-action .cta-primary:hover { background: #f5e8ea; color: #741b23; border-color: #f5e8ea; }
+@media (max-width: 740px) {
+  .article-newsletter .shell { grid-template-columns: minmax(0, 1fr); }
+  .article-newsletter-action { justify-self: start; }
+}

@@ -110,7 +110,7 @@
             <span class="testimony-pagination-status pagination-status" aria-live="polite"></span>
             <button type="button" class="pagination-arrow" data-direction="next" data-testimony-step="1" aria-label="${copy('Testimoni berikutnya','Next testimonial')}"></button>
           </div>
-          <details class="additional-testimony"><summary>${copy('Testimoni lain','Another client testimonial')}</summary>${testimonials.filter(item => !item.group).map(quote).join('')}</details>
+          <div class="additional-testimony">${testimonials.filter(item => !item.group).map(quote).join('')}</div>
         </div>` : `<div class="client-proof-quotes">${testimonials.map(quote).join('')}</div>`}
       </div>
     </section>`;

@@ -43,7 +43,7 @@
       ? `${start} – <time datetime="${event.endDate}">${dateLabel(event.endDate)}</time>`
       : start;
   };
-  const renderPoster = (event, archived = false) => `<article class="event-poster-card">
+  const renderPoster = (event, archived = false) => `<article class="event-poster-card${archived && !event.poster ? ' event-poster-text-only' : ''}">
     <a href="${archived ? (english ? 'article-en.html' : 'article.html') + '?post=' + encodeURIComponent(event.slug) : escape(event.url)}"${archived ? '' : ' target="_blank" rel="noopener noreferrer"'}>
       ${event.poster
         ? `<img class="event-poster ${!archived && event.format ? 'event-poster-upcoming' : ''}" src="${escape(event.poster)}" alt="" loading="lazy">`

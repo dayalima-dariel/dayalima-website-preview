@@ -431,7 +431,14 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       intro: copy('Tulisan para pemimpin tentang pekerjaan, kinerja, dan karier.', 'Perspectives from leaders on work, performance, and careers.'),
       pageParam: 'insights-page', readLabel: copy('Baca tulisan', 'Read insight')
     });
-    return `<main>${hero}${articleSection}${newsSection}${leaderSection}${videoLibrary()}</main>`;
+    const newsletterTitle = copy('Ikuti kabar Dayalima', 'Keep up with Dayalima');
+    const newsletterSubject = encodeURIComponent(copy('Permintaan berlangganan newsletter Dayalima', 'Dayalima newsletter subscription request'));
+    const newsletterBody = encodeURIComponent(copy('Halo Dayalima, saya ingin berlangganan newsletter Dayalima melalui alamat email ini. Terima kasih.', 'Hello Dayalima, I would like to subscribe to the Dayalima newsletter with this email address. Thank you.'));
+    const newsletter = `<section id="newsletter" class="section-pad article-newsletter" aria-labelledby="newsletter-title"><div class="shell">
+      <div><p class="eyebrow">Newsletter</p><h2 id="newsletter-title">${newsletterTitle}</h2><p>${copy('Ikuti tulisan terbaru tentang strategi SDM, pengembangan pemimpin, dan agenda Dayalima.', 'Get updates on people strategy, leadership development, and Dayalima events.')}</p></div>
+      <div class="article-newsletter-action"><a class="cta cta-primary" href="mailto:info@dayalima.com?subject=${newsletterSubject}&amp;body=${newsletterBody}">${copy('Minta berlangganan','Request subscription')}</a><small>${copy('Membuka draf email. Kirim untuk mengajukan permintaan.', 'Opens an email draft. Send it to request a subscription.')}</small></div>
+    </div></section>`;
+    return `<main>${hero}${articleSection}${newsletter}${newsSection}${leaderSection}${videoLibrary()}</main>`;
   };
 
   const articleBreadcrumb = post => `<nav class="article-breadcrumb" aria-label="${copy('Jejak navigasi','Breadcrumb')}"><ol>

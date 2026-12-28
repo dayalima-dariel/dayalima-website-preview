@@ -25,18 +25,8 @@
   .client-sector-logos li:hover img { transform: scale(1.12); }
 }
 .additional-testimony { border-top: 1px solid var(--card-border); padding-top: 12px; }
-.additional-testimony summary { color: #a52228; cursor: pointer; }
 .additional-testimony figure { margin: 12px 0; }
 .testimony-empty { padding: var(--card-space); background: #fff; border: 1px solid var(--card-border); border-radius: var(--card-radius); }
-main#top #journey > .wrap { width: 100%; max-width: none; }
-main#top #journey :is(.section-head, .journey-controls) { width: min(1240px, calc(100% - 36px)); margin-inline: auto; }
-main#top #journey .journey-list {
-  --milestone-width: min(83vw, 350px);
-  --milestone-gutter: calc((100% - var(--milestone-width)) / 2);
-  grid-auto-columns: var(--milestone-width);
-  padding-inline: var(--milestone-gutter);
-  scroll-padding-inline: var(--milestone-gutter);
-}
 main#top .rb-feature__content .rb-feature__subtitle { color: #f3cb74; }
 main#top .home-leader-insights .section-head, main#top .home-leader-videos .section-head {
   display: flex;
@@ -51,11 +41,6 @@ main#top :is(.home-leader-insights, .home-leader-videos) .section-head h2 { marg
 .event-format-link:hover h3 { color: #a52228; }
 .event-format-link:focus-visible { outline: 2px solid #a52228; outline-offset: -3px; }
 .impact-journal-programs dd img { display: block; width: min(100%, 190px); max-height: 240px; object-fit: contain; object-position: left; }
-#reasons-to-collaborate.about-partnership { background: #30222a; }
-.about-partnership-list details { border-top: 1px solid #ffffff42; padding-block: 16px; }
-.about-partnership-list details[open] { border-top-color: #f3cb74; }
-.about-partnership-list summary { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; cursor: pointer; }
-.about-partnership-list details p { margin: 8px 0 0; color: #f1e7eb; max-width: 64ch; }
 .practice-ledger figure { margin: 22px 0 0; }
 .practice-ledger img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--card-radius); }
 .practice-ledger figcaption { font-size: .9rem; color: var(--muted); }

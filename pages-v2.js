@@ -136,7 +136,7 @@
         <p>${copy('Kami mengembangkan pemimpin dengan gagasan segar, keterampilan yang relevan, dan kepedulian terhadap generasi mendatang. Kami membawa keahlian global ke konteks kerja di Indonesia.','We develop leaders with fresh ideas, relevant skills, and care for future generations. We bring global expertise to the realities of work in Indonesia.')}</p>
       </header>
       <div class="about-partnership-list">
-        ${collaborationReasons.map(([idTitle,enTitle,idBody,enBody], index) => `<details${index===0?' open':''}><summary>${copy(idTitle,enTitle)}</summary><p>${copy(idBody,enBody)}</p></details>`).join('')}
+        ${collaborationReasons.map(([idTitle,enTitle,idBody,enBody]) => `<article><h3>${copy(idTitle,enTitle)}</h3><p>${copy(idBody,enBody)}</p></article>`).join('')}
       </div>
     </div>
   </section>`;
@@ -348,6 +348,18 @@
           <article><figure><img src="assets/impact-stories/skillfest.webp" alt="" loading="lazy"></figure><div><div class="eyebrow eyebrow-red">${copy('Kesiapan karier','Career readiness')}</div><h3>Skillfest Career Masterclass</h3><p>${copy('Dayalima menyelenggarakan rangkaian kelas karier untuk Pegadaian di empat kota. Mahasiswa dan lulusan baru membahas pilihan karier, dasar pengelolaan keuangan, dan persiapan memasuki dunia kerja.','Dayalima organized a four-city career series for Pegadaian. Students and recent graduates explored career planning, personal finance basics, and how to prepare for the workplace.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/dayalimagroup_skillfest-career-masterclass-activity-7515981913782923264-x0d-">${copy('Lihat dokumentasi Skillfest','See the Skillfest recap')}</a></div></article>
           <article><figure><img src="assets/impact-stories/women-empowerment.webp" alt="${copy('Peserta Women Empowerment Summit di Surabaya','Participants at the Women Empowerment Summit in Surabaya')}" loading="lazy"></figure><div><div class="eyebrow eyebrow-red">${copy('Pengembangan kepemimpinan','Leadership development')}</div><h3>Women Empowerment Summit 2026</h3><p>${copy('Bersama JCI Srikandi dan The Hyouman, Dayalima berkolaborasi dalam forum di Surabaya. Peserta membahas cara memimpin diri sendiri, mendukung tim, dan membangun bisnis yang berkelanjutan.','Dayalima collaborated with JCI Srikandi and The Hyouman on a forum in Surabaya. Participants explored how to lead themselves, support teams, and build sustainable businesses.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/dayalimagroup_women-empowerment-summit-2026-activity-7515350387458076672-xKe2">${copy('Lihat dokumentasi summit','See the summit recap')}</a></div></article>
         </div>
+
+        <section class="impact-gallery" aria-labelledby="impact-gallery-title">
+          <h2 id="impact-gallery-title">${copy('Galeri kegiatan','Activity gallery')}</h2>
+          <div class="impact-gallery-grid">
+            ${[
+              ['home-programs/heroes-berbagi-class.webp','Kelas daring Heroes Berbagi','Heroes Berbagi online class'],
+              ['impact-stories/skillfest-audience.jpg','Peserta Skillfest Career Masterclass','Skillfest Career Masterclass participants'],
+              ['impact-stories/skillfest-discussion.webp','Diskusi Skillfest Career Masterclass','Skillfest Career Masterclass discussion'],
+              ['impact-stories/women-empowerment.webp','Peserta Women Empowerment Summit','Women Empowerment Summit participants']
+            ].map(([image,id,en]) => `<figure><a href="assets/${image}" target="_blank" rel="noopener"><img src="assets/${image}" alt="${copy(id,en)}" loading="lazy"></a><figcaption>${copy(id,en)}</figcaption></figure>`).join('')}
+          </div>
+        </section>
       </div>
     </section>
     <section class="section-pad section-warm impact-journal-programs">
@@ -359,14 +371,29 @@
   <p>${copy('Klobility berdiskusi dengan PermataBank tentang kesempatan kerja bagi penyandang disabilitas. Dalam kegiatan lain, Klobility berbagi praktik kewirausahaan sosial inklusif bersama mahasiswa Institut Teknologi Sepuluh Nopember.','Klobility and PermataBank discussed employment opportunities for people with disabilities. In a separate session, Klobility shared inclusive social entrepreneurship practices with students at Institut Teknologi Sepuluh Nopember.')}</p>
   <a class="impact-source-link" href="https://www.linkedin.com/company/klobility-id">${copy('Lihat publikasi Klobility','See publications from Klobility')}</a>
 </dd></div>
-          <div id="nenilai"><dt>Nenilai</dt><dd><img src="assets/home-programs/nenilai-report-cover.webp" alt="Nenilai Survey Report 2020" loading="lazy"><p>${copy('Nenilai menerbitkan laporan survei tentang nilai yang hidup di masyarakat Indonesia. Sampul ini berasal dari Nenilai Survey Report 2020, edisi bahasa Inggris terbitan 2021.','Nenilai published a survey report exploring values in Indonesian society. The cover is from Nenilai Survey Report 2020, English edition published in 2021.')}</p></dd></div>
         </dl>
         <a class="impact-source-link" href="${copy('https://www.dayalima.com/id/dayalima-foundation-2/','https://www.dayalima.com/en/dayalima-foundation/')}">${copy('Kenali Dayalima Foundation','Learn about Dayalima Foundation')}</a>
+      </div>
+    </section>
+
+    <section id="nenilai" class="section-pad nenilai-library" aria-labelledby="nenilai-title">
+      <div class="shell">
+        <figure><img src="assets/home-programs/nenilai-report-cover.webp" alt="Nenilai Survey Report 2020" loading="lazy"></figure>
+        <div>
+          <p class="eyebrow eyebrow-red">${copy('Laporan survei','Survey reports')}</p>
+          <h2 id="nenilai-title">Nenilai</h2>
+          <p>${copy('Nilai apa yang kita anggap penting, dan bagaimana nilai itu terlihat dalam kehidupan sehari-hari? Nenilai mendokumentasikan nilai yang hidup di masyarakat Indonesia melalui survei. Laporannya menyediakan bahan diskusi bagi komunitas dan organisasi untuk mengenali nilai bersama dan menerapkannya dalam tindakan.', 'What values matter to us, and how do they show up in everyday life? Nenilai uses surveys to document values in Indonesian society. Its reports give communities and organizations a starting point for discussing shared values and putting them into practice.')}</p>
+          <ul class="nenilai-editions">
+            <li><a href="https://drive.google.com/file/d/1ZskVzHXPR02R07BFeFOj6DPMSmXomNf8/view?usp=drive_link" target="_blank" rel="noopener">Nenilai Survey Report 2020 <span>${copy('Baca PDF','Read PDF')}</span></a><small>${copy('Edisi bahasa Inggris · Terbit 2021','English edition · Published 2021')}</small></li>
+            <li><a href="https://drive.google.com/file/d/16LtHEst_b20Gp4jR68szSPHhsSMjWJ42/view?usp=drive_link" target="_blank" rel="noopener">Laporan Nenilai 2023 <span>${copy('Buka PDF','Open PDF')}</span></a><small>${copy('Memerlukan izin akses Google Drive','Google Drive access permission required')}</small></li>
+          </ul>
+        </div>
       </div>
     </section>
     ${renderCallout(copy('Mari perluas akses belajar dan kesempatan kerja.','Let’s widen access to learning and work.'), link('contact',copy('Diskusikan kolaborasi','Discuss a partnership'),'cta cta-primary'))}
   </main>`;
   const careerValues=[['Compassionate','Terbuka pada perbedaan, saling menghormati, dan peduli pada orang lain.','Open to differences, respectful, and considerate of others.'],['Courage to Innovate','Berani bersuara, mencoba hal baru, dan mencari feedback. Kami menjaga ruang yang aman untuk belajar dan berinovasi.','We speak up, try new things, and seek feedback. We build a safe environment for learning and innovation.'],['Good Citizenship','Menepati janji, menuntaskan pekerjaan, dan memberi kontribusi lewat pengaruh pribadi.','We keep commitments, finish what we start, and use personal influence to contribute.']];
+  const careerValueIcons = ["<path d=\"M20.8 8.6c0 4.8-8.8 10.4-8.8 10.4S3.2 13.4 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z\"/>","<path d=\"M9 18h6m-5 3h4m-5-6c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7Z\"/>","<path d=\"M12 22s7-3 7-10V6l-7-4-7 4v6c0 7 7 10 7 10Z\"/><path d=\"m9 12 2 2 4-4\"/>"];
   const careerPage = () => `<main>${hero}${previews.jobCards()}
     <section class="section-pad career-editorial" aria-labelledby="career-culture-title">
       <div class="shell">
@@ -376,7 +403,7 @@
           <p>${copy('Tim kami bekerja di bidang kepemimpinan, rekrutmen, transformasi, pembelajaran, dan dampak sosial. Tiga nilai berikut memandu cara kami saling mendukung dan berkontribusi.','Our teams work across leadership, recruitment, transformation, learning, and social impact. These three values guide how we support one another and contribute.')}</p>
         </header>
         <figure class="career-editorial-photo"><img src="assets/revamp-content/perayaan-25-tahun-dayalima-thumbnail.jpg" alt="${copy('Tim Dayalima merayakan ulang tahun bersama','The Dayalima team celebrates its anniversary together')}" loading="lazy"><figcaption>${copy('Perayaan 25 tahun Dayalima','Dayalima’s 25th anniversary')}</figcaption></figure>
-        <dl class="career-editorial-values">${careerValues.map(([name,id,en]) => `<div><dt>${name}</dt><dd>${copy(id,en)}</dd></div>`).join('')}</dl>
+        <dl class="career-editorial-values">${careerValues.map(([name,id,en], index) => `<div><dt><svg class="career-value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${careerValueIcons[index]}</svg>${name}</dt><dd>${copy(id,en)}</dd></div>`).join('')}</dl>
       </div>
     </section>
     ${renderCallout(copy('Siap membuat perubahan yang berkelanjutan?','Ready to make a lasting difference?'), `<a class="cta cta-primary" href="https://www.klob.id/home/klob-and-co/company/dayalima-abisatya/crp000007" target="_blank" rel="noopener">${copy('Cek lowongan resmi di Klob','View official openings on Klob')}</a>`)}

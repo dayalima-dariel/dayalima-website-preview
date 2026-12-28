@@ -343,7 +343,7 @@ main .conversion-callout-inner > .cta {
 }
 
 /* Keep principal headings and the usual section shell aligned across page types. */
-main > section:not(#journey, .cta-banner) > :is(.shell,.wrap) {
+main > section:not(.track-record, .cta-banner) > :is(.shell,.wrap) {
   width: min(1240px, calc(100% - 2 * var(--content-gutter)));
 }
 

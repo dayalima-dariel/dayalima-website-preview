@@ -1,14 +1,14 @@
-#reasons-to-collaborate.about-partnership { background: #2b2026; color: #fff; }
+#reasons-to-collaborate.about-partnership { background: var(--surface-base); color: var(--ink); }
 .about-partnership-intro { max-width: 69ch; }
-.about-partnership-intro .eyebrow { color: #f3cb74; }
 .about-partnership-intro h2 { font-size: clamp(42px, 6vw, 82px); letter-spacing: -.045em; }
 .about-partnership-intro h2, .practice-ledger h2, .career-editorial h2, .impact-journal h1 { margin: 0 0 16px; }
 .about-partnership-intro p, .practice-ledger dd, .career-editorial p, .career-editorial dd, .impact-journal p { color: var(--muted); line-height: 1.65; }
-.about-partnership-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 6vw, 82px); margin-block: var(--heading-space) 0; }
-.about-partnership-list > div { border-top: 1px solid #ffffff38; padding: 18px 0 20px; }
+.about-partnership-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-space); margin-top: var(--heading-space); }
+.about-partnership-list article { padding: var(--card-space); background: var(--surface-muted); border-top: 2px solid #a52228; }
+.about-partnership-list h3 { margin: 0 0 8px; font-size: clamp(19px, 2vw, 25px); }
+.about-partnership-list article p { margin: 0; color: var(--muted); line-height: 1.55; }
 .about-partnership-list dt, .practice-ledger dt, .career-editorial-values dt, .impact-journal-programs dt { font-size: clamp(19px, 2vw, 26px); font-weight: 700; }
 .about-partnership-list dd, .practice-ledger dd, .career-editorial-values dd, .impact-journal-programs dd { margin: 6px 0 0; }
-.about-partnership :is(.about-partnership-intro p, dd) { color: #f1e7eb; }
 .practice-ledger { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(22px, 7vw, 110px); align-items: center; }
 .practice-ledger > header { padding: clamp(24px, 4vw, 60px); background: #f5ebeb; border-inline-start: 3px solid var(--red); }
 .practice-ledger h2 { max-width: 15ch; }
@@ -81,3 +81,25 @@ main .section-pad.impact-journal-opening { padding-block: clamp(108px, 11vw, 156
   .solution-stage-links a + a { border-color: #ffffff42; }
   .career-editorial-values > div + div { border-color: var(--line); }
 }
+
+.career-editorial-values dt { display: flex; align-items: center; gap: 12px; }
+.career-value-icon { width: 24px; height: 24px; flex: 0 0 24px; }
+
+.impact-gallery { margin-block-start: var(--heading-space); }
+.impact-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-space); }
+.impact-gallery figure, .nenilai-library figure { margin: 0; }
+.impact-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-radius); }
+.impact-gallery figcaption { margin-top: 8px; font-size: .92rem; }
+.impact-journal-programs dl { grid-template-columns: minmax(0, 1fr); }
+.impact-journal-programs dd p { max-width: 75ch; }
+.nenilai-library > .shell { display: grid; grid-template-columns: minmax(150px, .38fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 88px); align-items: center; }
+.nenilai-library figure { background: var(--surface-muted); border: 1px solid var(--line); padding: var(--card-space); border-radius: var(--card-radius); }
+.nenilai-library figure img { display: block; margin: auto; width: min(100%, 240px); height: auto; }
+.nenilai-editions { padding: 0; list-style: none; margin: var(--grid-space) 0 0; }
+.nenilai-editions li { border-top: 1px solid var(--line); padding: 12px 0; }
+.nenilai-editions a { color: #961d28; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-weight: 700; }
+.nenilai-editions a span { text-decoration: underline; text-underline-offset: 3px; }
+.nenilai-editions small { display: block; color: var(--muted); margin-top: 4px; }
+@media (max-width: 850px) { .impact-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .nenilai-library > .shell { grid-template-columns: minmax(0, 1fr); } }
+.impact-gallery a[href$="skillfest-discussion.webp"] img { object-fit: contain; background: var(--surface-muted); }
