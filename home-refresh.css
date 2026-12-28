@@ -68,11 +68,11 @@ main#top > .hero::before {
     linear-gradient(90deg, #381820 38%, #381820ec 41%, #541d2960 55%, transparent 66%);
 }
 main#top > .hero .hero-copy { z-index: 2; }
-@media (min-width: 801px) {
+@media (min-width: 1051px) {
   main#top > .hero .hero-copy h1 { max-width: 50%; font-size: clamp(46px, 5.7vw, 82px); }
   main#top > .hero .hero-copy p { max-width: min(45%, 470px); }
 }
-@media (max-width: 800px) {
+@media (max-width: 1050px) {
   .hero-photo-d { width: 100%; height: clamp(250px, 67vw, 475px); mask-image: linear-gradient(#000 76%, transparent 100%); }
   .hero-photo-d img { object-position: center 37%; }
   main#top > .hero::before { background: linear-gradient(180deg, #281820b9, transparent 22%, #38182000 43%, #381820 67%); }
