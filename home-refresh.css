@@ -317,13 +317,7 @@ main#top #impact {
   height: 100%;
   object-fit: cover;
 }
-.home-impact-card[href$="#klobility"] .home-impact-media { background: #d34743; }
-.home-impact-card[href$="#klobility"] .home-impact-media img {
-  width: 68%;
-  height: 84%;
-  object-fit: contain;
-  mix-blend-mode: lighten;
-}
+.home-impact-credit { color: var(--muted); font-size: .8rem; }
 .home-impact-card[href$="#nenilai"] .home-impact-media { background: #f2e9e7; }
 .home-impact-card[href$="#nenilai"] .home-impact-media img {
   width: auto;

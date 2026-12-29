@@ -312,6 +312,7 @@
         </div>
       </section>`).join('')}
     <section class="section-pad alliance-process"><div class="shell split-heading"><div><div class="eyebrow eyebrow-red">${copy('Cara berkolaborasi','How collaboration works')}</div><h2>${copy('Dari tantangan bisnis ke rencana bersama.','From a business challenge to a shared plan.')}</h2></div><p>${copy('Kami mulai dari tujuan bisnis klien, menentukan keahlian yang dibutuhkan, lalu menyepakati langkah penerapannya bersama.','We start with the client’s business goals, identify the expertise required, and agree on how to put the strategy into action.')}</p></div><ol class="shell collaboration-steps"><li><svg class="collaboration-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M8 11h6m-3-3v6"/></svg><h3>${copy('Pahami tantangan','Understand the challenge')}</h3><p>${copy('Samakan konteks dan tujuan yang ingin dicapai.','Align on context and the outcome to pursue.')}</p></li><li><svg class="collaboration-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v6a3 3 0 0 0 3 3h6m3-3V9a3 3 0 0 0-3-3H9"/></svg><h3>${copy('Tentukan partner','Bring the right partners')}</h3><p>${copy('Pilih partner dengan keahlian yang dibutuhkan untuk mencapai tujuan klien.','Choose partners whose expertise fits the client’s goals.')}</p></li><li><svg class="collaboration-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4M7 3h10m-8 0v3H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3V3"/></svg><h3>${copy('Jalankan bersama','Work together')}</h3><p>${copy('Gabungkan perspektif menjadi langkah yang jelas untuk bisnis.','Turn different perspectives into clear steps for the business.')}</p></li></ol></section>${renderCallout(copy('Punya agenda pertumbuhan yang membutuhkan perspektif lintas disiplin?','Have a growth agenda that needs several disciplines?'), `${link('contact',copy('Bahas peluang kolaborasi','Discuss a potential partnership'),'cta cta-primary')}`)}</main>`;
+  const klobilityReport = 'https://cdn.financialreports.eu/financialreports/media/filings/69079/2025/RNS/69079_rns_2025-03-12_1196bcc8-7654-4d24-9d5c-a249a199d129.pdf#page=89';
   const impactPage = () => `<main class="impact-journal">
     <section class="section-pad impact-journal-opening">
       <div class="shell impact-cover">
@@ -356,8 +357,9 @@
               ['home-programs/heroes-berbagi-class.webp','Kelas daring Heroes Berbagi','Heroes Berbagi online class'],
               ['impact-stories/skillfest-audience.jpg','Peserta Skillfest Career Masterclass','Skillfest Career Masterclass participants'],
               ['impact-stories/skillfest-discussion.webp','Diskusi Skillfest Career Masterclass','Skillfest Career Masterclass discussion'],
-              ['impact-stories/women-empowerment.webp','Peserta Women Empowerment Summit','Women Empowerment Summit participants']
-            ].map(([image,id,en]) => `<figure><a href="assets/${image}" target="_blank" rel="noopener"><img src="assets/${image}" alt="${copy(id,en)}" loading="lazy"></a><figcaption>${copy(id,en)}</figcaption></figure>`).join('')}
+              ['impact-stories/women-empowerment.webp','Peserta Women Empowerment Summit','Women Empowerment Summit participants'],
+              ['impact-stories/klobility-vokasi-2024-fasilitator.png','Sesi fasilitator pada Pelatihan Vokasi Inklusif 2024','Facilitators at the 2024 Inclusive Vocational Training program',klobilityReport]
+            ].map(([image,id,en,source]) => `<figure><a href="assets/${image}" target="_blank" rel="noopener"><img src="assets/${image}" alt="${copy(id,en)}" loading="lazy"></a><figcaption>${copy(id,en)}${source ? `<br><a class="impact-source-link" href="${source}">${copy('Foto: Permata Bank','Photo: Permata Bank')}</a>` : ''}</figcaption></figure>`).join('')}
           </div>
         </section>
       </div>
@@ -374,16 +376,19 @@
           <li><a href="#impact-programs"><strong>Community Teaching</strong><span>${copy('Keterampilan hidup dan kesiapan karier bagi generasi muda.','Life skills and career readiness for young people.')}</span></a></li>
         </ul>
         <section id="klobility" class="klobility-activities" aria-labelledby="klobility-title">
-          <header class="klobility-intro">
-            <img src="assets/home-programs/klobility-official.jpg" alt="" width="72" height="72" loading="lazy">
-            <div><h3 id="klobility-title">Klobility</h3><p>${copy('Klobility mendukung penyandang disabilitas lewat pelatihan, akses ke lowongan kerja, dan kolaborasi dengan pelaku usaha. Berikut beberapa kegiatan yang terdokumentasi.','Klobility supports people with disabilities through training, access to job opportunities, and partnerships with businesses. These are some of its documented activities.')}</p></div>
-          </header>
-          <div class="klobility-projects">
-            <article><small>${copy('Kesiapan kerja · Maret 2022','Career readiness · March 2022')}</small><h4>${copy('Kelas CV dan profil LinkedIn','CV and LinkedIn profile workshop')}</h4><p>${copy('Peserta penyandang disabilitas belajar menyusun CV dan melengkapi profil LinkedIn dalam sesi daring. Kelas menyediakan dukungan juru ketik untuk aksesibilitas.','Participants with disabilities practiced writing a CV and completing their LinkedIn profiles in an online session with live typing support for accessibility.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/christiaan-robert-nl_tipsmenyusuncv-cvdigital-linkedin-activity-6910406798923509760-gOKv">${copy('Lihat publikasi kelas','See the workshop announcement')}</a></article>
-            <article><small>${copy('Rekrutmen inklusif · 2021','Inclusive recruitment · 2021')}</small><h4>${copy('Dukungan rekrutmen untuk IFG','Recruitment support for IFG')}</h4><p>${copy('Bersama Daya Dimensi Indonesia, Klobility mendukung pencarian kandidat penyandang disabilitas untuk posisi staf program sosial dan lingkungan di Indonesia Financial Group.','With Daya Dimensi Indonesia, Klobility helped Indonesia Financial Group reach candidates with disabilities for a social and environmental program role.')}</p><a class="impact-source-link" href="https://www.linkedin.com/posts/daya-dimensi-indonesia_dayadimensiindonesia-klobility-ifg-activity-6853264040085594112-KkGi">${copy('Lihat publikasi rekrutmen','See the recruitment announcement')}</a></article>
-            <article><small>${copy('Kewirausahaan · 2022','Entrepreneurship · 2022')}</small><h4>${copy('Ruang Inovasi UMKM Inklusif SERA','SERA Inclusive MSME Innovation Program')}</h4><p>${copy('Klobility membantu SERA menyeleksi usaha inklusif, termasuk usaha yang didirikan atau mempekerjakan penyandang disabilitas. Dari 67 usaha yang mendaftar, SERA memilih tiga untuk mendapat pembinaan.','Klobility helped SERA screen inclusive businesses, including those founded by or employing people with disabilities. SERA selected three of 67 applicants for business support.')}</p><a class="impact-source-link" href="https://www.sera.astra.co.id/uploads/contents/1690441591_uR2NLDpez0.pdf#page=132">${copy('Baca laporan SERA (PDF)','Read the SERA report (PDF)')}</a></article>
-          </div>
-          <a class="cta cta-primary" href="https://www.linkedin.com/company/klobility-id">${copy('Lihat kegiatan Klobility','Explore Klobility activities')}</a>
+          <article class="klobility-feature">
+            <figure>
+              <img src="assets/impact-stories/klobility-vokasi-2024-praktik.png" width="747" height="399" alt="${copy('Peserta Pelatihan Vokasi Inklusif berpraktik bersama','Inclusive Vocational Training participants practicing together')}" loading="lazy">
+              <figcaption><a class="impact-source-link" href="${klobilityReport}">${copy('Foto: Laporan Keberlanjutan Permata Bank 2024, hlm. 87','Photo: Permata Bank 2024 Sustainability Report, p. 87')}</a></figcaption>
+            </figure>
+            <div>
+              <div class="eyebrow eyebrow-red">Klobility</div>
+              <h3 id="klobility-title">${copy('Pelatihan Vokasi Inklusif 2024','2024 Inclusive Vocational Training')}</h3>
+              <p>${copy('Dayalima Rekrutmen dan Permata Hati mengadakan pelatihan produksi konten dan pengelolaan media sosial bagi penyandang disabilitas. Program ini diikuti 20 peserta di Yogyakarta dan 20 peserta di Surabaya.','Dayalima Recruitment and Permata Hati trained people with disabilities in content creation and social media management. The program had 20 participants in Yogyakarta and 20 in Surabaya.')}</p>
+              <p>${copy('Peserta berlatih langsung bersama fasilitator selama empat pertemuan. Beberapa peserta mendapat kesempatan magang sebagai kreator konten di perusahaan rintisan di Malang.','Participants practiced with facilitators over four sessions. Selected participants were offered content creation internships at a startup in Malang.')}</p>
+              <a class="cta cta-primary" href="https://www.instagram.com/p/DC1Slp-TTqn/">${copy('Lihat publikasi Klobility','View the Klobility post')}</a>
+            </div>
+          </article>
         </section>
       </div>
     </section>

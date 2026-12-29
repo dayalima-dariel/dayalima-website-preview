@@ -109,7 +109,7 @@ main .section-pad.impact-journal-opening { padding-block: clamp(108px, 11vw, 156
 .foundation-overview .eyebrow { margin-bottom: 10px; }
 .foundation-overview .impact-source-link { display: inline-block; margin-top: 8px; }
 
-.foundation-initiatives, .klobility-projects {
+.foundation-initiatives {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--grid-space);
@@ -131,25 +131,21 @@ main .section-pad.impact-journal-opening { padding-block: clamp(108px, 11vw, 156
 .foundation-initiatives strong { display: block; color: #96202a; font-size: 1.25rem; }
 .foundation-initiatives span { color: var(--muted); line-height: 1.5; }
 .klobility-activities { border-top: 1px solid var(--line); padding-top: var(--heading-space); }
-.klobility-intro { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; }
-.klobility-intro img { width: 72px; height: 72px; border-radius: var(--card-radius); object-fit: cover; }
-.klobility-intro h3 { margin: 0; font-size: clamp(25px, 3.1vw, 42px); }
-.klobility-intro p { margin: 8px 0 0; max-width: 64ch; }
-.klobility-projects { margin-block: var(--grid-space); }
-.klobility-projects article {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--card-space);
-  border: 1px solid var(--card-border);
-  border-radius: var(--card-radius);
-  background: var(--surface-base);
-}
-.klobility-projects small { color: #96202a; }
-.klobility-projects h4 { margin: 8px 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.2; }
-.klobility-projects p { margin: 0 0 14px; }
-.klobility-projects a { margin-top: auto; }
 @media (max-width: 740px) {
-  .foundation-overview, .foundation-initiatives, .klobility-projects { grid-template-columns: minmax(0, 1fr); }
-  .foundation-initiatives, .klobility-projects { gap: 12px; }
+  .foundation-overview, .foundation-initiatives { grid-template-columns: minmax(0, 1fr); }
+  .foundation-initiatives { gap: 12px; }
 }
+
+.klobility-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--grid-space);
+  align-items: center;
+}
+.klobility-feature figure { margin: 0; }
+.klobility-feature img { display: block; width: 100%; height: auto; border-radius: var(--card-radius); }
+.klobility-feature figcaption { margin-top: 8px; font-size: .88rem; }
+.klobility-feature h3 { margin: 0 0 12px; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.1; }
+.klobility-feature .cta { margin-top: 6px; }
+@media (min-width: 1051px) { .impact-gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 740px) { .klobility-feature { grid-template-columns: minmax(0, 1fr); } }
