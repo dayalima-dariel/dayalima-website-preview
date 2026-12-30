@@ -1,20 +1,20 @@
 /* The Dayalima partnership page uses the common shell, type, and CTA banner. */
 .richard-editorial :is(.collaboration-intro, .profile-section, .journey, .program-section) { padding-block: var(--section-space); }
 .richard-editorial [id] { scroll-margin-block-start: 95px; }
-.richard-editorial .hero { padding-block: clamp(112px, 11vw, 164px) var(--section-space-compact); background: #2b2026; color: #fff; }
+.richard-editorial .hero { padding-block: clamp(112px, 11vw, 164px) var(--section-space-compact); background: var(--gradient-brand-dark); color: #fff; }
 .richard-editorial .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 76px); align-items: center; }
-.richard-editorial .hero .eyebrow { color: #f3cb74; }
+.richard-editorial .hero .eyebrow { color: var(--brand-on-dark); }
 .richard-editorial .hero h1 { margin: 0 0 20px; font: 500 clamp(38px, 5vw, 72px)/1.04 var(--font-brand); letter-spacing: -.049em; }
-.richard-editorial .hero h1 em { color: #f3cb74; font-style: normal; }
+.richard-editorial .hero h1 em { color: var(--brand-on-dark); font-style: normal; }
 .richard-editorial .hero-copy, .richard-editorial .audience-note { max-width: 55ch; color: #f1e7eb; }
 .richard-editorial .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-block: var(--heading-space) 0; }
 .richard-editorial .audience-note { padding-top: 12px; border-top: 1px solid var(--card-border); color: var(--muted); }
 .richard-editorial .audience-note strong { margin-inline-end: .4em; color: var(--ink); }
 .richard-editorial figure { margin: 0; }
 .richard-editorial .hero-photo img, .richard-editorial .profile-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-radius); }
-.richard-editorial .hero-photo { position: relative; inset: auto; width: auto; opacity: 1; background: none; padding-inline-start: 14px; border-inline-start: 3px solid #f3cb74; }
+.richard-editorial .hero-photo { position: relative; inset: auto; width: auto; opacity: 1; background: none; padding-inline-start: 14px; border-inline-start: 3px solid var(--brand-on-dark); }
 .richard-editorial .hero-photo figcaption { margin-top: 8px; color: #fff; font-weight: 700; }
-.richard-editorial .band { background: #a52228; color: #fff; }
+.richard-editorial .band { background: var(--brand-red); color: #fff; }
 .richard-editorial .band-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-space); padding-block: 18px; }
 .richard-editorial .band-item span { display: block; color: #fff5f5; font-size: .9rem; }
 .richard-editorial .collaboration-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--grid-space); }
@@ -31,13 +31,13 @@
 .richard-editorial .facts > div { padding-block: 10px; border-top: 1px solid var(--line); }
 .richard-editorial .facts h3, .richard-editorial .facts p { margin: 0; }
 .richard-editorial .journey .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-space); margin-top: var(--heading-space); }
-.richard-editorial .journey .step { border-top: 2px solid #a52228; padding-top: 14px; }
+.richard-editorial .journey .step { border-top: 2px solid var(--brand-red); padding-top: 14px; }
 .richard-editorial .step span { color: var(--red); font-weight: 700; }
 .richard-editorial :is(.step,.program) h3 { font-size: clamp(20px, 2vw, 27px); margin: 4px 0; }
-.richard-editorial .program-section { background: #f5ebeb; }
+.richard-editorial .program-section { background: var(--brand-tint); }
 .richard-editorial .programs-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: var(--grid-space); align-items: end; margin-bottom: var(--heading-space); }
 .richard-editorial .program { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: var(--grid-space); border-top: 1px solid #d2b9bc; padding-block: var(--card-space); }
-.richard-editorial .program h3 { color: #90212c; }
+.richard-editorial .program h3 { color: var(--brand-red); }
 .richard-editorial .program p, .richard-editorial .step p { margin: 0; }
 @media (max-width: 740px) {
   .richard-editorial .hero-grid { gap: var(--grid-space); }

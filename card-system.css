@@ -1,8 +1,8 @@
 :root {
   --card-radius: 8px;
-  --card-border: #2b202624;
+  --card-border: rgb(var(--brand-dark-rgb) / 0.141);
   --card-border-dark: #ffffff38;
-  --card-shadow: 0 8px 24px rgb(43 32 38 / 8%);
+  --card-shadow: 0 8px 24px rgb(var(--brand-ink-rgb) / 8%);
 }
 
 /* Standalone cards start with a border. Elevation signals an action. */
@@ -25,12 +25,12 @@ main .preview-card .preview-cover { border-radius: calc(var(--card-radius) - 1px
 }
 
 main :is(.business-grid.ecosystem-extra .business-card, .business-card, .insight-item, .leader-card):focus-visible {
-  outline: 2px solid #a52228;
+  outline: 2px solid var(--brand-red);
   outline-offset: 3px;
   box-shadow: var(--card-shadow);
   transform: none;
 }
-main #leadership .leader-card:focus-visible { outline-color: #f2cf36; }
+main #leadership .leader-card:focus-visible { outline-color: var(--brand-on-dark); }
 main :is(.business-row, .preview-card):focus-within { box-shadow: var(--card-shadow); }
 
 /* Forms carry elevation because completing them is the page's main task. */

@@ -46,7 +46,7 @@ main#top :is(.home-events, .home-insights) .section-head h2 {
 main .inner-hero {
   min-height: clamp(440px, 49vw, 570px);
   padding-block: clamp(124px, 13vw, 160px) var(--section-space-compact);
-  background: linear-gradient(112deg, #651922, #83232d 58%, #39242b);
+  background: linear-gradient(112deg, var(--brand-deep-red), var(--brand-deep-red) 58%, var(--brand-dark));
 }
 
 main .inner-hero h1 {
@@ -269,7 +269,7 @@ main .solution-phase .inquiry-topic-link {
 
 main .solution-phase .inquiry-topic-action {
   padding-block-start: 12px;
-  border-block-start: 1px solid #a5222824;
+  border-block-start: 1px solid rgb(var(--brand-red-rgb) / 0.141);
 }
 
 main :is(.contact-layout, .inquiry-layout, .office-layout, .preview-detail-layout) {

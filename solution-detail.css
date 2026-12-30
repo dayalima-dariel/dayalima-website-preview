@@ -58,7 +58,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  background: #34232a;
+  background: var(--brand-dark);
 }
 
 .grow-video-caption,
@@ -163,7 +163,7 @@
 }
 
 .grow-case-featured {
-  background: #2b2026;
+  background: var(--brand-dark);
   color: white;
 }
 

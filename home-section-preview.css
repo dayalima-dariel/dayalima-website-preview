@@ -1,8 +1,8 @@
 .rb-feature {
-  --red: #a21f21;
-  --red-deep: #761618;
-  --gold: #ffcc05;
-  --ink: #242426;
+  --red: var(--brand-red);
+  --red-deep: var(--brand-deep-red);
+  --contrast-accent: var(--brand-on-dark);
+  --ink: var(--brand-ink);
   --muted: #625e5c;
   --line: #ded9d2;
   color: var(--ink);
@@ -55,7 +55,7 @@
   width: 25px;
   height: 2px;
   margin: 0 8px 3px 0;
-  background: var(--gold);
+  background: var(--contrast-accent);
 }
 
 .rb-feature__content {

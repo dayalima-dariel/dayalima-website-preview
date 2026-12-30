@@ -9,21 +9,21 @@
   gap: 4px;
   padding: 12px 14px;
   border: 1px solid #dbcfcd;
-  border-left: 3px solid #a52228;
+  border-left: 3px solid var(--brand-red);
   background: #fff;
-  color: #272126;
+  color: var(--brand-ink);
   font-size: 14px;
   line-height: 1.4;
 }
 
-.inquiry-topic-link small { color: #645b62; font-size: 12px; }
+.inquiry-topic-link small { color: var(--brand-muted); font-size: 12px; }
 .inquiry-topic-link:hover { background: #f9f0ef; }
-.inquiry-topic-link:focus-visible { outline: 2px solid #a52228; outline-offset: 3px; }
+.inquiry-topic-link:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; }
 
 section.solutions,.solution-phase,#inquiry-form { scroll-margin-top: 104px; }
 .inquiry-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr); gap: clamp(20px, 5vw, 68px); align-items: start; }
 .inquiry-sidebar a:not(.cta) { text-decoration: underline; text-underline-offset: 3px; }
-.inquiry-sidebar [data-inquiry-team] { font-weight: 700; color: #8f1c24; }
+.inquiry-sidebar [data-inquiry-team] { font-weight: 700; color: var(--brand-deep-red); }
 .inquiry-handoff { border-top: 1px solid #dbcfcd; padding-top: 16px; }
 .inquiry-handoff p { margin-bottom: 12px; }
 

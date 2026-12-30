@@ -21,46 +21,46 @@
 }
 
 .cta.cta-primary {
-  background: var(--cta-fill, #a52228);
-  border-color: var(--cta-fill, #a52228);
+  background: var(--cta-fill, var(--brand-red));
+  border-color: var(--cta-fill, var(--brand-red));
   color: var(--cta-fill-text, #fff);
 }
 
 .cta.cta-secondary {
   background: transparent;
   border-color: var(--cta-outline, #8e7c7e);
-  color: var(--cta-outline-text, #35282c);
+  color: var(--cta-outline-text, var(--brand-ink));
 }
 
 .cta.cta-primary:hover,
 a:hover .cta.cta-primary {
-  background: var(--cta-fill-hover, #831820);
-  border-color: var(--cta-fill-hover, #831820);
+  background: var(--cta-fill-hover, var(--brand-deep-red));
+  border-color: var(--cta-fill-hover, var(--brand-deep-red));
   color: var(--cta-fill-text, #fff);
 }
 
 .cta.cta-secondary:hover,
 a:hover .cta.cta-secondary {
-  background: var(--cta-outline-hover, #f4e8e7);
-  border-color: var(--cta-outline-text, #35282c);
-  color: var(--cta-outline-text, #35282c);
+  background: var(--cta-outline-hover, var(--brand-tint));
+  border-color: var(--cta-outline-text, var(--brand-dark));
+  color: var(--cta-outline-text, var(--brand-ink));
 }
 
 .cta:focus-visible,
 a:focus-visible > .cta {
-  outline: 2px solid var(--cta-focus, #a52228);
+  outline: 2px solid var(--cta-focus, var(--brand-red));
   outline-offset: 3px;
 }
 
 :is(main#top .hero, .inner-hero, .section-dark, .aliansi-section, .foundation,
     .insight-feature, .community, .leader-dialog, .site-header:not(.is-scrolled)) {
   --cta-fill: #fff;
-  --cta-fill-text: #781b22;
-  --cta-fill-hover: #f4e8e7;
+  --cta-fill-text: var(--brand-deep-red);
+  --cta-fill-hover: var(--brand-tint);
   --cta-outline: #ffffffa6;
   --cta-outline-text: #fff;
   --cta-outline-hover: #ffffff1c;
-  --cta-focus: #f2cf36;
+  --cta-focus: var(--brand-on-dark);
 }
 
 .site-header #home-nav > .cta { align-self: center; white-space: nowrap; }

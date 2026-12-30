@@ -5,10 +5,10 @@
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
   background: var(--surface-base);
-  color: #242126;
+  color: var(--brand-ink);
   box-shadow: var(--card-shadow);
 }
-.editorial-dialog::backdrop { background: rgb(43 32 38 / 76%); }
+.editorial-dialog::backdrop { background: rgb(var(--brand-ink-rgb) / 76%); }
 .editorial-dialog-head, .event-dialog-footer {
   display: flex;
   align-items: center;
@@ -30,7 +30,7 @@
 }
 .editorial-dialog-head button:hover { background: var(--surface-muted); }
 .editorial-dialog-head button:focus-visible,
-.event-poster-card a:focus-visible { outline: 2px solid #a52228; outline-offset: -3px; }
+.event-poster-card a:focus-visible { outline: 2px solid var(--brand-red); outline-offset: -3px; }
 .event-dialog-content { padding: var(--card-space); }
 .event-dialog-footer { justify-content: flex-start; border: 0; border-top: 1px solid var(--card-border); }
 .event-poster-grid {
@@ -46,13 +46,13 @@
   background: var(--surface-base);
 }
 .event-poster-card a { display: block; height: 100%; color: inherit; text-decoration: none; }
-.event-poster-card a:hover h3 { color: #a52228; }
+.event-poster-card a:hover h3 { color: var(--brand-red); }
 .event-poster { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .event-poster-type {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #761b25;
+  background: var(--brand-deep-red);
   color: #fff;
   padding: 18px;
   font-size: clamp(18px, 2.6vw, 26px);
@@ -61,17 +61,17 @@
 .event-poster-type img { width: 100px; height: auto; }
 .event-poster-copy { padding: var(--card-space); }
 .event-poster-copy h3 { margin: 8px 0 12px; }
-.event-poster-copy p { margin: 0; color: #6d6870; font-size: .875rem; }
-.event-poster-copy span { color: #a52228; text-decoration: underline; text-underline-offset: 3px; }
+.event-poster-copy p { margin: 0; color: var(--brand-muted); font-size: .875rem; }
+.event-poster-copy span { color: var(--brand-red); text-decoration: underline; text-underline-offset: 3px; }
 .event-empty { margin: 0 0 16px; }
 .events-section-title { font: 500 clamp(34px, 4.5vw, 52px)/1.08 var(--font-brand); margin: 0 0 var(--heading-space); }
 :is(#upcoming-events, #past-events, .video-story) { scroll-margin-top: 100px; }
-.leader-video-screen { aspect-ratio: 16 / 9; background: #20191e; }
+.leader-video-screen { aspect-ratio: 16 / 9; background: var(--brand-dark); }
 .leader-video-screen :is(video, iframe) { display: block; width: 100%; height: 100%; border: 0; }
 
 .event-dialog-single { width: min(calc(100% - 32px), 548px); }
 .event-dialog-single .event-poster-grid { grid-template-columns: minmax(0, 1fr); }
 .event-poster-upcoming { aspect-ratio: 4 / 5; object-fit: contain; background: var(--surface-muted); }
 
-.event-poster-copy .event-poster-date { color: #a52228; font-size: 1rem; font-weight: 700; }
+.event-poster-copy .event-poster-date { color: var(--brand-red); font-size: 1rem; font-weight: 700; }
 .event-poster-copy .event-poster-sample { margin-top: 6px; }
