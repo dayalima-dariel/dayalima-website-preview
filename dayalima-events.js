@@ -57,7 +57,7 @@
   const renderPoster = (event, archived = false) => `<article class="event-poster-card${archived && !event.poster ? ' event-poster-text-only' : ''}">
     <a href="${archived ? (english ? 'article-en.html' : 'article.html') + '?post=' + encodeURIComponent(event.slug) : escape(event.url)}"${archived ? '' : ' target="_blank" rel="noopener noreferrer"'}>
       ${event.poster
-        ? `<img class="event-poster ${!archived && event.format ? 'event-poster-upcoming' : ''}" src="${escape(event.poster)}" alt="" loading="lazy">`
+        ? `<img class="event-poster${!archived && event.format ? ' event-poster-upcoming' : ''}${event.imageFocus === 'portrait' ? ' event-poster-portrait' : ''}" src="${escape(event.poster)}" alt="" loading="lazy">`
         : ''}
       <div class="event-poster-copy">
         <p class="event-poster-date">${dateMarkup(event)}</p>

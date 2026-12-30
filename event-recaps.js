@@ -17,7 +17,7 @@ window.dayalimaEventRecaps = [
   {
     slug: 'dayalima-speedcamp', format: 'webinar-workshop', date: '2026-08-13',
     title: 'CRACK: Krisis 30 Hari Pertama Pasca Pensiun Karyawan',
-    poster: 'assets/official-publications/dayalima-speedcamp.webp', illustration: true, agendaOnly: true,
+    poster: 'assets/official-publications/dayalima-speedcamp-speaker.webp', imageFocus: 'portrait', agendaOnly: true,
     url: 'https://workshops.dayalima.app/dayalima-speedcamp',
     description: ['Dayalima Speedcamp menyoroti masa transisi setelah pensiun, dengan fokus pada tantangan 30 hari pertama dan persiapan yang dapat dimulai sebelum hari terakhir bekerja.', 'Dayalima Speedcamp focused on the transition into retirement, highlighting the first 30 days and preparations that can start before the last day at work.'],
   },

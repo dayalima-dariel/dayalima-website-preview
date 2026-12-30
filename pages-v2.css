@@ -240,9 +240,27 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .single-post-cover .leader-post-cover-copy strong { font-size: clamp(20px, 4.6vw, 64px); }
 .single-post-cover .leader-post-cover-copy span { font-size: clamp(11px, 1.4vw, 17px); }
 .single-post .preview-prose { max-width: 70ch; }
+.single-post-reading { width: min(100%, 72ch); margin-inline: auto; }
+.single-post-reading .preview-prose { max-width: none; }
+.single-post-reading .preview-prose :is(p, li) { text-align: justify; text-align-last: start; hyphens: auto; }
+.single-post-reading .preview-prose :is(h2, h3, h4) { text-align: start; text-wrap: balance; }
+.single-post-reading .preview-prose h2 { font-size: clamp(26px, 3.2vw, 39px); line-height: 1.17; }
+.single-post-reading .preview-prose h3 { margin-block: 1.4em .38em; font-size: clamp(19px, 2.3vw, 25px); line-height: 1.26; }
+.single-post-reading .preview-prose h4 { margin-block: 1.2em .4em; font-size: 1.1rem; line-height: 1.4; }
+.single-post-reading .preview-prose :is(p, ul, ol) { margin-block-end: .9em; }
+.single-post-notes:not(:empty) { border-block-start: 1px solid var(--card-border); margin-block-start: var(--heading-space); padding-block-start: var(--heading-space); }
+.single-post-cover.is-portrait-cover img {
+  aspect-ratio: auto;
+  height: clamp(310px, 48vw, 525px);
+  object-fit: contain;
+  background: var(--surface-muted);
+}
+.single-post-cover.is-portrait-cover figcaption { margin-block-start: 8px; color: var(--brand-muted); font-size: .9rem; text-align: center; }
+.preview-cover .publication-portrait { object-position: center 23%; }
 .publication-language { color: var(--brand-muted); }
 .original-publication { margin-block-end: var(--heading-space); line-height: 1.7; }
 .original-publication :is(ul, ol, blockquote) { margin-block-end: 1em; }
+.original-publication pre { max-width: 100%; overflow-x: auto; }
 .original-publication img { display: block; max-width: 100%; height: auto; border-radius: var(--card-radius); }
 .original-publication figure { margin: 1.5em 0; }
 .original-publication-table { max-width: 100%; overflow-x: auto; }
@@ -261,7 +279,7 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
   background: var(--surface-muted);
 }
 .leader-author-card img { display: block; width: clamp(68px, 9vw, 96px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 32%; border-radius: 50%; }
-.preview-prose .leader-author-card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.single-post .leader-author-card h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .leader-author-name { display: grid; gap: 3px; margin-bottom: 12px; }
 .leader-author-card small { color: var(--muted); }
 @media (max-width: 480px) { .leader-author-card { grid-template-columns: 1fr; } }

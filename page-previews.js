@@ -116,7 +116,30 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
 
   const publicationDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   const dateLabel = date => publicationDate.format(new Date(date));
+  const maharani = {
+    name: 'Dr. Maharani Syahratu Kertapati',
+    role: 'Future of Work Group Head, Daya Dimensi Indonesia',
+    photo: 'assets/leader-insights/maharani-syahratu.webp',
+    coverPosition: 24,
+    isInterviewee: true,
+    bio: copy('Maharani meneliti pengaruh impresi awal asesor terhadap akurasi penilaian dalam assessment center. Publikasi Daya Dimensi Indonesia membahas hasil riset doktoralnya di Fakultas Psikologi Universitas Indonesia.', 'Maharani studied how assessors’ first impressions affect the accuracy of assessment center evaluations. Daya Dimensi Indonesia’s publication discusses her doctoral research at the Faculty of Psychology, Universitas Indonesia.')
+  };
   const officialPosts = (window.dayalimaOfficialPublications || []).map(item => {
+    if (item.slug === 'first-assessment-center-research-indonesia') return {
+      ...item,
+      author: maharani,
+      publisher: 'Daya Dimensi Indonesia Team',
+      lang: 'id',
+      title: 'Enam Tahun Meneliti “Firasat”: Bagaimana Satu Disertasi Mengubah Cara Indonesia Memilih Pemimpin',
+      coverTitle: copy('Riset Assessment Center', 'Assessment Center Research'),
+      source: 'https://dayadimensi.id/articles/bagaimana-satu-disertasi-mengubah-cara-indonesia-memilih-pemimpin/',
+      summary: copy(...item.summary),
+      published: '2026-01-21',
+      date: dateLabel('2026-01-21'),
+      cat: 'Leader Insights',
+      official: true,
+      sections: [],
+    };
     const published = copy(...item.published);
     const source = copy(...item.source);
     return {
@@ -135,7 +158,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     slug: item.slug, type: 'news', isEventRecap: !item.agendaOnly, agendaOnly: item.agendaOnly,
     published: item.date, title: item.title, date: dateLabel(item.date),
     cat: item.agendaOnly ? copy('Arsip agenda', 'Event listing') : copy('Liputan acara', 'Event recap'),
-    photo: item.poster, illustration: item.illustration, source: item.url,
+    photo: item.poster, illustration: item.illustration, source: item.url, imageFocus: item.imageFocus,
     summary: copy(...item.description),
     sections: [],
   }));
@@ -300,17 +323,18 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ]
     }
   ];
-  const officialArticles = officialPosts.filter(post => post.type === 'article');
+  const officialArticles = officialPosts.filter(post => post.type === 'article' && !post.author);
   const newsPosts = [...eventNews, ...officialPosts.filter(post => post.type === 'news')]
     .sort((a, b) => b.published.localeCompare(a.published));
-  const allPosts = [...officialArticles, ...newsPosts, ...komalInsights, ...posts.filter(post => post.author)];
+  const allPosts = [...officialArticles, ...newsPosts, ...komalInsights, ...officialPosts.filter(post => post.author), ...posts.filter(post => post.author)];
   const languageFile = (name) => name + (lang === 'en' ? '-en' : '') + '.html';
   const jobUrl = (slug) => languageFile('job') + '?role=' + encodeURIComponent(slug);
   const articleUrl = slug => route.article + '?post=' + encodeURIComponent(slug);
   const articleImage = post => post.author?.photo || post.photo || 'assets/revamp-content/' + post.image;
   const articleCover = (post, eager = false) => {
     if (post.isEventRecap && !post.photo) return `<div class="event-news-cover"><div class="eyebrow">Dayalima News</div><strong>${esc(post.title)}</strong></div>`;
-    const image = `<img src="${articleImage(post)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    const portrait = post.imageFocus === 'portrait';
+    const image = `<img${portrait ? ' class="publication-portrait"' : ''} src="${articleImage(post)}" alt="${portrait ? 'Prikanti Isswandhani' : ''}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
     if (post.illustration || (post.type === 'news' && !post.photo)) return `<div class="news-preview-image">${image}<span>${copy('Ilustrasi editorial', 'Editorial illustration')}</span></div>`;
     return post.author ? `<div class="leader-post-cover" style="--leader-cover-position: ${post.author.coverPosition}%">${image}<div class="leader-post-cover-copy" aria-hidden="true">
       <span>Leader Insights</span><strong>${esc(post.coverTitle || post.title)}</strong><span>${esc(post.author.name)}</span>
@@ -419,7 +443,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       ${intro ? `<p class="perspectives-section-intro">${esc(intro)}</p>` : ''}
       <div class="preview-card-grid article-card-grid">${cards.slice((page - 1) * pageSize, page * pageSize).map(article => `<article class="preview-card">
         <div class="preview-cover">${articleCover(article)}</div>
-        <div class="preview-card-content"><p class="preview-meta">${article.author ? esc(article.author.name) : esc(article.cat)} · ${article.date}</p><h3${article.manuscript ? ' lang="en"' : ''}>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
+        <div class="preview-card-content"><p class="preview-meta">${article.author ? esc(article.author.name) : esc(article.cat)} · ${article.date}</p><h3${article.lang || article.manuscript ? ` lang="${article.lang || 'en'}"` : ''}>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
         <a class="cta cta-primary" href="${esc(article.url)}">${readLabel}<span class="preview-sr"> — ${esc(article.title)}</span></a></div>
       </article>`).join('')}</div>
       ${pagination}
@@ -578,12 +602,8 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     const originalNotice = sourceLanguage === lang ? '' : sourceLanguage === 'en'
       ? copy('Naskah asli tersedia dalam bahasa Inggris.', 'Original text in English.')
       : copy('Naskah asli tersedia dalam Bahasa Indonesia.', 'Original text in Indonesian.');
-    const contents = original ? original.headings : manuscript
-      ? manuscript.filter(([tag]) => tag === 'h2').map(([, title, id]) => [id, title])
-      : post.sections;
     const articleBody = original
-      ? `${originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}
-        <div class="original-publication" lang="${sourceLanguage}">${original.html}</div>`
+      ? `<div class="original-publication" lang="${sourceLanguage}">${original.html}</div>`
       : manuscript
       ? `<div class="article-manuscript" lang="en">${manuscript.map(([tag, content, id], index) => {
         if (tag === 'ul') return `<ul>${content.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
@@ -592,17 +612,16 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       }).join('')}</div>`
       : `<p class="single-post-intro">${esc(post.summary)}</p>
         ${post.sections.map(([id, title, body]) => `<h2 id="${id}">${esc(title)}</h2><p>${esc(body)}</p>`).join('')}`;
-    const featuredVideo = manuscript || post.official || post.isEventRecap || post.agendaOnly ? null : videos.find(video => video.speaker === author) || videos[0];
-    const related = (manuscript ? [...komalInsights, ...posts.filter(item => item.author)] : isNews ? newsPosts : officialArticles)
+    const related = (author ? allPosts.filter(item => item.author) : isNews ? newsPosts : officialArticles)
       .filter(item => item !== post).slice(0, 3);
     return `<main class="single-post">
       <section class="inner-hero preview-detail-hero single-post-hero">
         <div class="shell hero-inner">
           ${articleBreadcrumb(post)}
-          <p class="eyebrow single-post-label">${manuscript ? 'Leader Insights' : post.official || post.isEventRecap || post.agendaOnly ? esc(post.cat) : isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
-          <h1${manuscript ? ' lang="en"' : ''}>${esc(post.title)}</h1>
+          <p class="eyebrow single-post-label">${author ? 'Leader Insights' : post.official || post.isEventRecap || post.agendaOnly ? esc(post.cat) : isNews ? copy('Berita contoh','Sample news') : copy('Artikel contoh','Sample article')}</p>
+          <h1${post.lang || manuscript ? ` lang="${post.lang || 'en'}"` : ''}>${esc(post.title)}</h1>
           <ul class="single-post-meta" aria-label="${copy('Informasi artikel','Article information')}">
-            <li>${author ? esc(author.name) : copy('Tim Dayalima','Dayalima Team')}</li>
+            <li>${esc(post.publisher || author?.name || copy('Tim Dayalima','Dayalima Team'))}</li>
             <li><time datetime="${post.published}">${post.date}</time></li>
             <li>${esc(post.cat)}</li>
           </ul>
@@ -610,39 +629,27 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       </section>
       <section class="section-pad">
         <div class="shell">
-          <figure class="single-post-cover">${articleCover(post, true)}</figure>
-          <div class="preview-detail-layout">
+          <figure class="single-post-cover${post.imageFocus === 'portrait' ? ' is-portrait-cover' : ''}">${articleCover(post, true)}${post.imageFocus === 'portrait' ? `<figcaption>${copy('Prikanti Isswandhani, pembicara Dayalima Speedcamp. Foto dari halaman resmi acara.', 'Prikanti Isswandhani, Dayalima Speedcamp speaker. Photo from the official event page.')}</figcaption>` : ''}</figure>
+          <div class="single-post-reading">
+            ${original && originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}
             <article class="preview-prose" aria-label="${esc(post.title)}">
-              ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
-              ${post.agendaOnly ? `<p><strong>${copy('Agenda resmi acara', 'Original event programme')}</strong></p>` : ''}
               ${articleBody}
+            </article>
+            <div class="single-post-notes">
+              ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
               ${post.eventDate ? `<p>${copy('Tanggal acara', 'Event date')}: <time datetime="${post.eventDate}">${dateLabel(post.eventDate)}</time></p>` : ''}
               ${post.isEventRecap ? `<p><a class="cta cta-primary" href="${languageFile('events')}#upcoming-events">${copy('Lihat agenda berikutnya','Explore upcoming events')}</a></p>` : ''}
               ${post.source ? `<p><a href="${esc(post.source)}">${manuscript ? copy('Sumber publikasi di LinkedIn', 'Original publication on LinkedIn') : post.agendaOnly ? copy('Lihat pengumuman resmi', 'View the original announcement') : copy('Baca publikasi asli', 'Read the original publication')}${lang === 'id' && post.source.includes('/en/articles/') ? ' (English)' : ''}</a></p>` : ''}
               ${author ? `<section class="leader-author-card" aria-labelledby="leader-author-title">
                 <img src="${author.photo}" alt="" width="96" height="96" loading="lazy">
-                <div><h2 id="leader-author-title">${copy('Tentang penulis', 'About the author')}</h2>
+                <div><h2 id="leader-author-title">${author.isInterviewee ? copy('Tentang narasumber', 'About the interviewee') : copy('Tentang penulis', 'About the author')}</h2>
                   <p class="leader-author-name"><strong>${esc(author.name)}</strong><span>${esc(author.role)}</span></p>
                   <p class="leader-author-bio">${esc(author.bio)}</p>
                   ${author.profile ? `<p><a href="${esc(author.profile)}">${copy('Lihat profil di LinkedIn', 'View LinkedIn profile')}</a></p>` :
-                    `<small>${copy('Artikel dan potret contoh.', 'Sample article and illustrative portrait.')}</small>`}
+                    author.isInterviewee ? '' : `<small>${copy('Artikel dan potret contoh.', 'Sample article and illustrative portrait.')}</small>`}
                 </div>
               </section>` : ''}
-            </article>
-            ${contents.length || featuredVideo ? `<aside class="article-sidebar">
-              ${contents.length ? `<nav class="article-sidebar-card" aria-labelledby="article-contents">
-                <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
-                ${isNews ? '' : `<div class="article-sidebar-cover">${articleCover(post)}</div>`}
-                <ul class="preview-link-list"${original ? ` lang="${sourceLanguage}"` : manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
-              </nav>` : ''}
-              ${featuredVideo ? `<section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
-                <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
-                  <span class="article-sidebar-video-thumbnail"><img src="${featuredVideo.thumbnail}" alt="" loading="lazy"><span aria-hidden="true">▶</span></span>
-                  <strong>${esc(featuredVideo.title)}</strong>
-                </a>
-                <a class="article-sidebar-video" href="${route.stories}#video-library">${copy('Lihat kumpulan video','Explore the video library')}</a>
-              </section>` : ''}
-            </aside>` : ''}
+            </div>
           </div>
           ${shareArticle(post)}
         </div>
@@ -651,7 +658,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         <h2 class="perspectives-heading" id="related-posts">${copy('Artikel terkait','Related articles')}</h2>
         <div class="preview-card-grid related-post-grid">
           ${related.map(item => `<article class="preview-card"><div class="preview-cover">${articleCover(item)}</div>
-            <div class="preview-card-content"><p class="preview-meta">${esc(item.cat)}</p><h3>${esc(item.title)}</h3>
+            <div class="preview-card-content"><p class="preview-meta">${esc(item.cat)}</p><h3${item.lang ? ` lang="${item.lang}"` : ''}>${esc(item.title)}</h3>
               <p>${esc(item.summary)}</p><a class="cta cta-primary" href="${articleUrl(item.slug)}">${copy('Baca artikel','Read article')}<span class="preview-sr"> — ${esc(item.title)}</span></a>
             </div></article>`).join('')}
         </div>
