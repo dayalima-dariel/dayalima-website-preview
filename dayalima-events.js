@@ -10,7 +10,17 @@
     forum: 'Forum',
   };
   const trainingSite = 'https://www.dayalima.space/public-training-2026/';
-  const records = window.dayalimaEventRecaps || [];
+  const reports = (window.dayalimaOfficialPublications || []).filter(item => item.eventDate).map(item => ({
+    slug: item.slug,
+    title: item.eventTitle || copy(...item.title),
+    date: item.eventDate,
+    format: item.format,
+    location: item.location,
+    poster: item.photo,
+    illustration: item.illustration,
+    url: copy(...item.source)
+  }));
+  const records = [...(window.dayalimaEventRecaps || []), ...reports];
   const programs = [
     ['diagnosis', 'Focused Behavior Interview', 2, 'focused-behavior-interview', copy('Latih wawancara berbasis kompetensi untuk menilai kandidat secara konsisten.', 'Practice competency-based interviewing for consistent candidate evaluation.')],
     ['learning', 'Trainer In Action (TACT)', 3, 'trainer-in-action', copy('Kembangkan cara merancang dan memfasilitasi sesi belajar.', 'Develop practical skills for designing and facilitating learning sessions.')],
@@ -53,7 +63,7 @@
         ${event.format ? `<p>${escape(topics[event.format])}</p>` : ''}
         ${event.location ? `<p>${escape(event.location)}</p>` : ''}
         <h3>${escape(event.title)}</h3>
-        <span>${archived ? copy('Baca liputan', 'Read recap') : copy('Lihat detail acara', 'View event details')}</span>
+        <span>${archived && !event.agendaOnly ? copy('Baca liputan', 'Read recap') : copy('Lihat detail acara', 'View event details')}</span>
       </div>
     </a>
   </article>`;

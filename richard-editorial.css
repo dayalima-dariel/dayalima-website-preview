@@ -11,7 +11,8 @@
 .richard-editorial .audience-note { padding-top: 12px; border-top: 1px solid var(--card-border); color: var(--muted); }
 .richard-editorial .audience-note strong { margin-inline-end: .4em; color: var(--ink); }
 .richard-editorial figure { margin: 0; }
-.richard-editorial .hero-photo img, .richard-editorial .profile-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-radius); }
+.richard-editorial .hero-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-radius); }
+.richard-editorial .profile-image img { display: block; width: 100%; height: auto; border-radius: var(--card-radius); }
 .richard-editorial .hero-photo { position: relative; inset: auto; width: auto; opacity: 1; background: none; padding-inline-start: 14px; border-inline-start: 3px solid var(--brand-on-dark); }
 .richard-editorial .hero-photo figcaption { margin-top: 8px; color: #fff; font-weight: 700; }
 .richard-editorial .band { background: var(--brand-red); color: #fff; }
