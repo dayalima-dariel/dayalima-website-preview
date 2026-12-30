@@ -228,7 +228,10 @@
           <dl class="solution-service-details">${services.map((service, serviceIndex) => `
             <div><dt>${esc(service)}</dt><dd>${copy(...serviceDetails[index][serviceIndex])}</dd></div>
           `).join('')}</dl>
-          <div class="inquiry-topics" data-inquiry-phase="${index}"></div>
+          <div class="solution-inquiry">
+            <h3>${copy('Topik konsultasi', 'Consultation topics')}</h3>
+            <div class="inquiry-topics" data-inquiry-phase="${index}"></div>
+          </div>
         </div>
       </div>
     </section>`;

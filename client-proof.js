@@ -10,7 +10,7 @@
       number: '82%',
       metric: copy('cakupan suksesi posisi senior', 'succession coverage for senior roles'),
       context: copy('Dalam 18 bulan, dari semula kurang dari 30%', 'Within 18 months, up from less than 30%'),
-      before: copy('Calon penerus baru teridentifikasi untuk kurang dari 30% posisi senior. Pergantian pemimpin menyebabkan kesenjangan produktivitas selama 3–6 bulan.', 'Successors had been identified for less than 30% of senior roles. Leadership changes caused productivity gaps lasting 3–6 months.'),
+      before: copy('Pergantian pemimpin menyebabkan kesenjangan produktivitas selama 3–6 bulan.', 'Leadership changes caused productivity gaps lasting 3–6 months.'),
       after: copy('Transisi kepemimpinan berlangsung tanpa gangguan kinerja.', 'Leadership transitions took place without performance disruption.')
     },
     {

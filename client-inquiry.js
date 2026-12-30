@@ -17,15 +17,6 @@
   const title = topic => copy(topic[2], topic[3]);
   const email = 'info@dayalima.com';
   const cta = copy('Diskusikan kebutuhan Anda', 'Discuss your needs');
-  const topicDetails = {
-    recruitment: ['Susun strategi mencari dan menyeleksi kandidat sesuai kebutuhan peran.', 'Design a sourcing and selection process around what the role requires.'],
-    leadership: ['Kembangkan kemampuan pemimpin dan tim melalui assessment dan program pembelajaran.', 'Develop leaders and their teams through assessment and learning programs.'],
-    transformation: ['Selaraskan budaya, cara kerja, dan target kinerja saat organisasi berubah.', 'Align culture, ways of working, and performance goals through organizational change.'],
-    vocational: ['Siapkan keterampilan praktis yang sesuai dengan kebutuhan industri.', 'Build practical skills that match what employers need.'],
-    succession: ['Petakan kandidat penerus dan siapkan rencana pengembangan untuk posisi kunci.', 'Identify potential successors and build development plans for critical roles.'],
-    'global-workforce': ['Siapkan akses ke talenta untuk kebutuhan lintas negara.', 'Build access to talent for workforce needs across borders.'],
-  };
-
   function mark(event, topic = 'general') {
     const key = 'dayalima.inquiry.preview';
     const safeTopic = findTopic(topic)?.[0] || 'general';
@@ -129,15 +120,12 @@
     if (main) renderInquiry(main);
     document.querySelectorAll('[data-inquiry-phase]').forEach(container => {
       const phase = Number(container.dataset.inquiryPhase);
-      container.innerHTML = topics.filter(topic => topic[1] === phase).map(topic => {
-        const details = topicDetails[topic[0]];
-        return `<a class="inquiry-topic-link" data-inquiry-topic="${topic[0]}" href="${inquiry}?topic=${topic[0]}#inquiry-form">
+      container.innerHTML = topics.filter(topic => topic[1] === phase).map(topic => `
+        <a class="inquiry-topic-link" data-inquiry-topic="${topic[0]}" href="${inquiry}?topic=${topic[0]}#inquiry-form">
           <strong>${title(topic)}</strong>
-          ${details ? `<span class="inquiry-topic-summary">${copy(...details)}</span>` : ''}
           <small>${topic[4]}</small>
-          <span class="inquiry-topic-action">${copy('Bahas kebutuhan ini', 'Discuss this need')} <span aria-hidden="true">→</span></span>
-        </a>`;
-      }).join('');
+          <span class="inquiry-topic-arrow" aria-hidden="true">→</span>
+        </a>`).join('');
     });
     document.addEventListener('click', event => {
       const link = event.target.closest('a[data-inquiry-topic], a[data-inquiry-cta], a[data-solutions-cta]');

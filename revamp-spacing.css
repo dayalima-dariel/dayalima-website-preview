@@ -256,22 +256,6 @@ main#top .rb-feature__details {
   gap: 16px;
 }
 
-/* Keep the journey from solution to inquiry and the form easy to scan. */
-main .solution-phase .inquiry-topics {
-  gap: 16px;
-  margin-block-start: 26px;
-}
-
-main .solution-phase .inquiry-topic-link {
-  gap: 12px;
-  padding: 20px;
-}
-
-main .solution-phase .inquiry-topic-action {
-  padding-block-start: 12px;
-  border-block-start: 1px solid rgb(var(--brand-red-rgb) / 0.141);
-}
-
 main :is(.contact-layout, .inquiry-layout, .office-layout, .preview-detail-layout) {
   gap: clamp(24px, 4.5vw, 60px);
 }
