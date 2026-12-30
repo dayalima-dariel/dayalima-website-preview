@@ -8,25 +8,28 @@
       sector: copy('BUMN nasional', 'National state-owned enterprise'),
       title: copy('Suksesi kepemimpinan', 'Leadership succession'),
       number: '82%',
-      metric: copy('cakupan suksesi dalam 18 bulan', 'succession coverage within 18 months'),
+      metric: copy('cakupan suksesi posisi senior', 'succession coverage for senior roles'),
+      context: copy('Dalam 18 bulan, dari semula kurang dari 30%', 'Within 18 months, up from less than 30%'),
       before: copy('Calon penerus baru teridentifikasi untuk kurang dari 30% posisi senior. Pergantian pemimpin menyebabkan kesenjangan produktivitas selama 3–6 bulan.', 'Successors had been identified for less than 30% of senior roles. Leadership changes caused productivity gaps lasting 3–6 months.'),
-      after: copy('Cakupan suksesi mencapai 82% dalam 18 bulan. Transisi kepemimpinan berlangsung tanpa gangguan kinerja.', 'Succession coverage reached 82% within 18 months. Leadership transitions took place without performance disruption.')
+      after: copy('Transisi kepemimpinan berlangsung tanpa gangguan kinerja.', 'Leadership transitions took place without performance disruption.')
     },
     {
       sector: copy('Jasa keuangan', 'Financial services'),
       title: copy('Budaya kinerja', 'Performance culture'),
       number: '+40%',
       metric: copy('kenaikan skor keterlibatan karyawan', 'increase in employee engagement scores'),
+      context: copy('Sistem kinerja terpadu menjangkau lebih dari 4.000 karyawan', 'The unified performance system reached more than 4,000 employees'),
       before: copy('Sistem KPI terfragmentasi, keterlibatan manajemen menengah rendah, dan produktivitas 35% di bawah tolok ukur industri.', 'KPI systems were fragmented, middle management was disengaged, and productivity was 35% below the industry benchmark.'),
-      after: copy('Sistem kinerja terpadu diterapkan untuk lebih dari 4.000 karyawan. Skor keterlibatan naik 40% dan produktivitas kembali ke tolok ukur industri.', 'A unified performance system reached more than 4,000 employees. Engagement scores rose 40% and productivity returned to the industry benchmark.')
+      after: copy('Produktivitas kembali ke tolok ukur industri.', 'Productivity returned to the industry benchmark.')
     },
     {
       sector: copy('Konglomerat', 'Enterprise conglomerate'),
       title: copy('Diagnostik talenta', 'Talent diagnostics'),
       number: '−45%',
       metric: copy('biaya per rekrutmen', 'cost per hire'),
+      context: copy('Setelah penerapan seleksi psikometrik', 'After psychometric selection was introduced'),
       before: copy('Ketidaksesuaian dalam perekrutan menyebabkan 60% karyawan pada posisi kritis keluar di tahun pertama, dengan biaya yang tinggi.', 'Hiring mismatches drove 60% first-year attrition in critical roles, with high costs for unsuccessful hires.'),
-      after: copy('Setelah seleksi psikometrik diterapkan, retensi tahun pertama mencapai 88% dan biaya per rekrutmen turun 45%.', 'After psychometric selection was introduced, first-year retention reached 88% and cost per hire fell 45%.')
+      after: copy('Retensi tahun pertama mencapai 88%.', 'First-year retention reached 88%.')
     }
   ];
 
@@ -73,11 +76,17 @@
           <h2 id="proof-of-impact-title">${copy('Hasil kerja bersama klien', 'Results from our client work')}</h2>
         </div>
         <div class="client-proof-outcomes">
-          ${outcomes.map(({sector,title,number,metric,before,after}) => `
+          ${outcomes.map(({sector,title,number,metric,context,before,after}) => `
             <article class="client-proof-card">
-              <p class="client-proof-sector">${sector}</p>
-              <h3>${title}</h3>
-              <p class="client-proof-metric"><strong>${number}</strong><span>${metric}</span></p>
+              <header>
+                <p class="client-proof-sector">${sector}</p>
+                <h3>${title}</h3>
+              </header>
+              <p class="client-proof-metric">
+                <strong>${number}</strong>
+                <span class="client-proof-metric-label">${metric}</span>
+                <span class="client-proof-metric-context">${context}</span>
+              </p>
               <dl>
                 <dt>${copy('Sebelum', 'Before')}</dt><dd>${before}</dd>
                 <dt>${copy('Sesudah', 'After')}</dt><dd>${after}</dd>

@@ -21,8 +21,9 @@
 .solution-stage-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: var(--heading-space); border: 1px solid var(--brand-deep-red); border-radius: var(--card-radius); background: var(--brand-deep-red); }
 .solution-stage-links a { position: relative; display: block; padding: 16px 42px 16px 18px; color: #fff; font-size: clamp(23px, 3vw, 31px); font-weight: 700; line-height: 1.1; text-decoration: none; }
 .solution-stage-links a + a { border-inline-start: 1px solid #ffffff42; }
-.solution-stage-links a::after { content: '↓'; position: absolute; right: 16px; top: 18px; color: var(--brand-red); font-size: 22px; }
-.solution-stage-links a:hover { background: var(--brand-dark); }
+.solution-stage-links a::after { content: '↓'; position: absolute; right: 16px; top: 18px; color: var(--brand-on-dark); font-size: 22px; }
+.solution-stage-links a:is(:hover, :focus-visible) { background: var(--brand-dark-red); }
+.solution-stage-links a:focus-visible { outline: 2px solid var(--brand-on-dark); outline-offset: -4px; }
 .solution-stage-links a span { display: block; margin-top: 6px; color: #f8edef; font-size: 1rem; font-weight: 400; }
 .solution-phase { scroll-margin-block-start: 92px; }
 .service-approach-art figcaption a { color: inherit; text-decoration: underline; }

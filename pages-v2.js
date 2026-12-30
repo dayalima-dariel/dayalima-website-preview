@@ -210,6 +210,28 @@
     ['GROW','Mengembangkan kemampuan yang dibutuhkan.','Build the capabilities that matter.','Capability diagnostics, learning acquisition, performance improvement, dan impact creation membantu potensi menjadi kinerja.','Capability diagnostics, learning acquisition, performance improvement, and impact creation connect potential to performance.',['Capability diagnostics','Learning acquisition','Performance improvement','Impact creation']],
     ['ELEVATE','Menyiapkan langkah berikutnya.','Prepare for what comes next.','Succession system, career elevation, dan global talent supply mendukung kesinambungan leadership dan workforce.','Succession systems, career elevation, and global talent supply support leadership continuity and workforce readiness.',['Succession system','Career elevation','Global talent supply']]
   ];
+  const solutionStageIcons = [
+    '<circle cx="10" cy="8" r="3"/><path d="M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 3.3 1.2M16 18l2 2 4-5"/>',
+    '<path d="M3 20h18M5 16v-3m5 3V9m5 7v-4m5 4V5M5 9l5-5 5 3 5-4"/>',
+    '<path d="M12 22v-8m0 4-6-5m6 5 6-5M6 13V8m12 5V8M4 10l2-2 2 2m8 0 2-2 2 2M12 14V3m-3 3 3-3 3 3"/>'
+  ];
+  const renderSolutionPhase = ([stage, titleId, titleEn, summaryId, summaryEn, services], index) => `
+    <section class="solution-phase${index === 1 ? ' section-warm' : ''}" id="phase-${index}" aria-labelledby="phase-title-${index}">
+      <div class="shell solution-phase-grid">
+        <div class="phase-marker">
+          <svg class="phase-marker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${solutionStageIcons[index]}</svg>
+          <strong>${stage}</strong>
+        </div>
+        <div class="solution-phase-content">
+          <h2 id="phase-title-${index}">${copy(titleId, titleEn)}</h2>
+          <p>${copy(summaryId, summaryEn)}</p>
+          <dl class="solution-service-details">${services.map((service, serviceIndex) => `
+            <div><dt>${esc(service)}</dt><dd>${copy(...serviceDetails[index][serviceIndex])}</dd></div>
+          `).join('')}</dl>
+          <div class="inquiry-topics" data-inquiry-phase="${index}"></div>
+        </div>
+      </div>
+    </section>`;
   const serviceDetails = [
     [
       ['Menentukan pesan dan kanal untuk menjangkau calon talenta yang sesuai.', 'Choose the messages and channels that reach the right candidates.'],
@@ -241,7 +263,7 @@
   <a href="#phase-1">Grow <span>${copy('Kembangkan kemampuan dan kinerja','Build capability and performance')}</span></a>
   <a href="#phase-2">Elevate <span>${copy('Siapkan penerus','Prepare successors')}</span></a>
 </nav>
-</section>${solutionsData.map((x,i)=>`<section class="solution-phase ${i===1?'section-warm':''}" id="phase-${i}"><div class="shell solution-phase-grid"><div class="phase-marker"><span class="eyebrow">People Strategy</span><strong>${x[0]}</strong></div><div class="solution-phase-content"><h2>${copy(x[1],x[2])}</h2><p>${copy(x[3],x[4])}</p><dl class="solution-service-details">${x[5].map((service, index) => `<div><dt>${esc(service)}</dt><dd>${copy(...serviceDetails[i][index])}</dd></div>`).join('')}</dl><div class="inquiry-topics" data-inquiry-phase="${i}"></div></div></div></section>`).join('')}<section class="section-pad section-warm solution-enablers"><div class="shell enablers-layout"><div class="enablers-intro"><div class="eyebrow eyebrow-red">${copy('Enablers','Enablers')}</div><h2>${copy('Perubahan butuh fondasi yang mendukung.','Change needs the right foundations.')}</h2><p>${copy('Solusi people terhubung dengan struktur, workforce, budaya, dan sistem yang membuat perubahan bisa dijalankan.','People solutions connect with the structures, workforce, culture, and systems that make change actionable.')}</p></div><dl class="solution-foundations">${foundations.map(([title, ...descriptions]) => `<div><dt>${esc(title)}</dt><dd>${copy(...descriptions)}</dd></div>`).join('')}</dl></div></section><div data-client-proof="impact"></div>${renderCallout(copy('Tantangan mana yang ingin Anda selesaikan lebih dulu?','Which challenge would you like to address first?'), `<a class="cta cta-primary" data-inquiry-cta href="${route.inquiry}">${copy('Diskusikan kebutuhan Anda','Discuss your needs')}</a>`)}</main>`;
+</section>${solutionsData.map(renderSolutionPhase).join('')}<section class="section-pad section-warm solution-enablers"><div class="shell enablers-layout"><div class="enablers-intro"><div class="eyebrow eyebrow-red">${copy('Enablers','Enablers')}</div><h2>${copy('Perubahan butuh fondasi yang mendukung.','Change needs the right foundations.')}</h2><p>${copy('Solusi people terhubung dengan struktur, workforce, budaya, dan sistem yang membuat perubahan bisa dijalankan.','People solutions connect with the structures, workforce, culture, and systems that make change actionable.')}</p></div><dl class="solution-foundations">${foundations.map(([title, ...descriptions]) => `<div><dt>${esc(title)}</dt><dd>${copy(...descriptions)}</dd></div>`).join('')}</dl></div></section><div data-client-proof="impact"></div>${renderCallout(copy('Tantangan mana yang ingin Anda selesaikan lebih dulu?','Which challenge would you like to address first?'), `<a class="cta cta-primary" data-inquiry-cta href="${route.inquiry}">${copy('Diskusikan kebutuhan Anda','Discuss your needs')}</a>`)}</main>`;
   const alliancePartners = [
     {
       id: 'makkimakki', name: 'MakkiMakki', discipline: copy('Transformasi Brand','Brand Transformation'),
