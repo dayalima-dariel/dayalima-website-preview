@@ -240,6 +240,14 @@ section#lowongan,section#lamaran{scroll-margin-top:95px}
 .single-post-cover .leader-post-cover-copy strong { font-size: clamp(20px, 4.6vw, 64px); }
 .single-post-cover .leader-post-cover-copy span { font-size: clamp(11px, 1.4vw, 17px); }
 .single-post .preview-prose { max-width: 70ch; }
+.publication-language { color: var(--brand-muted); }
+.original-publication { margin-block-end: var(--heading-space); line-height: 1.7; }
+.original-publication :is(ul, ol, blockquote) { margin-block-end: 1em; }
+.original-publication img { display: block; max-width: 100%; height: auto; border-radius: var(--card-radius); }
+.original-publication figure { margin: 1.5em 0; }
+.original-publication-table { max-width: 100%; overflow-x: auto; }
+.original-publication table { border-collapse: collapse; }
+.original-publication :is(th, td) { padding: 8px 10px; border: 1px solid var(--card-border); vertical-align: top; }
 .single-post .single-post-intro { font-size: clamp(19px, 2vw, 25px); line-height: 1.5; }
 .leader-author-card {
   display: grid;

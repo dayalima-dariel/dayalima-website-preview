@@ -116,11 +116,6 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
 
   const publicationDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   const dateLabel = date => publicationDate.format(new Date(date));
-  const storySections = slug => (window.dayalimaStorySections?.[slug] || []).map(
-    ([headingId, headingEn, bodyId, bodyEn], index) => [
-      'section-' + (index + 1), copy(headingId, headingEn), copy(bodyId, bodyEn)
-    ]
-  );
   const officialPosts = (window.dayalimaOfficialPublications || []).map(item => {
     const published = copy(...item.published);
     const source = copy(...item.source);
@@ -133,7 +128,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       official: true,
       isEventRecap: Boolean(item.eventDate),
       cat: item.eventDate ? copy('Liputan acara', 'Event recap') : copy('Artikel Dayalima', 'Dayalima Articles'),
-      sections: storySections(item.slug),
+      sections: [],
     };
   });
   const eventNews = (window.dayalimaEventRecaps || []).filter(item => item.description).map(item => ({
@@ -142,7 +137,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     cat: item.agendaOnly ? copy('Arsip agenda', 'Event listing') : copy('Liputan acara', 'Event recap'),
     photo: item.poster, illustration: item.illustration, source: item.url,
     summary: copy(...item.description),
-    sections: storySections(item.slug),
+    sections: [],
   }));
   const sampleNews = [
     {
@@ -577,10 +572,19 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     const author = post.author;
     const isNews = post.type === 'news';
     const manuscript = post.manuscript;
-    const contents = manuscript
+    const originals = window.dayalimaPublicationManuscripts?.[post.slug];
+    const original = originals && (originals[lang] || originals.id || originals.en);
+    const sourceLanguage = original?.language;
+    const originalNotice = sourceLanguage === lang ? '' : sourceLanguage === 'en'
+      ? copy('Naskah asli tersedia dalam bahasa Inggris.', 'Original text in English.')
+      : copy('Naskah asli tersedia dalam Bahasa Indonesia.', 'Original text in Indonesian.');
+    const contents = original ? original.headings : manuscript
       ? manuscript.filter(([tag]) => tag === 'h2').map(([, title, id]) => [id, title])
       : post.sections;
-    const articleBody = manuscript
+    const articleBody = original
+      ? `${originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}
+        <div class="original-publication" lang="${sourceLanguage}">${original.html}</div>`
+      : manuscript
       ? `<div class="article-manuscript" lang="en">${manuscript.map(([tag, content, id], index) => {
         if (tag === 'ul') return `<ul>${content.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
         if (tag === 'h2' || tag === 'h3') return `<${tag} id="${esc(id)}">${esc(content)}</${tag}>`;
@@ -610,7 +614,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
           <div class="preview-detail-layout">
             <article class="preview-prose" aria-label="${esc(post.title)}">
               ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
-              ${post.agendaOnly ? `<p>${copy('Arsip ini merangkum agenda yang diumumkan penyelenggara.', 'This entry summarizes the agenda published by the organizer.')}</p>` : ''}
+              ${post.agendaOnly ? `<p><strong>${copy('Agenda resmi acara', 'Original event programme')}</strong></p>` : ''}
               ${articleBody}
               ${post.eventDate ? `<p>${copy('Tanggal acara', 'Event date')}: <time datetime="${post.eventDate}">${dateLabel(post.eventDate)}</time></p>` : ''}
               ${post.isEventRecap ? `<p><a class="cta cta-primary" href="${languageFile('events')}#upcoming-events">${copy('Lihat agenda berikutnya','Explore upcoming events')}</a></p>` : ''}
@@ -629,7 +633,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
               ${contents.length ? `<nav class="article-sidebar-card" aria-labelledby="article-contents">
                 <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
                 ${isNews ? '' : `<div class="article-sidebar-cover">${articleCover(post)}</div>`}
-                <ul class="preview-link-list"${manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
+                <ul class="preview-link-list"${original ? ` lang="${sourceLanguage}"` : manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
               </nav>` : ''}
               ${featuredVideo ? `<section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
                 <a class="article-sidebar-video-preview" href="${route.stories}#episode-${featuredVideo.file}">
