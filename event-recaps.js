@@ -5,7 +5,7 @@ window.dayalimaEventRecaps = [
     title: 'Beyond Recruitment: Data Talent Tidak Berhenti Sejak Hari Pertama',
     poster: 'assets/official-publications/beyond-recruitment.webp', illustration: true, agendaOnly: true,
     url: 'https://workshops.dayalima.app/beyond-recruitment',
-    description: ['Klob dan Dayalima Group mengangkat satu kasus rekrutmen: menetapkan kriteria kandidat, lalu mengalirkan data hasil seleksi ke sistem internal.', 'Klob and Dayalima Group used a recruitment case to connect candidate criteria, selection results, and the internal systems that use the data.'],
+    description: ['Agenda Klob dan Dayalima Group menelusuri satu kasus rekrutmen, dari penetapan kriteria kandidat hingga pengiriman data seleksi ke sistem internal.', 'The Klob and Dayalima Group agenda follows a recruitment case from defining candidate criteria to transferring selection data into internal systems.'],
   },
   {
     slug: 'learning-agility', format: 'webinar-workshop', date: '2026-09-23',

@@ -18,7 +18,8 @@
     location: item.location,
     poster: item.photo,
     illustration: item.illustration,
-    url: copy(...item.source)
+    url: copy(...item.source),
+    description: item.summary
   }));
   const records = [...(window.dayalimaEventRecaps || []), ...reports];
   const programs = [
@@ -63,6 +64,7 @@
         ${event.format ? `<p>${escape(topics[event.format])}</p>` : ''}
         ${event.location ? `<p>${escape(event.location)}</p>` : ''}
         <h3>${escape(event.title)}</h3>
+        ${archived && event.description ? `<p class="event-poster-summary">${escape(copy(...event.description))}</p>` : ''}
         <span>${archived && !event.agendaOnly ? copy('Baca liputan', 'Read recap') : copy('Lihat detail acara', 'View event details')}</span>
       </div>
     </a>

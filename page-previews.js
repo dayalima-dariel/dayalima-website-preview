@@ -116,6 +116,11 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
 
   const publicationDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   const dateLabel = date => publicationDate.format(new Date(date));
+  const storySections = slug => (window.dayalimaStorySections?.[slug] || []).map(
+    ([headingId, headingEn, bodyId, bodyEn], index) => [
+      'section-' + (index + 1), copy(headingId, headingEn), copy(bodyId, bodyEn)
+    ]
+  );
   const officialPosts = (window.dayalimaOfficialPublications || []).map(item => {
     const published = copy(...item.published);
     const source = copy(...item.source);
@@ -128,7 +133,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
       official: true,
       isEventRecap: Boolean(item.eventDate),
       cat: item.eventDate ? copy('Liputan acara', 'Event recap') : copy('Artikel Dayalima', 'Dayalima Articles'),
-      sections: [],
+      sections: storySections(item.slug),
     };
   });
   const eventNews = (window.dayalimaEventRecaps || []).filter(item => item.description).map(item => ({
@@ -137,7 +142,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     cat: item.agendaOnly ? copy('Arsip agenda', 'Event listing') : copy('Liputan acara', 'Event recap'),
     photo: item.poster, illustration: item.illustration, source: item.url,
     summary: copy(...item.description),
-    sections: [],
+    sections: storySections(item.slug),
   }));
   const sampleNews = [
     {
@@ -605,6 +610,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
           <div class="preview-detail-layout">
             <article class="preview-prose" aria-label="${esc(post.title)}">
               ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
+              ${post.agendaOnly ? `<p>${copy('Arsip ini merangkum agenda yang diumumkan penyelenggara.', 'This entry summarizes the agenda published by the organizer.')}</p>` : ''}
               ${articleBody}
               ${post.eventDate ? `<p>${copy('Tanggal acara', 'Event date')}: <time datetime="${post.eventDate}">${dateLabel(post.eventDate)}</time></p>` : ''}
               ${post.isEventRecap ? `<p><a class="cta cta-primary" href="${languageFile('events')}#upcoming-events">${copy('Lihat agenda berikutnya','Explore upcoming events')}</a></p>` : ''}
@@ -622,7 +628,7 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
             ${contents.length || featuredVideo ? `<aside class="article-sidebar">
               ${contents.length ? `<nav class="article-sidebar-card" aria-labelledby="article-contents">
                 <h2 id="article-contents">${copy('Dalam artikel ini','In this article')}</h2>
-                ${post.isEventRecap && !post.photo ? '' : `<div class="article-sidebar-cover">${articleCover(post)}</div>`}
+                ${isNews ? '' : `<div class="article-sidebar-cover">${articleCover(post)}</div>`}
                 <ul class="preview-link-list"${manuscript ? ' lang="en"' : ''}>${contents.map(([id,title]) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
               </nav>` : ''}
               ${featuredVideo ? `<section class="article-sidebar-card"><h2>${copy('Video pemimpin','Leader videos')}</h2>
