@@ -591,11 +591,28 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
     </nav>`;
   };
 
+  const workshopDiscussion = (workshop) => `
+    <section aria-label="${copy('Pembahasan workshop', 'Workshop discussion')}">
+      <p class="single-post-intro">${esc(copy(...workshop.intro))}</p>
+      ${workshop.sections.map(([idTitle, enTitle, idBody, enBody]) => `
+        <h2>${esc(copy(idTitle, enTitle))}</h2><p>${esc(copy(idBody, enBody))}</p>
+      `).join('')}
+    </section>`;
+
+  const workshopFaq = (workshop) => `
+    <section aria-labelledby="workshop-faq-title">
+      <h2 id="workshop-faq-title">FAQ</h2>
+      ${workshop.faq.map(([idQuestion, enQuestion, idAnswer, enAnswer]) => `
+        <h3>${esc(copy(idQuestion, enQuestion))}</h3><p>${esc(copy(idAnswer, enAnswer))}</p>
+      `).join('')}
+    </section>`;
+
   const articlePage = () => {
     const post = selectedPost();
     const author = post.author;
     const isNews = post.type === 'news';
     const manuscript = post.manuscript;
+    const workshop = window.dayalimaWorkshopDiscussions?.[post.slug];
     const originals = window.dayalimaPublicationManuscripts?.[post.slug];
     const original = originals && (originals[lang] || originals.id || originals.en);
     const sourceLanguage = original?.language;
@@ -631,9 +648,12 @@ window.dayalimaPreviews = ({ lang, copy, route, esc, hero, renderCallout }) => {
         <div class="shell">
           <figure class="single-post-cover${post.imageFocus === 'portrait' ? ' is-portrait-cover' : ''}">${articleCover(post, true)}${post.imageFocus === 'portrait' ? `<figcaption>${copy('Prikanti Isswandhani, pembicara Dayalima Speedcamp. Foto dari halaman resmi acara.', 'Prikanti Isswandhani, Dayalima Speedcamp speaker. Photo from the official event page.')}</figcaption>` : ''}</figure>
           <div class="single-post-reading">
-            ${original && originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}
+            ${!workshop && original && originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}
             <article class="preview-prose" aria-label="${esc(post.title)}">
+              ${workshop ? workshopDiscussion(workshop) : ''}
+              ${workshop && original ? `<h2>${copy('Agenda resmi', 'Original programme')}</h2>${originalNotice ? `<p class="publication-language">${originalNotice}</p>` : ''}` : ''}
               ${articleBody}
+              ${workshop ? workshopFaq(workshop) : ''}
             </article>
             <div class="single-post-notes">
               ${manuscript && lang === 'id' ? '<p>Artikel ini tersedia dalam bahasa Inggris.</p>' : ''}
