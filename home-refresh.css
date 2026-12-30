@@ -568,13 +568,11 @@ main#top #impact {
 
 main#top .rb-feature__content {
   color: #fff;
-  background: linear-gradient(140deg, var(--brand-dark) 0%, var(--brand-dark) 58%, var(--brand-dark) 100%);
 }
 main#top .rb-feature__content .rb-feature__subtitle { color: var(--brand-on-dark); }
 main#top .rb-feature__content h2 em { color: var(--brand-on-dark); }
 main#top .rb-feature__content h2 { color: #fff; }
-main#top .rb-feature__content :is(.rb-feature__body, .rb-feature__details dd) { color: #f1e5ec; }
-main#top .rb-feature__content .rb-feature__details { border-color: #ffffff44; }
+main#top .rb-feature__content :is(.rb-feature__body, .rb-feature__details dd) { color: var(--brand-tint); }
 main#top .rb-feature__content .rb-feature__details dt { color: #fff; }
 main#top .rb-feature__content { --cta-fill: #fff; --cta-fill-text: var(--brand-deep-red); --cta-fill-hover: var(--brand-tint); --cta-focus: var(--brand-on-dark); }
 
@@ -582,8 +580,8 @@ main#top .rb-feature__content { --cta-fill: #fff; --cta-fill-text: var(--brand-d
 main#top #richard-barrett { padding-block: var(--section-space); background: var(--gradient-brand-dark); }
 main#top #richard-barrett .rb-feature__grid {
   width: min(1240px, calc(100% - 64px));
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 6vw, 88px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4.5vw, 66px);
   align-items: center;
 }
 
@@ -609,9 +607,27 @@ main#top #richard-barrett .rb-feature__grid {
 }
 .rb-feature-portrait strong { font-size: 1.25rem; }
 .rb-feature-portrait span { color: var(--brand-on-dark); }
-main#top #richard-barrett .rb-feature__content { padding: 0; background: transparent; }
-main#top #richard-barrett h2 { max-width: 16ch; line-height: 1.04; }
-main#top #richard-barrett .cta { align-self: flex-start; }
+main#top #richard-barrett .rb-feature__content {
+  display: grid;
+  justify-items: start;
+  gap: clamp(12px, 1.55vw, 22px);
+  padding: 0;
+}
+main#top #richard-barrett :is(.rb-feature__subtitle, .rb-feature__body, .cta) { margin: 0; }
+main#top #richard-barrett h2 { max-width: 18ch; line-height: 1.04; }
+main#top #richard-barrett .rb-feature__body { max-width: 55ch; }
+main#top #richard-barrett .rb-feature__details {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+main#top #richard-barrett .rb-feature__details > div {
+  padding-block-start: 10px;
+  border-block-start: 1px solid rgb(255 255 255 / 30%);
+}
+main#top #richard-barrett .rb-feature__details dt { font-size: .94rem; }
+main#top #richard-barrett .rb-feature__details dd { font-size: .875rem; }
 
 main#top #insights .insight-item h3 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.025em; }
 main#top #insights .insight-item > p { font-size: 1rem; line-height: 1.6; }

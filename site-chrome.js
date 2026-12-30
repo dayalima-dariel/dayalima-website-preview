@@ -69,7 +69,7 @@
   const languageName = lang => lang === 'id' ? 'Bahasa Indonesia' : 'English';
   const languageSwitch = `<div class="nav-dropdown language-switch">
     <button class="dropdown-toggle language-trigger" type="button" aria-expanded="false" aria-controls="site-nav-language" aria-label="${copy('Pilih bahasa. Bahasa saat ini', 'Choose language. Current language')}: ${languageName(currentLanguage)}">
-      ${flag(currentLanguage)}<span class="dropdown-caret" aria-hidden="true"></span>
+      ${flag(currentLanguage)}<span class="language-trigger-label" aria-hidden="true">${languageName(currentLanguage)}</span><span class="dropdown-caret" aria-hidden="true"></span>
     </button>
     <div class="dropdown-menu language-options" id="site-nav-language">
       ${['id', 'en'].map(lang => lang === currentLanguage
